@@ -1,0 +1,4 @@
+# Extras for the evaluation scripts (eval/README.md). Install into the backend virtualenv:
+#   backend/.venv/bin/pip install -r eval/requirements.txt
+networkx==3.5
+matplotlib==3.10.7

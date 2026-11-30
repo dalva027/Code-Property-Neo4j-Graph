@@ -34,6 +34,10 @@ are left alone.
 
     backend/.venv/bin/python eval/rustxec/localize.py [--overwrite-auto] [case id ...]
     backend/.venv/bin/python eval/rustxec/localize.py --show RUSTSEC-2024-0357   # advisory + kept diff
+
+Another index in the same format (eval/supplement/unsound.csv) runs with --metadata, --corpus and
+--cases, plus --class (one class for every case), --freeze-date, --header (its own comment block)
+and --copy-columns (index columns copied into new entries). Without them nothing changes for RustXec.
 """
 import argparse
 import csv
@@ -100,7 +104,7 @@ HEADER = """\
 """
 
 AUTO_FIELDS = ("class", "repo", "vuln_rev", "fixed_rev", "member", "ground_truth", "granularity", "source", "excluded")
-FIELD_ORDER = ("id", "class", "repo", "vuln_rev", "fixed_rev", "member", "ground_truth", "granularity", "source",
+FIELD_ORDER = ("id", "class", "source_set", "rudra_class", "shared_fix_with", "repo", "vuln_rev", "fixed_rev", "member", "ground_truth", "granularity", "source",
                "excluded", "expected_rules", "expected_reason", "frozen", "review")
 
 GIT_ENV = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull,
@@ -465,8 +469,8 @@ def plain(value: str) -> str:
     return value if re.fullmatch(r"[A-Za-z][A-Za-z0-9_./:+-]*", value) and value not in ("null", "true", "false") else scalar(value)
 
 
-def dump_cases(doc: dict) -> str:
-    out = [HEADER.rstrip("\n"), ""]
+def dump_cases(doc: dict, header: str = HEADER) -> str:
+    out = [header.rstrip("\n"), ""]
     amendments = doc.get("amendments") or []
     if amendments:
         out.append("amendments:")
@@ -485,7 +489,7 @@ def dump_cases(doc: dict) -> str:
                 out.extend(f"      - {scalar(entry)}" for entry in value)
             elif key == "expected_rules":
                 out.append(f"{lead}{key}: [" + ", ".join(plain(v) for v in value) + "]")
-            elif isinstance(value, str) and key in ("id", "class", "repo", "granularity", "source"):
+            elif isinstance(value, str) and key in ("id", "class", "repo", "granularity", "source", "source_set", "rudra_class"):
                 out.append(f"{lead}{key}: {plain(value)}")
             else:
                 out.append(f"{lead}{key}: {scalar(value)}")
@@ -501,19 +505,21 @@ def load_cases(path: Path) -> dict:
     return doc
 
 
-def new_entry(case_id: str, klass: str, record: dict, loc: dict | None) -> dict:
+def new_entry(case_id: str, klass: str, record: dict, loc: dict | None, freeze_date: datetime.date = FREEZE_DATE,
+              copied: dict | None = None) -> dict:
+    copied = copied or {}
     if record.get("status") != "ok":
-        return {"id": case_id, "class": klass, "repo": record.get("repo"), "vuln_rev": None, "fixed_rev": None,
+        return {"id": case_id, "class": klass, **copied, "repo": record.get("repo"), "vuln_rev": None, "fixed_rev": None,
                 "member": None, "ground_truth": [], "granularity": "file", "source": "diff",
                 "excluded": f"not rebuilt: {record.get('reason', 'not fetched')}",
                 "expected_rules": [], "expected_reason": "not decided: the case could not be rebuilt",
-                "frozen": {"date": FREEZE_DATE, "catalogue": CATALOGUE}}
-    return {"id": case_id, "class": klass, "repo": record["repo"], "vuln_rev": record["vuln_rev"],
+                "frozen": {"date": freeze_date, "catalogue": CATALOGUE}}
+    return {"id": case_id, "class": klass, **copied, "repo": record["repo"], "vuln_rev": record["vuln_rev"],
             "fixed_rev": record["fixed_rev"], "member": record.get("member"),
             "ground_truth": loc["ground_truth"], "granularity": loc["granularity"], "source": loc["source"],
             "excluded": loc["excluded"],
             "expected_rules": [], "expected_reason": "UNDECIDED",
-            "frozen": {"date": FREEZE_DATE, "catalogue": CATALOGUE}}
+            "frozen": {"date": freeze_date, "catalogue": CATALOGUE}}
 
 
 def show(case_id: str, row: dict, record: dict, repo: Path, advisory_db: Path, context: int) -> None:
@@ -540,7 +546,16 @@ def main() -> int:
                     help="re-derive the automatic fields of existing entries whose source is not manual")
     ap.add_argument("--show", action="store_true", help="print advisory text and the kept diff of the given cases")
     ap.add_argument("--context", type=int, default=6, help="context lines for --show")
+    ap.add_argument("--class", dest="klass", choices=sorted(set(CLASS_OF.values())),
+                    help="class of every case, instead of the class of its first RustSec category")
+    ap.add_argument("--freeze-date", type=datetime.date.fromisoformat, default=FREEZE_DATE,
+                    help=f"date stamped into `frozen` of new entries (default {FREEZE_DATE})")
+    ap.add_argument("--header", type=Path, help="file with the comment block for the top of --cases (default: RustXec's)")
+    ap.add_argument("--copy-columns", default="",
+                    help="comma-separated index columns copied into new entries when not empty")
     args = ap.parse_args()
+    header = args.header.read_text() if args.header else HEADER
+    copy_columns = [c for c in args.copy_columns.split(",") if c]
     logging.getLogger().setLevel(logging.ERROR)   # the parser warns on every file with a syntax error
 
     with args.metadata.open(encoding="utf-8-sig", newline="") as fh:
@@ -566,8 +581,7 @@ def main() -> int:
         if args.ids and case_id not in args.ids:
             continue
         record = records.get(case_id) or {"status": "failed", "reason": "no fetch record"}
-        categories = json.loads(row["categories"])
-        klass = CLASS_OF[categories[0]]
+        klass = args.klass or CLASS_OF[json.loads(row["categories"])[0]]
         loc = None
         if record.get("status") == "ok":
             repo = args.corpus / case_id / "repo.git"
@@ -586,7 +600,8 @@ def main() -> int:
                     "ground_truth": named,
                     "mapped": sum(1 for t in named if t.get("function")),
                     "in_diff_ground_truth": sum(1 for t in named if t.get("function") and (t["file"], t["function"]) in in_diff)}
-        entry = new_entry(case_id, klass, record, loc)
+        entry = new_entry(case_id, klass, record, loc, args.freeze_date,
+                          {c: row[c] for c in copy_columns if row.get(c)})
         old = existing.get(case_id)
         if old is None:
             doc["cases"].append(entry)
@@ -611,7 +626,7 @@ def main() -> int:
 
     order = {case_id: i for i, case_id in enumerate(rows)}
     doc["cases"].sort(key=lambda c: order.get(c["id"], len(order)))
-    args.cases.write_text(dump_cases(doc))
+    args.cases.write_text(dump_cases(doc, header))
     detail_path.write_text(json.dumps(details, indent=1, sort_keys=True) + "\n")
     yaml.safe_load(args.cases.read_text())    # the file must read back
     print(f"\n{added} added, {changed} rewritten, {differing} existing entries differ from the automatic result "

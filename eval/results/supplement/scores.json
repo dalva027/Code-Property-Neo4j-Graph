@@ -1,0 +1,3553 @@
+{
+ "RUSTSEC-2026-0408": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.3652198474719894,
+    "P": 2.659824875247152,
+    "T": 0.0,
+    "C": 0.18830618585820544,
+    "all": 4.213350908577347
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0406": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.0211480362537766,
+    "P": 2.533866094922522,
+    "T": 0.19491277653250172,
+    "C": 0.0,
+    "all": 5.7499269077088
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0405": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.298223215235663,
+    "P": 2.872646026172997,
+    "T": 0.21278859453133311,
+    "C": 0.0,
+    "all": 6.383657835939994
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0404": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.1523286556843604,
+    "P": 2.6438885499288185,
+    "T": 0.2033760423022168,
+    "C": 0.0,
+    "all": 5.999593247915396
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0402": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.1268912648779503,
+    "P": 2.622553964091184,
+    "T": 0.20173492031470647,
+    "C": 0.0,
+    "all": 5.951180149283841
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0401": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.220444629129441,
+    "P": 2.7010180760440474,
+    "T": 0.2077706212341575,
+    "C": 0.0,
+    "all": 6.129233326407646
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0400": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.0839633903700756,
+    "P": 2.586549940310386,
+    "T": 0.19896538002387584,
+    "C": 0.0,
+    "all": 5.869478710704337
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0399": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.0766177054386663,
+    "P": 2.5803890432711394,
+    "T": 0.19849146486701072,
+    "C": 0.0,
+    "all": 5.8554982135768165
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0397": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.236245954692557,
+    "P": 2.7142708007098864,
+    "T": 0.20879006159306818,
+    "C": 0.0,
+    "all": 6.159306816995511
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0396": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.310904624586137,
+    "P": 2.776887749652889,
+    "T": 0.21360674997329915,
+    "C": 0.0,
+    "all": 6.301399124212325
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0395": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.2094419712185527,
+    "P": 2.6917900403768504,
+    "T": 0.20706077233668083,
+    "C": 0.0,
+    "all": 6.108292783932084
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0386": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.4165968147527241,
+    "P": 2.2129086336965633,
+    "T": 0.13411567476948869,
+    "C": 0.0,
+    "all": 3.763621123218776
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0332": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 5.5,
+   "rule_rank": 5.5,
+   "pool": 10,
+   "hits": [
+    "dangerous-unsafe-op src/waveformat.rs:132"
+   ],
+   "noise": {
+    "U": 2.193352454867555,
+    "P": 4.8928631685507,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 7.086215623418256
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.33743883921039314,
+    "C": 0.0,
+    "all": 0.33743883921039314
+   }
+  }
+ },
+ "RUSTSEC-2026-0308": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.4532377644769576,
+    "P": 4.187295253577674,
+    "T": 0.09852459420182763,
+    "C": 0.0,
+    "all": 5.73905761225646
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.024631148550456908,
+    "C": 0.0,
+    "all": 0.024631148550456908
+   }
+  }
+ },
+ "RUSTSEC-2026-0306": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 5.138746145940391,
+    "P": 12.846865364850977,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 17.985611510791365
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0294": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 4.458125464388069,
+    "P": 9.446980150727098,
+    "T": 0.21229168878038424,
+    "C": 0.0,
+    "all": 14.117397303895553
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0267": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 8.266360505166475,
+    "P": 6.42939150401837,
+    "T": 0.2296211251435132,
+    "C": 0.0,
+    "all": 14.925373134328359
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0253": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 7.0,
+   "rule_rank": 7.0,
+   "pool": 13,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:1287"
+   ],
+   "noise": {
+    "U": 4.634581105169341,
+    "P": 2.4955436720142603,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 7.1301247771836005
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0221": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.3333333333333333,
+   "rule_rank": 1.3333333333333333,
+   "pool": 11,
+   "hits": [
+    "unsafe-send-sync-impl src/lib.rs:1083",
+    "unsafe-send-sync-impl src/lib.rs:1084",
+    "unsafe-send-sync-impl src/lib.rs:1499",
+    "unsafe-send-sync-impl src/lib.rs:1500",
+    "unsafe-send-sync-impl src/lib.rs:183"
+   ],
+   "noise": {
+    "U": 3.7593984962406015,
+    "P": 0.683526999316473,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 4.442925495557074
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0198": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.8458197611292073,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.8458197611292073
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0191": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.6365305552229275,
+    "P": 4.231030215942202,
+    "T": 0.7983075879136231,
+    "C": 0.039915379395681155,
+    "all": 6.705783738474434
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0186": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 5.335579893288402,
+    "P": 0.5616399887672002,
+    "T": 0.2808199943836001,
+    "C": 0.0,
+    "all": 6.178039876439202
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.2808199943836001,
+    "C": 0.0,
+    "all": 0.2808199943836001
+   }
+  }
+ },
+ "RUSTSEC-2026-0184": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.576299439308986,
+    "P": 5.4553720260645555,
+    "T": 0.24246097893620244,
+    "C": 0.0,
+    "all": 9.274132444309744
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0183": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 39.666666666666664,
+   "rule_rank": 39.666666666666664,
+   "pool": 118,
+   "hits": [
+    "dangerous-unsafe-op src/remote.rs:387",
+    "dangerous-unsafe-op src/remote.rs:388"
+   ],
+   "noise": {
+    "U": 3.586408121086864,
+    "P": 5.440398759953802,
+    "T": 0.24314631329402467,
+    "C": 0.0,
+    "all": 9.269953194334692
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0172": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.2876332101304417,
+    "P": 1.3950210691326421,
+    "T": 0.014381660506522082,
+    "C": 0.0,
+    "all": 1.6970359397696058
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.014381660506522082,
+    "C": 0.0,
+    "all": 0.014381660506522082
+   }
+  }
+ },
+ "RUSTSEC-2026-0143": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 48,
+   "hits": [],
+   "noise": {
+    "U": 7.514088916718848,
+    "P": 2.974326862867877,
+    "T": 1.408891671884784,
+    "C": 0.0,
+    "all": 11.897307451471509
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0142": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 48,
+   "hits": [],
+   "noise": {
+    "U": 7.514088916718848,
+    "P": 2.974326862867877,
+    "T": 1.408891671884784,
+    "C": 0.0,
+    "all": 11.897307451471509
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0135": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.27602237233965277,
+    "P": 1.4091668482603328,
+    "T": 0.014527493281034358,
+    "C": 0.0,
+    "all": 1.6997167138810199
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.014527493281034358,
+    "C": 0.0,
+    "all": 0.014527493281034358
+   }
+  }
+ },
+ "RUSTSEC-2026-0134": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 19,
+   "hits": [],
+   "noise": {
+    "U": 0.27602237233965277,
+    "P": 1.4091668482603328,
+    "T": 0.014527493281034358,
+    "C": 0.0,
+    "all": 1.6997167138810199
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.014527493281034358,
+    "C": 0.0,
+    "all": 0.014527493281034358
+   }
+  }
+ },
+ "RUSTSEC-2026-0122": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.794323111993529,
+    "P": 4.228252077358629,
+    "T": 0.22060445621001545,
+    "C": 0.0,
+    "all": 7.243179645562174
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0111": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.27602237233965277,
+    "P": 1.4091668482603328,
+    "T": 0.014527493281034358,
+    "C": 0.0,
+    "all": 1.6997167138810199
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.014527493281034358,
+    "C": 0.0,
+    "all": 0.014527493281034358
+   }
+  }
+ },
+ "RUSTSEC-2026-0097": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0970873786407767,
+    "P": 5.048543689320389,
+    "T": 0.0970873786407767,
+    "C": 0.0970873786407767,
+    "all": 5.339805825242719
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0012": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.3850415512465375,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.3850415512465375
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0008": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 39.0,
+   "rule_rank": 39.0,
+   "pool": 116,
+   "hits": [
+    "dangerous-unsafe-op src/buf.rs:47",
+    "dangerous-unsafe-op src/buf.rs:53"
+   ],
+   "noise": {
+    "U": 3.649864703291171,
+    "P": 5.56919010760808,
+    "T": 0.25171480712352906,
+    "C": 0.0,
+    "all": 9.47076961802278
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2026-0002": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 5.218787635487756,
+    "P": 2.8101164191087915,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.028904054596548
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0170": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 14.018691588785046,
+    "P": 14.018691588785046,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 28.037383177570092
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0169": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.620625867118853,
+    "P": 12.640665947279174,
+    "T": 0.3083089255433945,
+    "C": 0.0,
+    "all": 15.569600739941421
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.616617851086789,
+    "C": 0.0,
+    "all": 0.616617851086789
+   }
+  }
+ },
+ "RUSTSEC-2025-0166": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 22.67156862745098,
+    "P": 6.740196078431373,
+    "T": 1.838235294117647,
+    "C": 0.0,
+    "all": 31.25
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0165": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 4,
+   "hits": [
+    "dangerous-unsafe-op src/tree.rs:65",
+    "dangerous-unsafe-op src/tree.rs:72",
+    "unsafe-length-from-input src/tree.rs:65",
+    "unsafe-length-from-input src/tree.rs:72"
+   ],
+   "noise": {
+    "U": 3.50109409190372,
+    "P": 4.3763676148796495,
+    "T": 2.1881838074398248,
+    "C": 0.0,
+    "all": 10.065645514223196
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0164": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 14.333333333333334,
+   "rule_rank": 14.333333333333334,
+   "pool": 36,
+   "hits": [
+    "dangerous-unsafe-op src/delaunay/triangle.rs:13",
+    "dangerous-unsafe-op src/delaunay/triangle.rs:19"
+   ],
+   "noise": {
+    "U": 1.8665422305179655,
+    "P": 9.332711152589827,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 11.199253383107793
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0162": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 8.0,
+   "rule_rank": 8.0,
+   "pool": 22,
+   "hits": [
+    "dangerous-unsafe-op src/vma_buffer.rs:184"
+   ],
+   "noise": {
+    "U": 4.382120946538125,
+    "P": 2.629272567922875,
+    "T": 2.044989775051125,
+    "C": 0.0,
+    "all": 9.056383289512123
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0106": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 19.0,
+   "rule_rank": 19.0,
+   "pool": 25,
+   "hits": [
+    "overflow-candidate src/utils/slice.rs:39"
+   ],
+   "noise": {
+    "U": 3.7608123354644603,
+    "P": 9.025949605114704,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 12.786761940579165
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0105": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 2.333333333333333,
+   "rule_rank": 2.333333333333333,
+   "pool": 6,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:410",
+    "dangerous-unsafe-op src/lib.rs:459"
+   ],
+   "noise": {
+    "U": 5.830903790087463,
+    "P": 2.9154518950437316,
+    "T": 1.9436345966958213,
+    "C": 0.0,
+    "all": 10.689990281827017
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0051": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.042433947157726,
+    "P": 5.924739791833467,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.967173738991193
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.16012810248198558,
+    "C": 0.0,
+    "all": 0.16012810248198558
+   }
+  }
+ },
+ "RUSTSEC-2025-0033": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.597122302158273,
+    "P": 19.18465227817746,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 22.781774580335732
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 1.1990407673860912,
+    "C": 0.0,
+    "all": 1.1990407673860912
+   }
+  }
+ },
+ "RUSTSEC-2025-0032": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.717472118959108,
+    "P": 24.1635687732342,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 27.881040892193308
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2025-0023": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 27.0,
+   "rule_rank": 70.42857142857143,
+   "pool": 168,
+   "hits": [
+    "unsafe-send-sync-impl src/sync/broadcast.rs:400",
+    "unsafe-send-sync-impl src/sync/broadcast.rs:401",
+    "unsafe-send-sync-impl src/sync/broadcast.rs:469",
+    "unsafe-send-sync-impl src/sync/broadcast.rs:470",
+    "unsafe-send-sync-impl src/sync/broadcast.rs:472"
+   ],
+   "noise": {
+    "U": 1.535134932744241,
+    "P": 2.7988130786007805,
+    "T": 0.2152933137385216,
+    "C": 0.0,
+    "all": 4.5492413250835435
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0435": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.348265895953757,
+    "P": 5.509393063583815,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 7.857658959537572
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0431": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 7,
+   "hits": [],
+   "noise": {
+    "U": 1.0607667828458858,
+    "P": 12.426125170480375,
+    "T": 0.7576905591756327,
+    "C": 0.0,
+    "all": 14.244582512501895
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0429": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 8.88666999500749,
+    "P": 5.691462805791313,
+    "T": 0.6323847561990348,
+    "C": 0.0,
+    "all": 15.210517556997836
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0428": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.8443908323281062,
+    "P": 0.12062726176115803,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.9650180940892642
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0424": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 6.6,
+   "rule_rank": 6.6,
+   "pool": 32,
+   "hits": [
+    "dangerous-unsafe-op src/observers/map.rs:1240",
+    "dangerous-unsafe-op src/observers/map.rs:1241",
+    "dangerous-unsafe-op src/observers/map.rs:1250"
+   ],
+   "noise": {
+    "U": 0.8413967185527976,
+    "P": 10.821296685831815,
+    "T": 1.0984901603328192,
+    "C": 0.0,
+    "all": 12.761183564717431
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0408": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 2.666666666666667,
+   "rule_rank": 2.666666666666667,
+   "pool": 7,
+   "hits": [
+    "dangerous-unsafe-op src/addr_validate.rs:93",
+    "dangerous-unsafe-op src/collector.rs:225"
+   ],
+   "noise": {
+    "U": 2.3761031907671417,
+    "P": 12.219959266802444,
+    "T": 1.0183299389002036,
+    "C": 0.0,
+    "all": 15.614392396469789
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0007": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 9.242144177449168,
+    "T": 1.8484288354898337,
+    "C": 0.0,
+    "all": 11.090573012939002
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2024-0002": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.0670142616163165,
+    "P": 3.0670142616163165,
+    "T": 0.4600521392424475,
+    "C": 0.0,
+    "all": 6.59408066247508
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 1.3801564177273424,
+    "C": 0.0,
+    "all": 1.3801564177273424
+   }
+  }
+ },
+ "RUSTSEC-2024-0001": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 6.342494714587738,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 6.342494714587738
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2023-0078": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 0.09438414346389806,
+    "P": 0.2831524303916942,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.37753657385559225
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2023-0058": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2023-0057": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.331002331002331,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.331002331002331
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2023-0056": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.1510240828269187,
+    "P": 4.276389826693675,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 7.427413909520594
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2023-0048": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.9800718719372754,
+    "P": 1.633453119895459,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.6135249918327346
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2023-0033": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 1,
+   "hits": [
+    "unsafe-length-from-input src/de/mod.rs:392"
+   ],
+   "noise": {
+    "U": 0.24881811395869619,
+    "P": 2.736999253545658,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.9858173675043544
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2022-0070": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.917300862506342,
+    "P": 5.707762557077626,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.625063419583968
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2022-0049": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 34.63203463203463,
+    "P": 4.329004329004329,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 38.96103896103896
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2022-0041": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 5.957634598411297,
+    "P": 3.5304501323918798,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 9.488084730803177
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2022-0022": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 3.8,
+   "rule_rank": 3.8,
+   "pool": 18,
+   "hits": [
+    "dangerous-unsafe-op src/proto/h1/role.rs:118",
+    "dangerous-unsafe-op src/proto/h1/role.rs:120",
+    "dangerous-unsafe-op src/proto/h1/role.rs:870",
+    "dangerous-unsafe-op src/proto/h1/role.rs:873"
+   ],
+   "noise": {
+    "U": 0.6404326478332029,
+    "P": 3.5935387461751938,
+    "T": 0.17789795773144523,
+    "C": 0.0,
+    "all": 4.411869351739842
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.03557959154628905,
+    "C": 0.0,
+    "all": 0.03557959154628905
+   }
+  }
+ },
+ "RUSTSEC-2022-0021": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 10.0,
+   "rule_rank": 10.0,
+   "pool": 19,
+   "hits": [
+    "dangerous-unsafe-op src/seg_queue.rs:63"
+   ],
+   "noise": {
+    "U": 14.5044319097502,
+    "P": 1.6116035455278002,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 16.116035455278002
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2022-0019": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 18.5,
+   "rule_rank": 18.5,
+   "pool": 36,
+   "hits": [
+    "dangerous-unsafe-op src/flavors/list.rs:75"
+   ],
+   "noise": {
+    "U": 1.996919039196668,
+    "P": 4.39322188623267,
+    "T": 0.057054829691333374,
+    "C": 0.0,
+    "all": 6.447195755120671
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2021-0154": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.08164598301763554,
+    "P": 8.001306335728282,
+    "T": 1.6329196603527107,
+    "C": 0.0,
+    "all": 9.715871979098628
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.16329196603527107,
+    "C": 0.0,
+    "all": 0.16329196603527107
+   }
+  }
+ },
+ "RUSTSEC-2021-0145": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 4.9504950495049505,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 4.9504950495049505
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2021-0088": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 1,
+   "hits": [
+    "dangerous-unsafe-op src/snip.rs:17"
+   ],
+   "noise": {
+    "U": 0.8,
+    "P": 13.6,
+    "T": 2.4,
+    "C": 0.0,
+    "all": 16.8
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.8,
+    "C": 0.0,
+    "all": 0.8
+   }
+  }
+ },
+ "RUSTSEC-2021-0086": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 2,
+   "hits": [
+    "dangerous-unsafe-op src/go_offset_log.rs:219",
+    "dangerous-unsafe-op src/offset_log.rs:339"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 14.87603305785124,
+    "T": 3.3057851239669422,
+    "C": 0.0,
+    "all": 18.181818181818183
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2021-0005": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 0.9017132551848512,
+    "P": 2.7051397655545535,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.606853020739405
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2020-0161": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 1,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:50"
+   ],
+   "noise": {
+    "U": 4.739336492890995,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 4.739336492890995
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2020-0134": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 2.0,
+   "pool": 3,
+   "hits": [
+    "unsafe-send-sync-impl src/lib.rs:383"
+   ],
+   "noise": {
+    "U": 5.780346820809249,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.780346820809249
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2020-0127": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 7.666666666666667,
+   "rule_rank": 7.666666666666667,
+   "pool": 22,
+   "hits": [
+    "unsafe-send-sync-impl src/util.rs:26",
+    "unsafe-send-sync-impl src/util.rs:27"
+   ],
+   "noise": {
+    "U": 4.275165176836378,
+    "P": 10.687912942090945,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 14.963078118927323
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2020-0070": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.4,
+   "rule_rank": 1.4,
+   "pool": 20,
+   "hits": [
+    "unsafe-send-sync-impl src/mutex.rs:140",
+    "unsafe-send-sync-impl src/mutex.rs:141",
+    "unsafe-send-sync-impl src/mutex.rs:415",
+    "unsafe-send-sync-impl src/mutex.rs:600",
+    "unsafe-send-sync-impl src/mutex.rs:604"
+   ],
+   "noise": {
+    "U": 5.9993684875276285,
+    "P": 0.3157562361856647,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 6.315124723713294
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2020-0046": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.7987220447284346,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.7987220447284346
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2020-0026": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 12.0,
+   "rule_rank": 12.0,
+   "pool": 23,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:1138"
+   ],
+   "noise": {
+    "U": 12.761020881670534,
+    "P": 6.380510440835267,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 19.141531322505802
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ }
+}

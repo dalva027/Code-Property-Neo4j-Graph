@@ -18,5 +18,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 # `cargo metadata` downloads land in /usr/local/cargo/registry: mount a volume there to keep them.
 FROM rust:1-slim-bookworm
 RUN rustup component add rust-src
+# A scanned project's rust-toolchain file usually names a toolchain this image lacks (a nightly), and
+# `cargo metadata` then refuses to run; the extractor needs metadata and std sources only.
+ENV RUSTUP_TOOLCHAIN=$RUST_VERSION
 COPY --from=build /usr/local/bin/codegraph-extract /usr/local/bin/codegraph-extract
 ENTRYPOINT ["codegraph-extract"]

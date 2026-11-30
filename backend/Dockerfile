@@ -21,7 +21,11 @@ RUN rustup component add rust-src \
     && apt-get install -y --no-install-recommends python3 python3-venv \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/venv
-ENV PATH=/opt/venv/bin:$PATH
+# A scanned project's rust-toolchain file usually names a toolchain this image lacks (a nightly), and
+# `cargo metadata` then refuses to run; the extractor needs metadata and std sources only, so it
+# always uses the image's own toolchain.
+ENV PATH=/opt/venv/bin:$PATH \
+    RUSTUP_TOOLCHAIN=$RUST_VERSION
 COPY --from=extractor /usr/local/bin/codegraph-extract /usr/local/bin/codegraph-extract
 WORKDIR /app
 COPY backend/pyproject.toml ./

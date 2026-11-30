@@ -1,0 +1,19 @@
+# Hand-made resolutions for the U supplement, read by eval/rustxec/fetch.py --overrides.
+#
+#   [manual."RUSTSEC-..."]           link replaces the index's first fix link, why says where it came from
+#   [member_override."RUSTSEC-..."]  member is the workspace directory to analyze, why says why the
+#                                    package name did not find it
+#
+# Every entry is a judgment made by hand and is listed in README.md.
+
+[member_override."RUSTSEC-2026-0191"]
+member = ""
+why = "solana_rbpf was renamed solana-sbpf; the advisory's fix link is in the renamed repository anza-xyz/sbpf, whose root Cargo.toml names the package `solana-sbpf`"
+
+[member_override."RUSTSEC-2026-0142"]
+member = ""
+why = "mutringbuf is the archived predecessor of oneringbuf (the advisory says so); its fix link is the oneringbuf pull request, whose root Cargo.toml names the package `oneringbuf`"
+
+[manual."RUSTSEC-2026-0306"]
+link = "https://github.com/nervosnetwork/faster-hex/pull/74"
+why = "the first link, pull request #72, is the 1.0 rewrite, and its parent is the merge of pull request #74, so the vulnerable snapshot was already fixed (hex_decode_avx2 loops on src.len() >= 64). The advisory's second link, #74, is the 0.10.1 backport that the advisory text calls the fix. Chosen by hand on 2026-11-25 during the ground-truth review; a judgment, to be confirmed"

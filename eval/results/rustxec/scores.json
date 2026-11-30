@@ -1,0 +1,8075 @@
+{
+ "RUSTSEC-2025-0022": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.8973509933774833,
+    "P": 6.240448293428426,
+    "T": 0.2228731533367295,
+    "C": 0.031839021905247074,
+    "all": 9.392511462047885
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.031839021905247074,
+    "P": 8.883087111563933,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.91492613346918
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2025-0021": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 1.1578541103820919,
+    "P": 7.333076032419915,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.490930142802007
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 5.78927055191046,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.78927055191046
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": ":11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     qltest_edition: None,\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     sysroot: None,\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     sysroot_src: None,\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     rustc_src: None,\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     build_script_command: [],\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     extra_includes: [],\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     proc_macro_server: None,\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     extract_dependencies_as_source: false,\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]     force_library_mode: false,\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout] }\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout] \u001b[32m INFO\u001b[0m number of inputs: 29\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout] \u001b[32m INFO\u001b[0m found manifests:\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout]   /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2025-0021/vuln/Cargo.toml\n[2026-11-26 00:11:58] [build-stdout] [2026-11-26 00:11:58] [build-stdout] \u001b[32m INFO\u001b[0m project Rust toolchain: 1.99.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)\n[2026-11-26 00:13:08] [build-stdout] [2026-11-26 00:13:08] [ERROR] Spawned process exited abnormally (code 137; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index11190949257028602146.list])\n[2026-11-26 00:13:08] [build-stderr] A fatal error occurred: Exit status 137 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index11190949257028602146.list]\n[2026-11-26 00:13:08] [ERROR] Spawned process exited abnormally (code 2; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh])\nA fatal error occurred: Exit status 2 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh]\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2025-0020": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.2406801290307334,
+    "P": 3.710224385863336,
+    "T": 0.35448003686592383,
+    "C": 0.0,
+    "all": 5.305384551759993
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.023632002457728257,
+    "P": 4.194680436246766,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 4.218312438704493
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2025-0018": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.5384615384615385,
+    "P": 12.307692307692308,
+    "T": 0.5128205128205128,
+    "C": 0.0,
+    "all": 14.35897435897436
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 35.38461538461539,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 35.38461538461539
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.5128205128205128,
+    "C": 0.0,
+    "all": 0.5128205128205128
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2025-0016": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.237136465324385,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.237136465324385
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.7457121551081283,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.7457121551081283
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2025-0015": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 6,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 3.9735099337748343,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.9735099337748343
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 9,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 5.960264900662252,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.960264900662252
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2025-0005": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 6.0,
+   "rule_rank": 6.0,
+   "pool": 43,
+   "hits": [
+    "dangerous-unsafe-op src/covdir.rs:64",
+    "unsafe-length-from-input src/covdir.rs:64"
+   ],
+   "noise": {
+    "U": 0.5138306071765009,
+    "P": 9.591504667294682,
+    "T": 2.997345208529588,
+    "C": 0.0856384345294168,
+    "all": 13.188318917530188
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 29.71653678170763,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 29.71653678170763
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0856384345294168,
+    "all": 0.0856384345294168
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0441": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.8929069702550365,
+    "P": 8.064066075115798,
+    "T": 0.25113008538422904,
+    "C": 0.0,
+    "all": 9.208103130755065
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.08371002846140968,
+    "P": 130.75506445672193,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 130.83877448518334
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0437": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 380,
+   "hits": [],
+   "noise": {
+    "U": 0.7686148919135308,
+    "P": 12.201761409127302,
+    "T": 0.32025620496397117,
+    "C": 0.0,
+    "all": 13.290632506004805
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 795,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 25.460368294635707,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 25.460368294635707
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0406": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.3822995316830737,
+    "P": 14.240657555194495,
+    "T": 0.0,
+    "C": 0.4778744146038421,
+    "all": 15.10083150148141
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 32.6866099589028,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 32.6866099589028
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0401": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 8.0,
+   "rule_rank": 24.0,
+   "pool": 187,
+   "hits": [
+    "unbounded-recursion src/inflate.rs:1384"
+   ],
+   "noise": {
+    "U": 8.314436885865458,
+    "P": 13.773410598807423,
+    "T": 0.08398421096833796,
+    "C": 0.0,
+    "all": 22.17183169564122
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 11.6125,
+   "rule_rank": null,
+   "pool": 928,
+   "hits": [
+    "clippy::arithmetic_side_effects src/inflate.rs:1089",
+    "clippy::arithmetic_side_effects src/inflate.rs:1131",
+    "clippy::arithmetic_side_effects src/inflate.rs:1132",
+    "clippy::arithmetic_side_effects src/inflate.rs:1133",
+    "clippy::arithmetic_side_effects src/inflate.rs:1141"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 77.93734777861762,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 77.93734777861762
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0399": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 4.278592908030435,
+    "T": 0.18163837817110334,
+    "C": 0.0,
+    "all": 4.460231286201538
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 5.2675129669619976,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.2675129669619976
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0377": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.666317643139308,
+    "P": 3.2839940983294467,
+    "T": 0.47594117367093425,
+    "C": 0.0,
+    "all": 4.426252915139688
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 8.281376421874256,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.281376421874256
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0376": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.9113149847094801,
+    "T": 0.45871559633027525,
+    "C": 0.0,
+    "all": 2.3700305810397553
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 2.90519877675841,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.90519877675841
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0373": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 10.622088720560708,
+    "T": 0.0,
+    "C": 0.13059945148230379,
+    "all": 10.75268817204301
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 32.78046232205825,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 32.78046232205825
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0369": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 3.657142857142857,
+    "T": 0.45714285714285713,
+    "C": 0.0,
+    "all": 4.114285714285714
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 11.657142857142857,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 11.657142857142857
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.22857142857142856,
+    "C": 0.0,
+    "all": 0.22857142857142856
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0363": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.6114753541461426,
+    "P": 3.4650270068281412,
+    "T": 0.0,
+    "C": 0.18683969154465468,
+    "all": 4.263342052518939
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 2.955464211706356,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.955464211706356
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.033970853008119035,
+    "all": 0.033970853008119035
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0362": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 12,
+   "hits": [],
+   "noise": {
+    "U": 0.4095842719639566,
+    "P": 2.4575056317837394,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.8670899037476962
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 165,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 33.79070243702642,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 33.79070243702642
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0357": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 60.5,
+   "rule_rank": 60.5,
+   "pool": 120,
+   "hits": [
+    "dangerous-unsafe-op src/bio.rs:66"
+   ],
+   "noise": {
+    "U": 3.8698442387693897,
+    "P": 6.352994291979748,
+    "T": 0.3224870198974491,
+    "C": 0.032248701989744916,
+    "all": 10.577574252636332
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 0.032248701989744916,
+    "P": 8.674900835241381,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.707149537231127
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0356": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 4.3062876506024095,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 4.3062876506024095
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 5.4593373493975905,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.4593373493975905
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0350": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 13,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.7361111111111112,
+    "T": 7.523148148148148,
+    "C": 1.7361111111111112,
+    "all": 10.99537037037037
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 34.72222222222222,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 34.72222222222222
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": ":13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     qltest_edition: None,\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     sysroot: None,\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     sysroot_src: None,\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     rustc_src: None,\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     build_script_command: [],\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     extra_includes: [],\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     proc_macro_server: None,\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     extract_dependencies_as_source: false,\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]     force_library_mode: false,\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout] }\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout] \u001b[32m INFO\u001b[0m number of inputs: 17\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout] \u001b[32m INFO\u001b[0m found manifests:\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout]   /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0350/vuln/Cargo.toml\n[2026-11-26 00:13:46] [build-stdout] [2026-11-26 00:13:46] [build-stdout] \u001b[32m INFO\u001b[0m project Rust toolchain: 1.99.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)\n[2026-11-26 00:15:08] [build-stdout] [2026-11-26 00:15:08] [ERROR] Spawned process exited abnormally (code 137; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index11375361774905536130.list])\n[2026-11-26 00:15:08] [build-stderr] A fatal error occurred: Exit status 137 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index11375361774905536130.list]\n[2026-11-26 00:15:08] [ERROR] Spawned process exited abnormally (code 2; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh])\nA fatal error occurred: Exit status 2 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh]\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0345": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.1094221598110644,
+    "P": 5.68083379685776,
+    "T": 0.0820666198582983,
+    "C": 0.0091185133175887,
+    "all": 5.881441089844712
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "TLE_DYNAMIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR\n\n  --- stderr\n  Building nettle-sys failed.\n  Because: \n  pkg-config exited with status code 1\n  > PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags nettle\n\n  The system library `nettle` required by crate `nettle-sys` was not found.\n  The file `nettle.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.\n  The PKG_CONFIG_PATH environment variable is not set.\n\n  HINT: if you have installed the library, try setting PKG_CONFIG_PATH to the directory containing `nettle.pc`.\n\n\n  Please make sure the necessary build dependencies are installed.\n\n  If you are using Debian (or a derivative), try:\n\n      $ sudo apt install clang llvm pkg-config nettle-dev\n\n  If you are using Arch (or a derivative), try:\n\n      $ sudo pacman -S clang pkg-config nettle --needed\n\n  If you are using Fedora (or a derivative), try:\n\n      $ sudo dnf install clang pkg-config nettle-devel\n\n  See https://gitlab.com/sequoia-pgp/nettle-sys#building for more information.\n\n  Error: \"Building nettle-sys failed.\"\nwarning: build failed, waiting for other jobs to finish...\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.1003036464934757,
+    "C": 0.0091185133175887,
+    "all": 0.1094221598110644
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0343": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 9.900990099009901,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 9.900990099009901
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0341": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 3.6798528058877644,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.6798528058877644
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.9199632014719411,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.9199632014719411
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0336": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 5.40185072102964,
+    "T": 0.16440415237916295,
+    "C": 0.0,
+    "all": 5.566254873408803
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 5.331391798581427,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.331391798581427
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.046972614965475126,
+    "C": 0.0,
+    "all": 0.046972614965475126
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0335": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 6.143584342636475,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 6.143584342636475
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 21.76584167105494,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 21.76584167105494
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "2024-0335/vuln/gix-transport/tests/client/git.rs:154:10: expected an item\n[2026-11-26 00:16:23] [build-stdout] [2026-11-26 00:16:23] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0335/vuln/gix-transport/tests/client/git.rs:220:2: expected SEMICOLON\n[2026-11-26 00:16:23] [build-stdout] [2026-11-26 00:16:23] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0335/vuln/gix-transport/tests/client/git.rs:220:2: expected an item\n[2026-11-26 00:16:23] [build-stdout] [2026-11-26 00:16:23] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0335/vuln/gix-transport/tests/client/git.rs:242:58: expected SEMICOLON\n[2026-11-26 00:16:23] [build-stdout] [2026-11-26 00:16:23] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0335/vuln/gix-transport/tests/client/git.rs:242:58: expected an item\n[2026-11-26 00:16:23] [build-stdout] [2026-11-26 00:16:23] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0335/vuln/gix-transport/tests/client/git.rs:271:20: expected SEMICOLON\n[2026-11-26 00:16:23] [build-stdout] [2026-11-26 00:16:23] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0335/vuln/gix-transport/tests/client/git.rs:271:20: expected an item\n[2026-11-26 00:16:43] [build-stdout] [2026-11-26 00:16:43] [ERROR] Spawned process exited abnormally (code 137; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index555969930920608988.list])\n[2026-11-26 00:16:43] [build-stderr] A fatal error occurred: Exit status 137 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index555969930920608988.list]\n[2026-11-26 00:16:43] [ERROR] Spawned process exited abnormally (code 2; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh])\nA fatal error occurred: Exit status 2 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh]\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0021": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 10,
+   "hits": [],
+   "noise": {
+    "U": 2.482005460412013,
+    "P": 1.9856043683296103,
+    "T": 1.2410027302060065,
+    "C": 0.0,
+    "all": 5.70861255894763
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.4892032762472078,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.4892032762472078
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0012": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 54.5,
+   "rule_rank": null,
+   "pool": 66,
+   "hits": [
+    "overflow-candidate src/de/mod.rs:276"
+   ],
+   "noise": {
+    "U": 0.2591344908007256,
+    "P": 17.880279865250063,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 18.13941435605079
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": true,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 233,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 60.37833635656906,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 60.37833635656906
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0011": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 17.980895298745082,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 17.980895298745082
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 23.599925079602922,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 23.599925079602922
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.1873009926952613,
+    "C": 0.0,
+    "all": 0.1873009926952613
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0010": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "   Checking futures-sink v0.3.34\n    Checking hashbrown v0.17.2\n    Checking smallvec v1.16.6\n    Checking futures-task v0.3.34\n    Checking futures-util v0.3.34\n    Checking indexmap v2.14.2\n    Checking icu_normalizer v2.4.0\n    Checking tokio-util v0.7.20\n    Checking icu_properties v2.4.0\n    Checking tracing v0.1.44\n    Checking log v0.4.35\n    Checking percent-encoding v2.3.2\n   Compiling serde v1.0.229\n   Compiling zmij v1.0.23\n    Checking openssl-probe v0.2.2\n    Checking slab v0.4.12\n   Compiling unicase v2.10.0\n    Checking try-lock v0.2.5\n    Checking want v0.3.2\n   Compiling mime_guess v2.0.5\n    Checking h2 v0.3.27\n    Checking form_urlencoded v1.2.3\n   Compiling encoding_rs v0.8.44\n    Checking idna_adapter v1.2.2\n    Checking http-body v0.4.6\n    Checking futures-channel v0.3.34\n    Checking socket2 v0.5.10\n    Checking httpdate v1.0.3\n    Checking tower-service v0.3.3\n   Compiling serde_json v1.0.154\n    Checking idna v1.1.0\n    Checking hyper v0.14.32\n    Checking tokio-native-tls v0.3.1\n   Compiling thiserror v2.0.21\n   Compiling multiversion_no_op v1.0.0\n    Checking ryu v1.0.23\n    Checking mime v0.3.18\n    Checking memchr v2.8.3\n    Checking base64 v0.21.7\n    Checking scopeguard v1.2.0\n    Checking simdutf8 v0.1.5\n    Checking rustls-pemfile v1.0.4\n    Checking hyper-tls v0.5.0\n    Checking serde_urlencoded v0.7.1\n    Checking url v2.5.9\n   Compiling thiserror-impl v2.0.21\n    Checking ipnet v2.12.2\n    Checking time-core v0.1.9\n    Checking powerfmt v0.2.1\n    Checking num-conv v0.2.2\n    Checking sync_wrapper v0.1.2\n    Checking deranged v0.5.9\n    Checking reqwest v0.11.27\n    Checking time v0.3.55\n   Compiling serde_derive v1.0.229\n   Compiling serde_repr v0.1.21\n    Checking hmac-sha256 v1.1.15\n    Checking base64 v0.13.1\n    Checking svix v1.16.0 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0010/vuln/rust)\nerror: could not compile `svix` (lib) due to 77 previous errors; 4 warnings emitted\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2024-0009": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 3,
+   "hits": [
+    "header-injection src/conn.rs:806"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 4.817518248175182,
+    "T": 0.43795620437956206,
+    "C": 0.0,
+    "all": 5.255474452554744
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 10.802919708029197,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 10.802919708029197
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     qltest_edition: None,\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     sysroot: None,\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     sysroot_src: None,\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     rustc_src: None,\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     build_script_command: [],\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     extra_includes: [],\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     proc_macro_server: None,\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     extract_dependencies_as_source: false,\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]     force_library_mode: false,\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout] }\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout] \u001b[32m INFO\u001b[0m number of inputs: 37\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout] \u001b[32m INFO\u001b[0m found manifests:\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout]   /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2024-0009/vuln/Cargo.toml\n[2026-11-26 00:18:25] [build-stdout] [2026-11-26 00:18:25] [build-stdout] \u001b[32m INFO\u001b[0m project Rust toolchain: 1.99.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)\n[2026-11-26 00:19:11] [build-stdout] [2026-11-26 00:19:11] [ERROR] Spawned process exited abnormally (code 137; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index4394652166112751581.list])\n[2026-11-26 00:19:11] [build-stderr] A fatal error occurred: Exit status 137 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index4394652166112751581.list]\n[2026-11-26 00:19:11] [ERROR] Spawned process exited abnormally (code 2; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh])\nA fatal error occurred: Exit status 2 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh]\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0085": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 3.5,
+   "rule_rank": 3.5,
+   "pool": 11,
+   "hits": [
+    "panic-reachable-from-entry src/decoder.rs:453"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 3.1605562579013906,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.1605562579013906
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 8.8,
+   "rule_rank": null,
+   "pool": 43,
+   "hits": [
+    "clippy::arithmetic_side_effects src/decoder.rs:366",
+    "clippy::indexing_slicing src/decoder.rs:310",
+    "clippy::indexing_slicing src/decoder.rs:311",
+    "clippy::unwrap_used src/decoder.rs:453"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 13.59039190897598,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 13.59039190897598
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0082": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 3.6874855957593917,
+    "T": 0.46093569946992397,
+    "C": 0.0,
+    "all": 4.148421295229316
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 11.753860336483061,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 11.753860336483061
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.23046784973496198,
+    "C": 0.0,
+    "all": 0.23046784973496198
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0080": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 7.0,
+   "rule_rank": null,
+   "pool": 10,
+   "hits": [
+    "unchecked-index src/in_place.rs:88"
+   ],
+   "noise": {
+    "U": 13.245033112582782,
+    "P": 8.830022075055188,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 22.075055187637968
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 2.1714285714285717,
+   "rule_rank": null,
+   "pool": 75,
+   "hits": [
+    "clippy::arithmetic_side_effects src/in_place.rs:107",
+    "clippy::arithmetic_side_effects src/in_place.rs:110",
+    "clippy::arithmetic_side_effects src/in_place.rs:120",
+    "clippy::arithmetic_side_effects src/in_place.rs:121",
+    "clippy::arithmetic_side_effects src/in_place.rs:125"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 165.56291390728478,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 165.56291390728478
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0077": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 20.666666666666668,
+   "rule_rank": 20.666666666666668,
+   "pool": 44,
+   "hits": [
+    "unchecked-index src/protocol.rs:743",
+    "unchecked-index src/protocol.rs:815"
+   ],
+   "noise": {
+    "U": 0.6417112299465241,
+    "P": 9.411764705882353,
+    "T": 2.3529411764705883,
+    "C": 0.21390374331550802,
+    "all": 12.620320855614974
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "nged=LIBSODIUM_NO_PKG_CONFIG\n  cargo:rerun-if-env-changed=PKG_CONFIG_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG\n  cargo:rerun-if-env-changed=PKG_CONFIG\n  cargo:rerun-if-env-changed=LIBSODIUM_STATIC\n  cargo:rerun-if-env-changed=LIBSODIUM_DYNAMIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR\n\n  --- stderr\n\n  thread 'main' (883) panicked at /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsodium-sys-stable-1.20.3/build.rs:128:13:\n  Error: `PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=\"1\" PKG_CONFIG_ALLOW_SYSTEM_LIBS=\"1\" \"pkg-config\" \"--libs\" \"--cflags\" \"libsodium\"` did not exit successfully: exit status: 1\n  error: could not find system library 'libsodium' required by the 'libsodium-sys-stable' crate\n\n  --- stderr\n  Package libsodium was not found in the pkg-config search path.\n  Perhaps you should add the directory containing `libsodium.pc'\n  to the PKG_CONFIG_PATH environment variable\n  Package 'libsodium', required by 'virtual:world', not found\n\n  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nwarning: build failed, waiting for other jobs to finish...\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0074": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.09531849995914922,
+    "P": 0.10212696424194559,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.1974454642010948
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.10212696424194559,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.10212696424194559
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0070": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.3837638376383763,
+    "P": 5.07380073800738,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 6.4575645756457565
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0068": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 13.136288998357964,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 13.136288998357964
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 18.0623973727422,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 18.0623973727422
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0066": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.18372221201543268,
+    "P": 9.920999448833363,
+    "T": 3.306999816277788,
+    "C": 0.0,
+    "all": 13.411721477126585
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 34.90722028293221,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 34.90722028293221
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.36744442403086536,
+    "C": 0.0,
+    "all": 0.36744442403086536
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0062": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 12.666666666666666,
+   "rule_rank": 12.666666666666666,
+   "pool": 73,
+   "hits": [
+    "panic-reachable-from-entry src/decode/content.rs:1175",
+    "panic-reachable-from-entry src/oid.rs:180",
+    "unchecked-index src/oid.rs:115",
+    "unchecked-index src/tag.rs:429"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 9.24075924075924,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 9.24075924075924
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 19.285714285714285,
+   "rule_rank": null,
+   "pool": 269,
+   "hits": [
+    "clippy::arithmetic_side_effects src/decode/content.rs:689",
+    "clippy::arithmetic_side_effects src/tag.rs:425",
+    "clippy::arithmetic_side_effects src/tag.rs:439",
+    "clippy::indexing_slicing src/oid.rs:115",
+    "clippy::indexing_slicing src/string/octet.rs:692"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 33.591408591408594,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 33.591408591408594
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.12487512487512488,
+    "C": 0.0,
+    "all": 0.12487512487512488
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0044": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 3.9527027027027026,
+    "P": 6.52027027027027,
+    "T": 0.2702702702702703,
+    "C": 0.033783783783783786,
+    "all": 10.777027027027026
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.033783783783783786,
+    "P": 8.885135135135135,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.91891891891892
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0039": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.5782017924255565,
+    "P": 13.009540329575021,
+    "T": 0.5782017924255565,
+    "C": 0.0,
+    "all": 14.165943914426135
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 30.933795894767275,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 30.933795894767275
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0030": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.4265335235378032,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.4265335235378032
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 13.552068473609129,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 13.552068473609129
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2023-0024": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 4.045335658238884,
+    "P": 6.451612903225806,
+    "T": 0.27898866608544026,
+    "C": 0.03487358326068003,
+    "all": 10.81081081081081
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.03487358326068003,
+    "P": 8.753269398430689,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.788142981691369
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0102": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.1361054305839582,
+    "P": 10.497614178595773,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 11.633719609179732
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "error: failed to load manifest for workspace member `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0102/vuln/crates/bench-api`\nreferenced by workspace at `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0102/vuln/Cargo.toml`\n\nCaused by:\n  failed to load manifest for dependency `wasi-cap-std-sync`\n\nCaused by:\n  failed to load manifest for dependency `wasi-common`\n\nCaused by:\n  failed to load manifest for dependency `wiggle`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-macro`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-generate`\n\nCaused by:\n  failed to load manifest for dependency `witx`\n\nCaused by:\n  failed to read `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0102/vuln/crates/wasi-common/WASI/tools/witx/Cargo.toml`\n\nCaused by:\n  No such file or directory (os error 2)\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0101": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.0633449794926326,
+    "P": 8.557395311154995,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 9.620740290647628
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "error: failed to load manifest for workspace member `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0101/vuln/crates/bench-api`\nreferenced by workspace at `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0101/vuln/Cargo.toml`\n\nCaused by:\n  failed to load manifest for dependency `wasi-cap-std-sync`\n\nCaused by:\n  failed to load manifest for dependency `wasi-common`\n\nCaused by:\n  failed to load manifest for dependency `wiggle`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-macro`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-generate`\n\nCaused by:\n  failed to load manifest for dependency `witx`\n\nCaused by:\n  failed to read `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0101/vuln/crates/wasi-common/WASI/tools/witx/Cargo.toml`\n\nCaused by:\n  No such file or directory (os error 2)\nerror: failed to load manifest for workspace member `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0101/vuln/crates/bench-api`\nreferenced by workspace at `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0101/vuln/Cargo.toml`\n\nCaused by:\n  failed to load manifest for dependency `wasi-cap-std-sync`\n\nCaused by:\n  failed to load manifest for dependency `wasi-common`\n\nCaused by:\n  failed to load manifest for dependency `wiggle`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-macro`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-generate`\n\nCaused by:\n  failed to load manifest for dependency `witx`\n\nCaused by:\n  failed to read `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0101/vuln/crates/wasi-common/WASI/tools/witx/Cargo.toml`\n\nCaused by:\n  No such file or directory (os error 2)\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0098": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.1361054305839582,
+    "P": 10.497614178595773,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 11.633719609179732
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "error: failed to load manifest for workspace member `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0098/vuln/crates/bench-api`\nreferenced by workspace at `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0098/vuln/Cargo.toml`\n\nCaused by:\n  failed to load manifest for dependency `wasi-cap-std-sync`\n\nCaused by:\n  failed to load manifest for dependency `wasi-common`\n\nCaused by:\n  failed to load manifest for dependency `wiggle`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-macro`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-generate`\n\nCaused by:\n  failed to load manifest for dependency `witx`\n\nCaused by:\n  failed to read `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0098/vuln/crates/wasi-common/WASI/tools/witx/Cargo.toml`\n\nCaused by:\n  No such file or directory (os error 2)\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0093": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.567398119122257,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.567398119122257
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 6.661442006269592,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 6.661442006269592
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0091": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.212122819112266,
+    "P": 6.045500344699581,
+    "T": 0.9015219812271305,
+    "C": 0.0,
+    "all": 7.159145145038978
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "warning: virtual workspace defaulting to `resolver = \"1\"` despite one or more workspace members being on edition 2021 which implies `resolver = \"2\"`\n  |\n  = note: to keep the current resolver, specify `workspace.resolver = \"1\"` in the workspace root's manifest\n  = note: to use the edition 2021 resolver, specify `workspace.resolver = \"2\"` in the workspace root's manifest\n  = note: for more details see https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions\nerror: failed to select a version for the requirement `cargo_toml = \"^0.11\"`\n  version 0.11.1 is yanked\n  version 0.11.2 is yanked\n  version 0.11.3 is yanked\n  version 0.11.4 is yanked\n  version 0.11.5 is yanked\n  version 0.11.6 is yanked\n  version 0.11.7 is yanked\n  version 0.11.8 is yanked\nlocation searched: crates.io index\nrequired by package `tauri v1.1.1 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0091/vuln/core/tauri)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.106061409556133,
+    "C": 0.0,
+    "all": 0.106061409556133
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0072": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 5,
+   "hits": [
+    "open-redirect src/response_builder.rs:104"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 4.071246819338422,
+    "T": 2.544529262086514,
+    "C": 0.0,
+    "all": 6.6157760814249365
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "g litemap v0.8.3\n    Checking writeable v0.6.4\n    Checking utf8_iter v1.1.0\n   Compiling icu_properties_data v2.4.0\n   Compiling icu_normalizer_data v2.4.0\n    Checking smallvec v1.16.6\n    Checking bytes v1.12.2\n   Compiling zerocopy v0.8.66\n    Checking itoa v1.0.19\n    Checking cfg-if v1.0.5\n    Checking getrandom v0.2.17\n   Compiling synstructure v0.14.0\n   Compiling zerofrom-derive v0.1.8\n    Checking zerofrom v0.1.8\n   Compiling yoke-derive v0.8.4\n   Compiling zerovec-derive v0.11.7\n    Checking yoke v0.8.4\n   Compiling displaydoc v0.2.7\n    Checking zerovec v0.11.9\n    Checking potential_utf v0.1.6\n    Checking pin-project-lite v0.2.18\n   Compiling httparse v1.10.1\n    Checking tinystr v0.8.5\n    Checking zerotrie v0.2.5\n    Checking icu_locale_core v2.4.0\n    Checking icu_collections v2.4.0\n   Compiling unicase v2.10.0\n   Compiling mime_guess v2.0.5\n    Checking icu_provider v2.4.0\n    Checking icu_properties v2.4.0\n    Checking icu_normalizer v2.4.0\n    Checking ppv-lite86 v0.2.21\n   Compiling tokio-macros v2.7.2\n    Checking idna_adapter v1.2.2\n    Checking rand_core v0.6.4\n    Checking http v1.5.0\n    Checking socket2 v0.6.5\n    Checking mio v1.2.5\n    Checking futures-core v0.3.34\n    Checking percent-encoding v2.3.2\n    Checking tokio v1.54.1\n    Checking form_urlencoded v1.2.3\n    Checking http-body v1.1.0\n    Checking rand_chacha v0.3.1\n    Checking idna v1.1.0\n   Compiling futures-macro v0.3.34\n    Checking slab v0.4.12\n    Checking futures-task v0.3.34\n    Checking fnv v1.0.7\n    Checking atomic-waker v1.1.2\n    Checking mime v0.3.18\n    Checking httpdate v1.0.3\n    Checking http v0.2.12\n    Checking futures-util v0.3.34\n    Checking hyper v1.13.0\n    Checking url v2.5.9\n    Checking rand v0.8.8\n    Checking http-range v0.1.6\n    Checking hyper-staticfile v0.10.0-alpha.4 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0072/vuln)\nerror: could not compile `hyper-staticfile` (lib) due to 3 previous errors\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2022-0068": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 100.33333333333334,
+   "rule_rank": 100.33333333333334,
+   "pool": 166,
+   "hits": [
+    "overflow-candidate src/private/layout.rs:2480",
+    "overflow-candidate src/private/layout.rs:3810"
+   ],
+   "noise": {
+    "U": 18.037916436591203,
+    "P": 15.277010859561937,
+    "T": 2.484815019326339,
+    "C": 0.0,
+    "all": 35.79974231547948
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 32.36363636363636,
+   "rule_rank": null,
+   "pool": 355,
+   "hits": [
+    "clippy::arithmetic_side_effects src/private/layout.rs:2479",
+    "clippy::arithmetic_side_effects src/private/layout.rs:2495",
+    "clippy::arithmetic_side_effects src/private/layout.rs:2532",
+    "clippy::arithmetic_side_effects src/private/layout.rs:2549",
+    "clippy::arithmetic_side_effects src/private/layout.rs:2550"
+   ],
+   "noise": {
+    "U": 0.7362414872078041,
+    "P": 32.67071599484631,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 33.40695748205411
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0066": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 5.0761421319796955,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.0761421319796955
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.6920473773265652,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.6920473773265652
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0063": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 1.5,
+   "rule_rank": 1.5,
+   "pool": 2,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:211"
+   ],
+   "noise": {
+    "U": 1.9595035924232527,
+    "P": 7.838014369693011,
+    "T": 1.3063357282821686,
+    "C": 0.0,
+    "all": 11.103853690398433
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "warning: Cargo.toml: `package.edition` is unspecified, defaulting to `2015` while the latest is `2024`\nwarning: `linked_list_allocator` (manifest) generated 1 warning\n    Checking scopeguard v1.2.0\n    Checking lock_api v0.4.14\n    Checking spinning_top v0.2.5\n    Checking linked_list_allocator v0.10.1 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0063/vuln)\nerror: could not compile `linked_list_allocator` (lib) due to 1 previous error; 1 warning emitted\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0038": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 74.71428571428571,
+   "rule_rank": 74.71428571428571,
+   "pool": 124,
+   "hits": [
+    "unbounded-recursion src/validation/rules/no_fragment_cycles.rs:95",
+    "unbounded-recursion src/validation/rules/no_undefined_variables.rs:32",
+    "unbounded-recursion src/validation/rules/no_unused_fragments.rs:31",
+    "unbounded-recursion src/validation/rules/no_unused_variables.rs:32",
+    "unbounded-recursion src/validation/rules/overlapping_fields_can_be_merged.rs:267"
+   ],
+   "noise": {
+    "U": 0.20955574182732606,
+    "P": 3.5100586756077115,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.7196144174350376
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 80.5,
+   "rule_rank": null,
+   "pool": 160,
+   "hits": [
+    "clippy::indexing_slicing src/validation/rules/no_fragment_cycles.rs:110"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 4.191114836546522,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 4.191114836546522
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0028": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 10.424070125562663,
+    "P": 6.0807075732448865,
+    "T": 0.4738213693437574,
+    "C": 0.0,
+    "all": 16.978599068151308
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "warning: test/static/Cargo.toml: `package.edition` is unspecified, defaulting to `2015` while the latest is `2024`\nwarning: `static_tests` (manifest) generated 1 warning\n   Compiling memchr v2.8.3\n   Compiling regex-syntax v0.8.12\n   Compiling aho-corasick v1.1.5\n   Compiling regex-automata v0.4.19\n   Compiling find-msvc-tools v0.1.15\n   Compiling shlex v2.0.1\n   Compiling cc v1.11.3\n   Compiling regex v1.13.2\n   Compiling neon-build v0.10.0 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0028/vuln/crates/neon-build)\n    Checking semver-parser v0.7.0\n    Checking cfg-if v1.0.5\n    Checking smallvec v1.16.6\n   Compiling neon-sys v0.10.0 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0028/vuln/crates/neon-sys)\n    Checking semver v0.9.0\nerror: failed to run custom build command for `neon-sys v0.10.0 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2022-0028/vuln/crates/neon-sys)`\n\nCaused by:\n  process didn't exit successfully: `/target/RUSTSEC-2022-0028/debug/build/neon-sys-be4b13de100ee68e/build-script-build` (exit status: 101)\n  --- stderr\n\n  thread 'main' (273) panicked at crates/neon-sys/build.rs:160:14:\n  Failed to run \"npm install\" for neon-sys!: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0013": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.25502614017936837,
+    "P": 4.094586361768748,
+    "T": 0.0425043566965614,
+    "C": 0.0,
+    "all": 4.392116858644678
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 7.778297275470735,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 7.778297275470735
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0012": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.4634646061085013,
+    "P": 12.673603488899621,
+    "T": 0.7170976569931656,
+    "C": 0.029269292122170026,
+    "all": 14.883435044123457
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 10.580849102164464,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 10.580849102164464
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.21951969091627518,
+    "C": 0.0,
+    "all": 0.21951969091627518
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0003": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.9696117051209905,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.9696117051209905
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 2.8137310073157007,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.8137310073157007
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.5627462014631401,
+    "C": 0.0,
+    "all": 0.5627462014631401
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2022-0002": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 11.103853690398433,
+    "P": 3.2658393207054215,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 14.369693011103854
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.612671456564337,
+    "P": 5.551926845199216,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.164598301763553
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0143": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 3.3800912624640866,
+    "T": 0.16900456312320433,
+    "C": 0.0,
+    "all": 3.549095825587291
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 21.294574953523746,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 21.294574953523746
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.16900456312320433,
+    "C": 0.0,
+    "all": 0.16900456312320433
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0130": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 5.759539236861051,
+    "P": 4.319654427645788,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 10.079193664506839
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.7199424046076314,
+    "P": 4.319654427645788,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.0395968322534195
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0128": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.7363982139904084,
+    "P": 1.9293313488782315,
+    "T": 0.11024750565018467,
+    "C": 0.0,
+    "all": 3.775977068518825
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.027561876412546166,
+    "P": 1.7639600904029547,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.791521966815501
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0125": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 8.339124391938846,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.339124391938846
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 50.72967338429465,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 50.72967338429465
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0124": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.0059222466329163,
+    "P": 2.196962460597956,
+    "T": 0.24562313224076526,
+    "C": 0.0,
+    "all": 4.448507839471637
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.05458291827572561,
+    "P": 2.6745629955105548,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.729145913786281
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0118": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 35.333333333333336,
+   "rule_rank": 35.333333333333336,
+   "pool": 131,
+   "hits": [
+    "dangerous-unsafe-op src/array/array_binary.rs:420",
+    "dangerous-unsafe-op src/array/array_binary.rs:421"
+   ],
+   "noise": {
+    "U": 1.916297304018373,
+    "P": 8.762305993183247,
+    "T": 0.6143853951814631,
+    "C": 0.01462822369479674,
+    "all": 11.307616916077881
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "warning: virtual workspace defaulting to `resolver = \"1\"` despite one or more workspace members being on edition 2021 which implies `resolver = \"2\"`\n  |\n  = note: to keep the current resolver, specify `workspace.resolver = \"1\"` in the workspace root's manifest\n  = note: to use the edition 2021 resolver, specify `workspace.resolver = \"2\"` in the workspace root's manifest\n  = note: for more details see https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions\nerror: failed to select a version for `proc-macro2`.\n    ... required by package `syn v2.0.52`\n    ... which satisfies dependency `syn = \"^2.0.52\"` of package `futures-macro v0.3.31`\n    ... which satisfies dependency `futures-macro = \"=0.3.31\"` of package `futures-util v0.3.31`\n    ... which satisfies dependency `futures-util = \"^0.3.16\"` of package `futures v0.3.16`\n    ... which satisfies dependency `futures = \"^0.3\"` of package `arrow-integration-testing v7.0.0-SNAPSHOT (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0118/vuln/integration-testing)`\nversions that meet the requirements `^1.0.75` are: 1.0.107, 1.0.106, 1.0.101, 1.0.95, 1.0.94, 1.0.93, 1.0.91, 1.0.89, 1.0.86, 1.0.82, 1.0.79, 1.0.78, 1.0.75\n\nall possible versions conflict with previously selected packages\n\n  previously selected package `proc-macro2 v1.0.30`\n    ... which satisfies dependency `proc-macro2 = \"=1.0.30\"` of package `arrow-flight v7.0.0-SNAPSHOT (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0118/vuln/arrow-flight)`\n    ... which satisfies path dependency `arrow-flight` of package `arrow-integration-testing v7.0.0-SNAPSHOT (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0118/vuln/integration-testing)`\n\nfailed to select a version for `proc-macro2` which could resolve this conflict\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0115": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 8.426966292134832,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 8.426966292134832
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0114": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 12.820512820512821,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 12.820512820512821
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 106.83760683760684,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 106.83760683760684
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0113": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 1.6666666666666665,
+   "pool": 4,
+   "hits": [
+    "unsafe-send-sync-impl src/bucket.rs:100",
+    "unsafe-send-sync-impl src/bucket.rs:99"
+   ],
+   "noise": {
+    "U": 1.2001200120012,
+    "P": 5.1005100510051005,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 6.300630063006301
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [
+    "clippy::non_send_fields_in_send_ty src/bucket.rs:99"
+   ],
+   "noise": {
+    "U": 0.3000300030003,
+    "P": 14.101410141014101,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 14.401440144014401
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.6000600060006,
+    "C": 0.0,
+    "all": 0.6000600060006
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0110": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.8654138455160978,
+    "P": 8.636175210722675,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 10.501589056238773
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "error: failed to load manifest for workspace member `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0110/vuln/crates/bench-api`\nreferenced by workspace at `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0110/vuln/Cargo.toml`\n\nCaused by:\n  failed to load manifest for dependency `wasi-cap-std-sync`\n\nCaused by:\n  failed to load manifest for dependency `wasi-common`\n\nCaused by:\n  failed to load manifest for dependency `wiggle`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-macro`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-generate`\n\nCaused by:\n  failed to load manifest for dependency `witx`\n\nCaused by:\n  failed to read `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0110/vuln/crates/wasi-common/WASI/tools/witx/Cargo.toml`\n\nCaused by:\n  No such file or directory (os error 2)\nerror: failed to load manifest for workspace member `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0110/vuln/crates/bench-api`\nreferenced by workspace at `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0110/vuln/Cargo.toml`\n\nCaused by:\n  failed to load manifest for dependency `wasi-cap-std-sync`\n\nCaused by:\n  failed to load manifest for dependency `wasi-common`\n\nCaused by:\n  failed to load manifest for dependency `wiggle`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-macro`\n\nCaused by:\n  failed to load manifest for dependency `wiggle-generate`\n\nCaused by:\n  failed to load manifest for dependency `witx`\n\nCaused by:\n  failed to read `/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0110/vuln/crates/wasi-common/WASI/tools/witx/Cargo.toml`\n\nCaused by:\n  No such file or directory (os error 2)\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0100": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 6.325110689437065,
+    "P": 7.590132827324478,
+    "T": 1.2650221378874131,
+    "C": 0.0,
+    "all": 15.180265654648956
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 3.1625553447185326,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.1625553447185326
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 1.2650221378874131,
+    "C": 0.0,
+    "all": 1.2650221378874131
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0081": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 26.333333333333332,
+   "rule_rank": 39.5,
+   "pool": 104,
+   "hits": [
+    "overflow-candidate src/h1/encoder.rs:130"
+   ],
+   "noise": {
+    "U": 0.31704095112285335,
+    "P": 5.495376486129459,
+    "T": 0.21136063408190225,
+    "C": 0.052840158520475564,
+    "all": 6.07661822985469
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "ng tokio-openssl v0.6.5\n   Compiling const_fn v0.4.12\n    Checking ppv-lite86 v0.2.21\n   Compiling time-macros-impl v0.1.2\n    Checking tracing v0.1.44\n   Compiling encoding_rs v0.8.44\n    Checking aho-corasick v1.1.5\n    Checking rand_core v0.6.4\n    Checking tokio-util v0.7.20\n   Compiling actix-macros v0.2.5\n   Compiling time v0.2.27\n   Compiling ahash v0.7.9\n    Checking itoa v1.0.19\n    Checking hashbrown v0.17.2\n    Checking futures-task v0.3.34\n    Checking fnv v1.0.7\n    Checking equivalent v1.0.3\n   Compiling httparse v1.10.1\n   Compiling serde v1.0.229\n    Checking regex-syntax v0.8.12\n    Checking slab v0.4.12\n    Checking futures-util v0.3.34\n    Checking regex-automata v0.4.19\n    Checking indexmap v2.14.2\n    Checking http v0.2.12\n    Checking actix-rt v2.16.0\n    Checking rand_chacha v0.3.1\n    Checking time-macros v0.1.1\n    Checking actix-utils v3.0.2\n    Checking digest v0.9.0\n    Checking block-buffer v0.9.0\n    Checking tokio-util v0.6.10\n   Compiling pin-project-internal v1.2.0\n   Compiling serde_derive v1.0.229\n    Checking actix-service v2.0.3\n    Checking cpufeatures v0.2.17\n   Compiling multiversion_no_op v1.0.0\n    Checking opaque-debug v0.3.1\n    Checking bitflags v1.3.2\n   Compiling convert_case v0.4.0\n    Checking simdutf8 v0.1.5\n    Checking impl-more v0.3.10\n    Checking actix-tls v3.6.1\n   Compiling derive_more v0.99.20\n    Checking actix-codec v0.4.2\n    Checking sha-1 v0.9.8\n    Checking pin-project v1.2.0\n    Checking rand v0.8.8\n    Checking h2 v0.3.27\n    Checking regex v1.13.2\n    Checking local-channel v0.1.7\n    Checking bytestring v1.6.1\n    Checking language-tags v0.3.2\n    Checking itoa v0.4.8\n    Checking mime v0.3.18\n    Checking base64 v0.13.1\n    Checking percent-encoding v2.3.2\n    Checking actix-http v3.0.0-beta.8 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0081/vuln/actix-http)\nerror: could not compile `actix-http` (lib) due to 13 previous errors; 16 warnings emitted\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.052840158520475564,
+    "all": 0.052840158520475564
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": ":24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     qltest_edition: None,\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     sysroot: None,\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     sysroot_src: None,\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     rustc_src: None,\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     build_script_command: [],\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     extra_includes: [],\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     proc_macro_server: None,\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     extract_dependencies_as_source: false,\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]     force_library_mode: false,\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout] }\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout] \u001b[32m INFO\u001b[0m number of inputs: 78\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout] \u001b[32m INFO\u001b[0m found manifests:\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout]   /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0081/vuln/Cargo.toml\n[2026-11-26 00:24:52] [build-stdout] [2026-11-26 00:24:52] [build-stdout] \u001b[32m INFO\u001b[0m project Rust toolchain: 1.99.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)\n[2026-11-26 00:26:54] [build-stdout] [2026-11-26 00:26:54] [ERROR] Spawned process exited abnormally (code 137; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index12139960212452568292.list])\n[2026-11-26 00:26:54] [build-stderr] A fatal error occurred: Exit status 137 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/index-files.sh, /tmp/db/working/files-to-index12139960212452568292.list]\n[2026-11-26 00:26:54] [ERROR] Spawned process exited abnormally (code 2; tried to run: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh])\nA fatal error occurred: Exit status 2 from command: [/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/tools/codeql/rust/tools/autobuild.sh]\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0080": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 7.0,
+   "rule_rank": 7.0,
+   "pool": 13,
+   "hits": [
+    "path-traversal src/entry.rs:417"
+   ],
+   "noise": {
+    "U": 0.5648653737525889,
+    "P": 6.213519111278479,
+    "T": 2.4477499529278854,
+    "C": 0.0,
+    "all": 9.226134437958953
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "   Compiling libc v0.2.191\n   Compiling filetime v0.2.30\n    Checking cfg-if v1.0.5\n    Checking xattr v0.2.3\nerror: could not compile `xattr` (lib) due to 1 previous error\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.18828845791752966,
+    "C": 0.0,
+    "all": 0.18828845791752966
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2021-0079": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 42.5,
+   "rule_rank": 42.5,
+   "pool": 101,
+   "hits": [
+    "overflow-candidate src/proto/h1/decode.rs:214"
+   ],
+   "noise": {
+    "U": 0.6120391705069125,
+    "P": 3.6002304147465436,
+    "T": 0.18001152073732718,
+    "C": 0.0,
+    "all": 4.392281105990784
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 9,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.32402073732718895,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.32402073732718895
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.036002304147465435,
+    "C": 0.0,
+    "all": 0.036002304147465435
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.10800691244239631,
+    "C": 0.0,
+    "all": 0.10800691244239631
+   }
+  }
+ },
+ "RUSTSEC-2021-0075": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 7.318000380155864,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 7.318000380155864
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 77.2666793385288,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 77.2666793385288
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0074": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 1.9824412347776834,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 1.9824412347776834
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 2.832058906825262,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 2.832058906825262
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.5664117813650524,
+    "C": 0.0,
+    "all": 0.5664117813650524
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0073": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.41050903119868637,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.41050903119868637
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 10.25,
+   "rule_rank": null,
+   "pool": 122,
+   "hits": [
+    "clippy::arithmetic_side_effects src/lib.rs:107",
+    "clippy::arithmetic_side_effects src/lib.rs:113",
+    "clippy::arithmetic_side_effects src/lib.rs:114",
+    "clippy::arithmetic_side_effects src/lib.rs:151",
+    "clippy::arithmetic_side_effects src/lib.rs:153"
+   ],
+   "noise": {
+    "U": 0.0,
+    "P": 50.082101806239734,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 50.082101806239734
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0072": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.2376885993056583,
+    "P": 2.5667604521447256,
+    "T": 0.31261826019711403,
+    "C": 0.0,
+    "all": 5.1170673116474985
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.06581437056781349,
+    "P": 3.372986491600441,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.4388008621682546
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0070": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.8832118903101505,
+    "P": 8.184728600194116,
+    "T": 0.4490736046124205,
+    "C": 0.0,
+    "all": 10.517014095116687
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 2.7234141182946794,
+    "P": 37.21516420159059,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 39.938578319885266
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0069": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 6.98451260249013,
+    "T": 1.5183723048891589,
+    "C": 0.0,
+    "all": 8.50288490737929
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 10.32493167324628,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 10.32493167324628
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0063": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.445466491458607,
+    "P": 17.47700394218134,
+    "T": 0.1314060446780552,
+    "C": 0.0,
+    "all": 19.053876478318003
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 104.9934296977661,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 104.9934296977661
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.2628120893561104,
+    "C": 0.0,
+    "all": 0.2628120893561104
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0050": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 13,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:118",
+    "dangerous-unsafe-op src/lib.rs:50",
+    "dangerous-unsafe-op src/lib.rs:55",
+    "dangerous-unsafe-op src/lib.rs:68",
+    "dangerous-unsafe-op src/lib.rs:69"
+   ],
+   "noise": {
+    "U": 63.1578947368421,
+    "P": 73.6842105263158,
+    "T": 63.1578947368421,
+    "C": 0.0,
+    "all": 200.0
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [
+    "clippy::uninit_vec src/lib.rs:89"
+   ],
+   "noise": {
+    "U": 10.526315789473685,
+    "P": 168.42105263157896,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 178.94736842105263
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "rs/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0050/vuln/Cargo.toml\n[2026-11-25 16:19:15] [build-stdout] [2026-11-25 16:19:15] [build-stdout] \u001b[32m INFO\u001b[0m project Rust toolchain: 1.99.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[31mERROR\u001b[0m failed to load workspace for /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0050/vuln/Cargo.toml: Failed to load the project at /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0050/vuln/Cargo.toml\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0050/vuln/benches/benches.rs:1:1: semantic analyzer unavailable (unable to load manifest): macro expansion will be skipped.\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[33m WARN\u001b[0m /Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0050/vuln/src/lib.rs:1:1: semantic analyzer unavailable (unable to load manifest): macro expansion will be skipped.\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[32m INFO\u001b[0m total duration (ParseLibrary): 0.000s\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[32m INFO\u001b[0m total duration (ExtractLibrary): 0.010s\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[32m INFO\u001b[0m total duration (FindManifests): 0.082s\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[32m INFO\u001b[0m total duration (LoadManifest): 0.293s\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[32m INFO\u001b[0m total duration (Extract): 0.018s\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[32m INFO\u001b[0m total duration (Parse): 0.009s\n[2026-11-25 16:19:16] [build-stdout] [2026-11-25 16:19:16] [build-stdout] \u001b[32m INFO\u001b[0m total duration: 1.517s\nFinalizing database at /tmp/db.\nRunning TRAP import for CodeQL database at /tmp/db...\nWARNING: Rounding --ram up to the minimum of 2048\nImporting TRAP files\nMerging relations\nFinished writing database (relations: 30.32 KiB; string pool: 2.05 MiB).\nTRAP import complete (6.9s).\nA fatal error occurred: Evaluator heap must be at least 384.00 MiB\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0048": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 17.5,
+   "rule_rank": 17.5,
+   "pool": 36,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:908"
+   ],
+   "noise": {
+    "U": 24.238227146814406,
+    "P": 7.617728531855955,
+    "T": 2.0775623268698062,
+    "C": 0.0,
+    "all": 33.933518005540165
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 0.6925207756232687,
+    "P": 34.62603878116344,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 35.3185595567867
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0041": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 4.1551246537396125,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 4.1551246537396125
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 80.33240997229917,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 80.33240997229917
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0040": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 3.090909090909091,
+   "rule_rank": 3.090909090909091,
+   "pool": 33,
+   "hits": [
+    "dangerous-unsafe-op src/common.rs:429",
+    "dangerous-unsafe-op src/common.rs:434",
+    "dangerous-unsafe-op src/common.rs:457",
+    "dangerous-unsafe-op src/common.rs:462",
+    "dangerous-unsafe-op src/common.rs:84"
+   ],
+   "noise": {
+    "U": 4.584606835232009,
+    "P": 0.8335648791330925,
+    "T": 0.27785495971103086,
+    "C": 0.0,
+    "all": 5.6960266740761325
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 3.6121144762434008,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 3.6121144762434008
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0038": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 9.244992295839754,
+    "P": 3.9921557641126206,
+    "T": 0.28015128169211373,
+    "C": 0.0,
+    "all": 13.517299341644488
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "hanged=cfltk/src/cfl_valuator.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_browser.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_misc.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_text.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_image.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_input.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_output.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_draw.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_table.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_tree.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_surface.cpp\n  cargo:rerun-if-changed=cfltk/src/cfl_printer.cpp\n\n  --- stderr\n  Submodule 'fltk-sys/cfltk' (https://github.com/MoAlyousef/cfltk) registered for path 'cfltk'\n  Cloning into '/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0038/vuln/fltk-sys/cfltk'...\n  fatal: unable to access 'https://github.com/MoAlyousef/cfltk/': Could not resolve host: github.com\n  fatal: clone of 'https://github.com/MoAlyousef/cfltk' into submodule path '/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0038/vuln/fltk-sys/cfltk' failed\n  Failed to clone 'fltk-sys/cfltk'. Retry scheduled\n  Cloning into '/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0038/vuln/fltk-sys/cfltk'...\n  fatal: unable to access 'https://github.com/MoAlyousef/cfltk/': Could not resolve host: github.com\n  fatal: clone of 'https://github.com/MoAlyousef/cfltk' into submodule path '/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0038/vuln/fltk-sys/cfltk' failed\n  Failed to clone 'fltk-sys/cfltk' a second time, aborting\n\n  thread 'main' (258) panicked at fltk-sys/build.rs:99:14:\n  Git is needed to retrieve the fltk source files!: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nwarning: build failed, waiting for other jobs to finish...\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.28015128169211373,
+    "C": 0.0,
+    "all": 0.28015128169211373
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0036": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.0,
+   "rule_rank": 1.0,
+   "pool": 4,
+   "hits": [
+    "unsafe-send-sync-impl src/lib.rs:149",
+    "unsafe-send-sync-impl src/lib.rs:150",
+    "unsafe-send-sync-impl src/lib.rs:312",
+    "unsafe-send-sync-impl src/lib.rs:313"
+   ],
+   "noise": {
+    "U": 3.2414910858995136,
+    "P": 6.482982171799027,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 9.724473257698541
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "error: no matching package named `tinyset` found\nlocation searched: crates.io index\nrequired by package `internment v0.4.1 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0036/vuln)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0033": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.6,
+   "rule_rank": 1.6,
+   "pool": 7,
+   "hits": [
+    "dangerous-unsafe-op src/stack.rs:100",
+    "dangerous-unsafe-op src/stack.rs:147",
+    "dangerous-unsafe-op src/stack.rs:157",
+    "dangerous-unsafe-op src/stack.rs:158"
+   ],
+   "noise": {
+    "U": 11.494252873563218,
+    "P": 18.0623973727422,
+    "T": 1.6420361247947455,
+    "C": 0.0,
+    "all": 31.198686371100163
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 47.61904761904762,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 47.61904761904762
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0032": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 7.366482504604051,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 7.366482504604051
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "   Compiling proc-macro2 v0.4.30\n   Compiling unicode-xid v0.1.0\n   Compiling rustversion v1.0.23\n   Compiling syn v0.15.44\n   Compiling quote v0.6.13\n    Checking typenum v1.20.1\n    Checking generic-array v1.4.5\n   Compiling byte_struct_derive v0.4.2 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0032/vuln/byte_struct_derive)\n    Checking byte_struct v0.6.0 (/Users/damian/Documents/Notes/dev/Code-Property-Neo4j-Graph/eval/corpus/rustxec/RUSTSEC-2021-0032/vuln/byte_struct)\nerror: could not compile `byte_struct` (lib) due to 4 previous errors; 68 warnings emitted\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0031": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 14.627659574468085,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 14.627659574468085
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 15.957446808510639,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 15.957446808510639
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0030": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 3.7142857142857144,
+   "rule_rank": 3.7142857142857144,
+   "pool": 25,
+   "hits": [
+    "dangerous-unsafe-op src/traits.rs:1143",
+    "dangerous-unsafe-op src/traits.rs:1181",
+    "dangerous-unsafe-op src/traits.rs:1184",
+    "dangerous-unsafe-op src/traits.rs:873",
+    "dangerous-unsafe-op src/traits.rs:907"
+   ],
+   "noise": {
+    "U": 3.113941967445152,
+    "P": 2.5477707006369426,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 5.661712668082095
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 96,
+   "hits": [],
+   "noise": {
+    "U": 13.588110403397028,
+    "P": 7.360226468506723,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 20.948336871903752
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0028": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 15.222222222222221,
+   "rule_rank": 15.222222222222221,
+   "pool": 103,
+   "hits": [
+    "dangerous-unsafe-op src/toodee.rs:675",
+    "dangerous-unsafe-op src/toodee.rs:677",
+    "dangerous-unsafe-op src/toodee.rs:679",
+    "dangerous-unsafe-op src/toodee.rs:680",
+    "dangerous-unsafe-op src/toodee.rs:682"
+   ],
+   "noise": {
+    "U": 22.694696607740084,
+    "P": 14.811275680840899,
+    "T": 2.388915432393693,
+    "C": 0.0,
+    "all": 39.89488772097468
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 1,
+   "hits": [],
+   "noise": {
+    "U": 0.23889154323936931,
+    "P": 43.956043956043956,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 44.194935499283325
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0027": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.5,
+   "rule_rank": 1.5,
+   "pool": 154,
+   "hits": [
+    "dangerous-unsafe-op src/bgzip/mod.rs:328",
+    "dangerous-unsafe-op src/bgzip/mod.rs:344",
+    "dangerous-unsafe-op src/record/mod.rs:251",
+    "overflow-candidate src/bgzip/mod.rs:320",
+    "overflow-candidate src/bgzip/mod.rs:341"
+   ],
+   "noise": {
+    "U": 1.4463407578825571,
+    "P": 19.23633207983801,
+    "T": 1.4463407578825571,
+    "C": 0.0,
+    "all": 22.129013595603123
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 20.333333333333332,
+   "rule_rank": null,
+   "pool": 365,
+   "hits": [
+    "clippy::arithmetic_side_effects src/bgzip/mod.rs:317",
+    "clippy::arithmetic_side_effects src/bgzip/mod.rs:328",
+    "clippy::arithmetic_side_effects src/bgzip/mod.rs:341",
+    "clippy::arithmetic_side_effects src/bgzip/mod.rs:348",
+    "clippy::arithmetic_side_effects src/bgzip/mod.rs:367"
+   ],
+   "noise": {
+    "U": 0.43390222736476713,
+    "P": 52.35753543534857,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 52.791437662713335
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0026": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.4848812095032398,
+    "P": 17.14362850971922,
+    "T": 0.13498920086393087,
+    "C": 0.0,
+    "all": 18.763498920086395
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 107.18142548596113,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 107.18142548596113
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.26997840172786175,
+    "C": 0.0,
+    "all": 0.26997840172786175
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0022": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 1.695176452458006,
+    "P": 4.314994606256742,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 6.010171058714748
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "nux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG\n  cargo:rerun-if-env-changed=PKG_CONFIG\n  cargo:rerun-if-env-changed=YOTTADB_STATIC\n  cargo:rerun-if-env-changed=YOTTADB_DYNAMIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH\n  cargo:rerun-if-env-changed=PKG_CONFIG_PATH\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64-unknown-linux-gnu\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64_unknown_linux_gnu\n  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR\n  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR\n\n  --- stderr\n\n  thread 'main' (435) panicked at build.rs:17:56:\n  called `Result::unwrap()` on an `Err` value: \n  pkg-config exited with status code 1\n  > PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags yottadb\n\n  pkg-config output:\n    Package yottadb was not found in the pkg-config search path.\n    Perhaps you should add the directory containing `yottadb.pc'\n    to the PKG_CONFIG_PATH environment variable\n    Package 'yottadb', required by 'virtual:world', not found\n\n  The system library `yottadb` required by crate `yottadb` was not found.\n  The file `yottadb.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.\n  The PKG_CONFIG_PATH environment variable is not set.\n\n  HINT: if you have installed the library, try setting PKG_CONFIG_PATH to the directory containing `yottadb.pc`.\n\n  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0020": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.5807200929152149,
+    "P": 3.794037940379404,
+    "T": 0.19357336430507163,
+    "C": 0.0,
+    "all": 4.568331397599691
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.34843205574912894,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.34843205574912894
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.03871467286101433,
+    "C": 0.0,
+    "all": 0.03871467286101433
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0018": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 1.8571428571428572,
+   "rule_rank": 1.8571428571428572,
+   "pool": 12,
+   "hits": [
+    "dangerous-unsafe-op src/imp/vec.rs:85",
+    "dangerous-unsafe-op src/imp/vec.rs:86",
+    "dangerous-unsafe-op src/imp/vec.rs:88",
+    "dangerous-unsafe-op src/imp/vec.rs:89",
+    "dangerous-unsafe-op src/imp/vec.rs:92"
+   ],
+   "noise": {
+    "U": 7.43281875357347,
+    "P": 24.013722126929675,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 31.446540880503143
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 100.62893081761007,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 100.62893081761007
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0011": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 4.857142857142858,
+   "rule_rank": 4.857142857142858,
+   "pool": 33,
+   "hits": [
+    "dangerous-unsafe-op src/standard/event.rs:1234",
+    "dangerous-unsafe-op src/standard/event.rs:1244",
+    "dangerous-unsafe-op src/standard/event.rs:1254",
+    "dangerous-unsafe-op src/standard/event.rs:456",
+    "dangerous-unsafe-op src/standard/event.rs:457"
+   ],
+   "noise": {
+    "U": 1.3997879109225875,
+    "P": 8.610816542948038,
+    "T": 0.21208907741251326,
+    "C": 0.16967126193001061,
+    "all": 10.392364793213149
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 4,
+   "hits": [],
+   "noise": {
+    "U": 0.16967126193001061,
+    "P": 95.39766702014846,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 95.56733828207847
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0010": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 15.142857142857142,
+   "rule_rank": 15.142857142857142,
+   "pool": 105,
+   "hits": [
+    "dangerous-unsafe-op src/util/mod.rs:12",
+    "dangerous-unsafe-op src/util/mod.rs:13",
+    "dangerous-unsafe-op src/util/mod.rs:14",
+    "dangerous-unsafe-op src/util/mod.rs:8"
+   ],
+   "noise": {
+    "U": 47.77070063694268,
+    "P": 37.76160145586897,
+    "T": 14.558689717925386,
+    "C": 0.0,
+    "all": 100.09099181073704
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": false,
+   "error": "   Compiling ptr v0.2.3\n    Checking void v1.0.2\n   Compiling hash-table v0.2.5\n    Checking siphasher v0.2.3\nerror: could not compile `ptr` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\n",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ },
+ "RUSTSEC-2021-0007": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "removed",
+   "rank": 3.5,
+   "rule_rank": 3.5,
+   "pool": 10,
+   "hits": [
+    "dangerous-unsafe-op src/frame.rs:572",
+    "unsafe-length-from-input src/frame.rs:572"
+   ],
+   "noise": {
+    "U": 1.5113350125944585,
+    "P": 9.06801007556675,
+    "T": 2.5188916876574305,
+    "C": 0.0,
+    "all": 13.09823677581864
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 25.692695214105793,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 25.692695214105793
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "RUSTSEC-2021-0003": {
+  "codegraph": {
+   "tool": "codegraph",
+   "ran": true,
+   "error": null,
+   "rule_hit": true,
+   "class_hit": true,
+   "one_hop": true,
+   "any_hit": true,
+   "fix": "still present",
+   "rank": 4.642857142857142,
+   "rule_rank": 4.642857142857142,
+   "pool": 64,
+   "hits": [
+    "dangerous-unsafe-op src/lib.rs:1026",
+    "dangerous-unsafe-op src/lib.rs:1029",
+    "dangerous-unsafe-op src/lib.rs:1041",
+    "dangerous-unsafe-op src/lib.rs:1046",
+    "dangerous-unsafe-op src/lib.rs:1047"
+   ],
+   "noise": {
+    "U": 19.26782273603083,
+    "P": 11.23956326268465,
+    "T": 2.5690430314707773,
+    "C": 0.0,
+    "all": 33.076429030186254
+   }
+  },
+  "clippy": {
+   "tool": "clippy",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": true,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 2,
+   "hits": [],
+   "noise": {
+    "U": 0.6422607578676943,
+    "P": 14.771997430956969,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 15.414258188824663
+   }
+  },
+  "semgrep": {
+   "tool": "semgrep",
+   "ran": true,
+   "error": null,
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {
+    "U": 0.0,
+    "P": 0.0,
+    "T": 0.0,
+    "C": 0.0,
+    "all": 0.0
+   }
+  },
+  "codeql": {
+   "tool": "codeql",
+   "ran": false,
+   "error": "not run",
+   "rule_hit": false,
+   "class_hit": false,
+   "one_hop": false,
+   "any_hit": false,
+   "fix": null,
+   "rank": null,
+   "rule_rank": null,
+   "pool": 0,
+   "hits": [],
+   "noise": {}
+  }
+ }
+}

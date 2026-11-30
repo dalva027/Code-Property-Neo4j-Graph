@@ -1,0 +1,13 @@
+ripgrep
+  vulnerabilities (D1)         cargo-audit   3  codegraph   3  match
+  unmaintained/unsound (D3)    cargo-audit   6  codegraph   6  match
+  D2 triage: vulnerable-api-reachable 0, vulnerable-crate-used 3, vulnerable-dependency-unused 0
+fd
+  vulnerabilities (D1)         cargo-audit   3  codegraph   3  match
+  unmaintained/unsound (D3)    cargo-audit   8  codegraph   8  match
+  D2 triage: vulnerable-api-reachable 0, vulnerable-crate-used 3, vulnerable-dependency-unused 0
+zola
+  vulnerabilities (D1)         cargo-audit  40  codegraph  40  match
+  unmaintained/unsound (D3)    cargo-audit  46  codegraph  46  match
+  D2 triage: vulnerable-api-reachable 0, vulnerable-crate-used 40, vulnerable-dependency-unused 0
+OK

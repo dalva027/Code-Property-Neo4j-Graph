@@ -1,0 +1,803 @@
+{
+ "codegraph": {
+  "synthetic-crypto": {
+   "ok": true,
+   "rules": [
+    {
+     "rule": "hardcoded-secret",
+     "category": "crypto",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "insecure-cipher-or-mode",
+     "category": "crypto",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "insecure-randomness",
+     "category": "crypto",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "tls-verification-disabled",
+     "category": "crypto",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "weak-hash-algorithm",
+     "category": "crypto",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "weak-kdf-parameters",
+     "category": "crypto",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "weak-password-hashing",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    }
+   ],
+   "categories": [
+    {
+     "rule": "crypto",
+     "category": "crypto",
+     "expected": 10,
+     "predicted": 10,
+     "true_positives": 10,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "failures": []
+  },
+  "synthetic-deps": {
+   "ok": true,
+   "rules": [
+    {
+     "rule": "circular-import",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "god-class",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "high-complexity",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "hub-file",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "long-function",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unused-function",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "dangerous-unsafe-op",
+     "category": "unsafe",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "ffi-surface",
+     "category": "unsafe",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "undocumented-unsafe",
+     "category": "unsafe",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unsafe-reachable-from-entry",
+     "category": "unsafe",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unsafe-send-sync-impl",
+     "category": "unsafe",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "overflow-candidate",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "panic-reachable-from-entry",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unbounded-allocation",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unbounded-recursion",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unchecked-index",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "command-injection",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "header-injection",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "open-redirect",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "path-traversal",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "sql-injection",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "ssrf",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unsafe-length-from-input",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "duplicate-crate-versions",
+     "category": "dependency",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unmaintained-or-unsound-dependency",
+     "category": "dependency",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "vulnerable-api-reachable",
+     "category": "dependency",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "vulnerable-crate-used",
+     "category": "dependency",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "vulnerable-dependency",
+     "category": "dependency",
+     "expected": 3,
+     "predicted": 3,
+     "true_positives": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "vulnerable-dependency-unused",
+     "category": "dependency",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "hardcoded-secret",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "insecure-cipher-or-mode",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "insecure-randomness",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "tls-verification-disabled",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "weak-hash-algorithm",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "weak-kdf-parameters",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "weak-password-hashing",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    }
+   ],
+   "categories": [
+    {
+     "rule": "quality",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unsafe",
+     "category": "unsafe",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "panic",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "injection",
+     "category": "injection",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "dependency",
+     "category": "dependency",
+     "expected": 8,
+     "predicted": 8,
+     "true_positives": 8,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "crypto",
+     "category": "crypto",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    }
+   ],
+   "failures": []
+  },
+  "synthetic-panics": {
+   "ok": true,
+   "rules": [
+    {
+     "rule": "overflow-candidate",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "panic-reachable-from-entry",
+     "category": "panic",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "unbounded-allocation",
+     "category": "panic",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unbounded-recursion",
+     "category": "panic",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "unchecked-index",
+     "category": "panic",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "categories": [
+    {
+     "rule": "panic",
+     "category": "panic",
+     "expected": 5,
+     "predicted": 5,
+     "true_positives": 5,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "failures": []
+  },
+  "synthetic-taint": {
+   "ok": true,
+   "rules": [
+    {
+     "rule": "overflow-candidate",
+     "category": "panic",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "unbounded-allocation",
+     "category": "panic",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "command-injection",
+     "category": "injection",
+     "expected": 3,
+     "predicted": 3,
+     "true_positives": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "header-injection",
+     "category": "injection",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "open-redirect",
+     "category": "injection",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "path-traversal",
+     "category": "injection",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "sql-injection",
+     "category": "injection",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "ssrf",
+     "category": "injection",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "unsafe-length-from-input",
+     "category": "injection",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "insecure-cipher-or-mode",
+     "category": "crypto",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "insecure-randomness",
+     "category": "crypto",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "weak-hash-algorithm",
+     "category": "crypto",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "weak-password-hashing",
+     "category": "crypto",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "categories": [
+    {
+     "rule": "quality",
+     "category": "quality",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "unsafe",
+     "category": "unsafe",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "panic",
+     "category": "panic",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "injection",
+     "category": "injection",
+     "expected": 15,
+     "predicted": 15,
+     "true_positives": 15,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "dependency",
+     "category": "dependency",
+     "expected": 0,
+     "predicted": 0,
+     "true_positives": 0,
+     "precision": null,
+     "recall": null
+    },
+    {
+     "rule": "crypto",
+     "category": "crypto",
+     "expected": 5,
+     "predicted": 5,
+     "true_positives": 5,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "failures": []
+  },
+  "synthetic-unsafe": {
+   "ok": true,
+   "rules": [
+    {
+     "rule": "dangerous-unsafe-op",
+     "category": "unsafe",
+     "expected": 5,
+     "predicted": 5,
+     "true_positives": 5,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "ffi-surface",
+     "category": "unsafe",
+     "expected": 2,
+     "predicted": 2,
+     "true_positives": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "undocumented-unsafe",
+     "category": "unsafe",
+     "expected": 3,
+     "predicted": 3,
+     "true_positives": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "unsafe-reachable-from-entry",
+     "category": "unsafe",
+     "expected": 6,
+     "predicted": 6,
+     "true_positives": 6,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "rule": "unsafe-send-sync-impl",
+     "category": "unsafe",
+     "expected": 1,
+     "predicted": 1,
+     "true_positives": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "categories": [
+    {
+     "rule": "unsafe",
+     "category": "unsafe",
+     "expected": 17,
+     "predicted": 17,
+     "true_positives": 17,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "failures": []
+  }
+ },
+ "tools": {
+  "codegraph": {
+   "tp": 36,
+   "fp": 0,
+   "expected": 36,
+   "recalled": 36,
+   "only": 28
+  },
+  "clippy": {
+   "tp": 6,
+   "fp": 2,
+   "expected": 36,
+   "recalled": 4,
+   "only": 0
+  },
+  "semgrep": {
+   "tp": 1,
+   "fp": 1,
+   "expected": 36,
+   "recalled": 2,
+   "only": 0
+  },
+  "codeql": {
+   "tp": 2,
+   "fp": 2,
+   "expected": 36,
+   "recalled": 2,
+   "only": 0
+  }
+ }
+}

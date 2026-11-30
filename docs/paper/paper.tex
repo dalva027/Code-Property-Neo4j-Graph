@@ -1,0 +1,267 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xspace}
+\graphicspath{{./}{../figures/}}
+\newcommand{\cg}{\textsc{codegraph}\xspace}
+
+\begin{document}
+
+\title{Graph Databases for Software Vulnerability\\Detection and Visualization in Rust}
+
+\author{\IEEEauthorblockN{[Author Name]}
+\IEEEauthorblockA{\textit{{[Department], [University]}}\\
+{[City, Country]}\\
+{[email address]}}}
+
+\maketitle
+
+\begin{abstract}
+Rust's ownership model removes most memory-safety bugs, yet vulnerabilities still reach Rust code
+through \texttt{unsafe} blocks, panics reachable from input, injection sinks, weak cryptography and
+vulnerable dependencies, and existing tools report them as flat lists. We present \cg, which stores
+a Rust project and its dependencies as a code property graph in Neo4j, built from tree-sitter and
+rust-analyzer facts, and writes 30 security rules as graph queries whose findings carry evidence
+paths that a web interface replays. On the 40 in-scope cases of the RustXec benchmark of real
+RustSec vulnerabilities, an expected rule fires on the vulnerable function in 29 (72\%); under one
+class-level protocol \cg matches 31 cases, clippy 10, and Semgrep and CodeQL none. It detects 24 of
+30 unsound-code advisories, triages dependency alerts by actual calls, and costs a median 0.59\,s of
+graph work per thousand lines. Taint precision on real web services is low (1 of 24).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Rust, static analysis, code property graph, graph database, vulnerability detection, visualization
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\subsection{Problem}
+Rust promises memory safety without a garbage collector~\cite{matsakis2014}, yet memory-safety bugs
+persist in and through \texttt{unsafe} code~\cite{xu2022,qin2020}, and RustSec records hundreds of
+vulnerabilities in published crates~\cite{rustsec}. They take five forms: memory errors in
+\texttt{unsafe} code (U), panics and resource exhaustion reachable from input (P), injection into
+commands, queries, paths and headers (T), cryptographic misuse (C), and vulnerable dependencies (D).
+Existing tools treat them separately (clippy lints expressions, cargo-geiger counts \texttt{unsafe},
+cargo-audit matches lockfiles against advisories, Semgrep and CodeQL run patterns and data-flow
+queries) and answer with flat lists. Yet the questions a developer asks about a finding are path
+questions: does my code reach the vulnerable function, and how does input get to this sink? We ask
+whether storing the program in a graph database and writing the rules as graph queries yields a
+useful detector and visualization for real Rust vulnerabilities.
+
+\subsection{Motivating Examples}
+\emph{A dependency alert.} cargo-audit flags RUSTSEC-2025-0168 (arbitrary file write during archive
+extraction) in \texttt{zip} 2.2.0, a dependency of grcov 0.8.19. A text search finds an
+\texttt{extract} method in grcov itself, so the alert looks serious; the real question is whether
+grcov calls the affected \texttt{ZipArchive::extract}. Its resolved calls into \texttt{zip} are
+\texttt{by\_name}, \texttt{by\_index} and \texttt{len}, never \texttt{extract} (Fig.~\ref{fig:cases}a).
+
+\emph{A path traversal.} In tar 0.4.35 (RUSTSEC-2021-0080), \texttt{create\_dir\_all} runs on a path
+derived from the destination before \texttt{validate\_inside\_dst} checks it, so unpacking can create
+directories outside the destination. Seeing this needs the data-flow path from the public
+\texttt{unpack\_in} parameter to the sink, with the check in view (Fig.~\ref{fig:cases}b). Both
+answers are paths in a graph of the program.
+
+\subsection{Research Questions}
+\begin{itemize}
+\item[\textbf{RQ1}] \emph{Effectiveness:} does it find real Rust vulnerabilities, and how precisely?
+\item[\textbf{RQ2}] \emph{Comparison:} how does it compare with existing Rust tools?
+\item[\textbf{RQ3}] \emph{Scalability:} what does the graph cost; is a graph database the right store?
+\item[\textbf{RQ4}] \emph{Visualization:} do the graph views answer a developer's questions?
+\end{itemize}
+
+\section{Related Work}
+\emph{Code property graphs.} Yamaguchi et al.~\cite{yamaguchi2014} merged the syntax, control flow
+and program dependences of C code into one graph held in a graph database and found vulnerabilities
+by traversal; Joern continues this line. We carry the idea to Rust, adding calls resolved through
+traits and macros, \texttt{unsafe} spans and the crate dependency graph, queried in
+Cypher~\cite{francis2018}.
+
+\emph{Rust analysis.} Rudra~\cite{bae2021} finds panic-safety and Send/Sync-variance bugs across the
+ecosystem; MirChecker~\cite{li2021} applies abstract interpretation to Rust's MIR. Studies of Rust
+CVEs and \texttt{unsafe} usage~\cite{xu2022,qin2020,astrauskas2020} motivate our U and P classes.
+These tools report lists and do not link code findings to dependency advisories.
+
+\emph{Static and composition analysis.} CodeQL~\cite{avgustinov2016} queries code stored as a
+relational database and supports Rust; Semgrep~\cite{tools} matches syntactic patterns. cargo-audit
+matches lockfiles against advisories~\cite{rustsec}; Ponta et al.~\cite{ponta2018} and
+Pr\"azi~\cite{hejderup2022} showed that call-level reachability separates the alerts that matter. We
+put that triage in the same graph as the code rules. RustXec~\cite{ji2026} provides 102 reproduced
+RustSec vulnerabilities in 89 projects.
+
+\section{Proposed Approach}
+\cg builds the graph in four steps. (1)~\emph{Parse:} tree-sitter yields files, functions, types,
+imports, call sites and \texttt{unsafe} spans. (2)~\emph{Extract:} a Rust tool built on
+rust-analyzer's libraries loads the Cargo workspace and reports calls resolved to their definitions
+(through traits and macro expansions), receiver types, and a def-use data-flow graph; it also
+matches \texttt{Cargo.lock} against RustSec with cargo-audit's logic. Facts are joined onto the
+parse by source position; without the extractor, syntax-level facts remain. (3)~\emph{Store:} nodes
+(files, functions, types, call sites, variables, \texttt{unsafe} spans, crates, advisories) and
+edges (\texttt{CALLS}, \texttt{REFERENCES}, \texttt{IMPLEMENTS}; \texttt{FLOWS\_TO},
+\texttt{PASSES}, \texttt{RETURNS\_TO} for data flow; \texttt{DEPENDS\_ON}, \texttt{AFFECTED\_BY},
+\texttt{USES} linking code to crates) are written to Neo4j~5. (4)~\emph{Analyze:} each rule is a
+Cypher query; sources, sinks, sanitizers and dangerous APIs live in a versioned catalogue.
+Table~\ref{tab:rules} lists the 30 security rules.
+
+\emph{Reachability} follows \texttt{CALLS} and \texttt{REFERENCES} up to ten levels from entry points
+(\texttt{main}, request handlers, a library's public functions). \emph{Taint} expands breadth-first
+from all sources over the data-flow edges, one query per level up to 16 levels; a sanitizer call or
+a guard (a \texttt{starts\_with} check, a bounds comparison) blocks a path. \emph{Dependency triage}
+gives each vulnerable crate one verdict: an affected function is called, the crate is used, or it is
+unused. Each finding stores its evidence (the call chain or taint path) and exports to SARIF. A
+React interface draws the code and dependency graphs, replays evidence paths and opens each step in
+a source panel (Fig.~\ref{fig:cases}).
+
+\begin{table}[t]
+\caption{Security rules of \cg by class}
+\label{tab:rules}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llc@{\hspace{6pt}}l@{}}
+\toprule
+& Class & Rules & Examples \\
+\midrule
+U & unsafe & 5 & dangerous \texttt{unsafe} op, unsafe Send/Sync impl, FFI \\
+P & panic, DoS & 5 & reachable panic, unchecked index, overflow \\
+T & injection & 7 & command, SQL, path, SSRF, redirect, header \\
+C & crypto & 7 & weak hash, KDF or cipher, secrets, TLS checks off \\
+D & dependency & 6 & vulnerable crate; called / used / unused triage \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.495\textwidth]{case-a-2-blast-radius.png}\hfill
+\includegraphics[width=0.495\textwidth]{case-b-2-path-sink.png}
+\caption{The motivating examples in the \cg interface. (a)~Left: the dependency graph highlights
+grcov~$\rightarrow$~zip~$\rightarrow$~RUSTSEC-2025-0168; the panel names the affected functions and
+lists every call grcov makes into zip, none of them affected. (b)~Right: tar's RUSTSEC-2021-0080 taint
+path replayed step by step; the source panel stops at \texttt{create\_dir\_all} (line 417) with
+\texttt{validate\_inside\_dst} five lines below.}
+\label{fig:cases}
+\end{figure*}
+
+\section{Experiment Method}
+\emph{Data sets.} (i)~A synthetic corpus: five samples with 62 labelled findings, written with the
+rules. (ii)~RustXec~\cite{ji2026}: each of the 102 cases rebuilt from git as a vulnerable snapshot
+(the parent of the fix commit) and a fixed one; the ground truth is the functions the fix changes
+or the advisory names. The rules expected to detect each case were decided from the advisory and
+the fix and frozen before any run: 40 cases are in scope, 60 have no applicable rule, 2 are
+excluded. Rules were tuned on 13 in-scope cases, so an unseen subset leaves them out.
+(iii)~83 \emph{unsound} and Rudra advisories, 30 in scope. (iv)~12 dependency pairs: one generated
+crate calls an affected function, the other only depends on the crate. (v)~Three web services
+(miniserve, rustypaste, realworld-axum-sqlx) with labelled taint findings.
+
+\emph{Metrics.} A finding \emph{lands} when its first line is inside a ground-truth function. A
+\emph{rule match} needs an expected rule; a \emph{class match} any defect rule of the expected class,
+the protocol for all tools. A detection is \emph{fix-aware} if it is gone in the fixed snapshot;
+\emph{noise} is defect findings per kLOC on the fixed snapshot.
+
+\emph{Tools and setup.} clippy (defaults plus 11 restriction lints), cargo-geiger, cargo-audit,
+Semgrep (10 Rust rules) and CodeQL (\texttt{rust-security-extended}) ran on the same snapshots; all
+outputs were normalized to SARIF and mapped to classes, and compiling tools ran without network.
+Hardware: one 8\,GB laptop, Neo4j in a 3.8\,GB VM. The ground-truth reviews and web-service labels
+were produced by an LLM assistant (Claude) and are not confirmed by a person; Section~\ref{sec:out}
+bounds their effect. Scripts reproduce every number from pinned inputs.
+
+\section{Experiment Outputs}\label{sec:out}
+
+\begin{table}[t]
+\caption{Detection on the 40 in-scope RustXec cases}
+\label{tab:rustxec}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\cg} & clippy & Semgrep \\
+\cmidrule(lr){3-4}
+Class & Cases & Rule match & Class match & Class & Class \\
+\midrule
+U unsafe & 21 & 18 & 19 & 5 & 0 \\
+P panic, DoS & 10 & 5 & 6 & 5 & 0 \\
+T injection & 8 & 6 & 6 & 0 & 0 \\
+C crypto & 1 & 0 & 0 & 0 & 0 \\
+\midrule
+All & 40 & \textbf{29} (72\%) & \textbf{31} (78\%) & 10 & 0 \\
+Unseen (no tuning) & 27 & 20 (74\%) & 22 (81\%) & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{RQ1, effectiveness.} On the synthetic corpus all 29 rules with expected findings reach
+precision and recall 1.00 (consistency, not generality). On RustXec (Table~\ref{tab:rustxec}) an
+expected rule fires on the vulnerable function in 29 of 40 cases (72\%), and in 20 of 27 unseen ones
+(74\%). The misses: code in another workspace member (3), the finding one call away (3), another
+rule of the class (2), per-file reporting (1), nothing reported (2). Only 9 of 31 detections are
+fix-aware: fixes add a check before the unsafe operation that the pattern still flags. The first
+true finding has a median expected rank of 4.9 (top five in 15 cases); noise is a median 8.9
+findings per kLOC, mostly panics on library APIs. On the unsound supplement \cg detects 24 of 30
+(80\%), all 5 Send/Sync cases included. Dependency triage is exact on the 12 pairs, where
+cargo-audit flags all 24 crates; on real RustXec lockfiles, 52\% of cargo-audit's 44 alerts concern
+crates reached only through another dependency. On the web services 1 of 24 taint findings is true;
+false positives stem from return values summarized across callers (11), operator-set environment
+treated as attacker input (7), library-style sources in a binary (2) and arithmetic that cannot
+overflow (3). The one true positive, in miniserve, is withheld here pending private disclosure to
+its maintainers. \emph{Robustness:} with the automatic ground truth
+in place of every LLM-reviewed one the result stays 29 of 40 (per-case extremes 28 to 30).
+
+\emph{RQ2, comparison.} Under the class protocol \cg matches 31 of 40 cases, clippy 10 (31
+snapshots still build), Semgrep none, and CodeQL none of the 4 it completed (its extractor ran out of
+memory on 5 workspace members). Semgrep's rules target hashing, TLS and the mere use of
+\texttt{unsafe}; CodeQL's default sources are remote inputs, while these libraries take input through
+public parameters. On the synthetic corpus the other tools recall 2 to 4 of 36 findings at precision
+0.50 to 0.75; unsafe-trait counts agree with cargo-geiger on all 31 packages compared.
+
+\emph{RQ3, scalability.} Over 200 snapshots (3.45\,MLOC) a scan takes a median 17.9\,s, mostly
+rust-analyzer; graph work costs a median 0.59\,s per kLOC and grows sublinearly with the edge count
+(log-log slope 0.60). The largest crate (sequoia-openpgp, 110\,kLOC, 290{,}822 edges) takes 114\,s.
+The 16-hop taint bound misses 10--20\% of the flows found at 24 hops. networkx gives identical
+answers 60--200 times faster once loaded, but export and load cost as much as the Cypher queries:
+the database's value is one shared store for projects, findings, evidence and the interface's path
+queries, not raw speed.
+
+\emph{RQ4, visualization.} Two case studies replace a user study. For grcov (Fig.~\ref{fig:cases}a)
+three clicks show that grcov never calls the affected \texttt{extract}, so the alert does not apply
+to its current code, where a text search pointed at the wrong function. For tar
+(Fig.~\ref{fig:cases}b) three clicks reach the sink with the missing check in view. Limits: the path
+starts at the destination parameter, not the entry name, and the 13 path-traversal findings share
+one severity, so this one ranks seventh.
+
+\emph{Threats to validity.} The rules' author decided the in-scope subsets, though before scoring;
+the LLM reviews are bounded above; RustXec is mostly libraries, so the reachability filter was not
+measured on applications; all timings come from one laptop.
+
+\section{Conclusion}
+One property graph of a Rust program and its dependencies lets vulnerability rules be graph queries
+and their evidence be paths. \cg detects 72\% of the RustXec cases its rules address and, under one
+protocol, three times as many as the best existing tool (31 against 10 of 40); it triages dependency
+alerts by actual calls and answers concrete questions in three clicks, at under a second of graph
+work per kLOC. Pattern rules are rarely fix-aware, and taint precision on applications is low.
+Future work: call-site-sensitive summaries and path-containment sanitizers, separating operator from
+attacker input, a 24-hop bound, bound-aware Send/Sync checks, whole-workspace scans, and a user study.
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{matsakis2014} N.~D. Matsakis and F.~S. Klock, ``The Rust language,'' \emph{ACM SIGAda Ada Letters}, vol.~34, no.~3, pp.~103--104, 2014.
+\bibitem{xu2022} H.~Xu, Z.~Chen, M.~Sun, Y.~Zhou, and M.~R. Lyu, ``Memory-safety challenge considered solved? An in-depth study with all Rust CVEs,'' \emph{ACM Trans. Softw. Eng. Methodol.}, vol.~31, no.~1, 2022.
+\bibitem{qin2020} B.~Qin, Y.~Chen, Z.~Yu, L.~Song, and Y.~Zhang, ``Understanding memory and thread safety practices and issues in real-world Rust programs,'' in \emph{Proc. PLDI}, 2020.
+\bibitem{rustsec} Rust Secure Code Working Group, ``RustSec advisory database and cargo-audit,'' \url{https://rustsec.org}.
+\bibitem{yamaguchi2014} F.~Yamaguchi, N.~Golde, D.~Arp, and K.~Rieck, ``Modeling and discovering vulnerabilities with code property graphs,'' in \emph{Proc. IEEE Symp. Security and Privacy}, 2014, pp.~590--604.
+\bibitem{francis2018} N.~Francis \emph{et al.}, ``Cypher: An evolving query language for property graphs,'' in \emph{Proc. SIGMOD}, 2018.
+\bibitem{bae2021} Y.~Bae, Y.~Kim, A.~Askar, J.~Lim, and T.~Kim, ``Rudra: Finding memory safety bugs in Rust at the ecosystem scale,'' in \emph{Proc. SOSP}, 2021.
+\bibitem{li2021} Z.~Li, J.~Wang, M.~Sun, and J.~C.~S. Lui, ``MirChecker: Detecting bugs in Rust programs via static analysis,'' in \emph{Proc. ACM CCS}, 2021.
+\bibitem{astrauskas2020} V.~Astrauskas, C.~Matheja, F.~Poli, P.~M\"uller, and A.~J. Summers, ``How do programmers use unsafe Rust?'' \emph{Proc. ACM Program. Lang.}, vol.~4, no.~OOPSLA, 2020.
+\bibitem{avgustinov2016} P.~Avgustinov, O.~de~Moor, M.~P. Jones, and M.~Sch\"afer, ``QL: Object-oriented queries on relational data,'' in \emph{Proc. ECOOP}, 2016.
+\bibitem{tools} Semgrep, \url{https://semgrep.dev}; clippy, \url{https://github.com/rust-lang/rust-clippy}; cargo-geiger, \url{https://github.com/geiger-rs/cargo-geiger}.
+\bibitem{ponta2018} S.~E. Ponta, H.~Plate, and A.~Sabetta, ``Beyond metadata: Code-centric and usage-based analysis of known vulnerabilities in open-source software,'' in \emph{Proc. ICSME}, 2018.
+\bibitem{hejderup2022} J.~Hejderup, M.~Beller, K.~Triantafyllou, and G.~Gousios, ``Pr\"azi: From package-based to call-based dependency networks,'' \emph{Empirical Softw. Eng.}, vol.~27, 2022.
+\bibitem{ji2026} Z.~Ji, X.~Wang, L.~Wang, G.~Li, F.~Yang, and Y.~Zhang, ``RustXec: A vulnerability reproduction dataset for assessing security risks in open-source Rust applications,'' in \emph{Proc. MSR}, 2026, doi: 10.1145/3793302.3793307.
+\end{thebibliography}
+
+\end{document}

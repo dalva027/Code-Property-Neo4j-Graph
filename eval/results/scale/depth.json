@@ -1,0 +1,1026 @@
+[
+ {
+  "id": "RUSTSEC-2021-0080",
+  "lines": 5267,
+  "entry": [
+   {
+    "depth": 1,
+    "reachable": 220,
+    "reach_s": 0.122,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 10,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.907
+   },
+   {
+    "depth": 2,
+    "reachable": 235,
+    "reach_s": 0.064,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.092
+   },
+   {
+    "depth": 3,
+    "reachable": 242,
+    "reach_s": 0.048,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.079
+   },
+   {
+    "depth": 4,
+    "reachable": 244,
+    "reach_s": 0.04,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.104
+   },
+   {
+    "depth": 6,
+    "reachable": 244,
+    "reach_s": 0.076,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.101
+   },
+   {
+    "depth": 8,
+    "reachable": 244,
+    "reach_s": 0.069,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.104
+   },
+   {
+    "depth": 10,
+    "reachable": 244,
+    "reach_s": 0.039,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.091
+   },
+   {
+    "depth": 12,
+    "reachable": 244,
+    "reach_s": 0.044,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.077
+   },
+   {
+    "depth": 16,
+    "reachable": 244,
+    "reach_s": 0.035,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.092
+   },
+   {
+    "depth": 24,
+    "reachable": 244,
+    "reach_s": 0.042,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 11,
+     "unsafe-reachable-from-entry": 22
+    },
+    "rules_s": 0.07
+   }
+  ],
+  "hops": [
+   {
+    "hops": 1,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 2,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 1.279
+   },
+   {
+    "hops": 2,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 6,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 2,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.201
+   },
+   {
+    "hops": 4,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 9,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 4,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.407
+   },
+   {
+    "hops": 8,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 13,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 9,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.505
+   },
+   {
+    "hops": 12,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 13,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 10,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.63
+   },
+   {
+    "hops": 16,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 13,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 11,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.615
+   },
+   {
+    "hops": 24,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 13,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 11,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.693
+   },
+   {
+    "hops": 32,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 13,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 11,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.753
+   }
+  ],
+  "baseline": {
+   "export_s": 0.583,
+   "build_s": 0.011,
+   "call_nodes": 323,
+   "call_edges": 970,
+   "flow_nodes": 8298,
+   "flow_edges": 10106,
+   "reach_networkx_s": 0.0006,
+   "reach_cypher_s": 0.0354,
+   "reach_equal": true,
+   "reach_networkx": 244,
+   "reach_cypher": 244,
+   "flow_starts": 1431,
+   "flow_networkx_s": 0.003,
+   "flow_cypher_s": 0.6354,
+   "flow_equal": true,
+   "flow_reached": 8257
+  }
+ },
+ {
+  "id": "RUSTSEC-2021-0079",
+  "lines": 27736,
+  "entry": [
+   {
+    "depth": 1,
+    "reachable": 526,
+    "reach_s": 0.018,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 52,
+     "unsafe-reachable-from-entry": 5
+    },
+    "rules_s": 0.313
+   },
+   {
+    "depth": 2,
+    "reachable": 593,
+    "reach_s": 0.028,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 58,
+     "unsafe-reachable-from-entry": 6
+    },
+    "rules_s": 0.087
+   },
+   {
+    "depth": 3,
+    "reachable": 643,
+    "reach_s": 0.024,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 63,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.084
+   },
+   {
+    "depth": 4,
+    "reachable": 668,
+    "reach_s": 0.027,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 65,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.085
+   },
+   {
+    "depth": 6,
+    "reachable": 712,
+    "reach_s": 0.051,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.125
+   },
+   {
+    "depth": 8,
+    "reachable": 767,
+    "reach_s": 0.034,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 70,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.096
+   },
+   {
+    "depth": 10,
+    "reachable": 817,
+    "reach_s": 0.051,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 72,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.12
+   },
+   {
+    "depth": 12,
+    "reachable": 838,
+    "reach_s": 0.041,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 77,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.104
+   },
+   {
+    "depth": 16,
+    "reachable": 848,
+    "reach_s": 0.04,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 77,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.101
+   },
+   {
+    "depth": 24,
+    "reachable": 848,
+    "reach_s": 0.042,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 77,
+     "unsafe-reachable-from-entry": 8
+    },
+    "rules_s": 0.107
+   }
+  ],
+  "hops": [
+   {
+    "hops": 1,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.595
+   },
+   {
+    "hops": 2,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.445
+   },
+   {
+    "hops": 4,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.567
+   },
+   {
+    "hops": 8,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 1,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 1,
+     "unbounded-allocation": 2
+    },
+    "rules_s": 0.96
+   },
+   {
+    "hops": 12,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 1,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 6,
+     "unbounded-allocation": 2
+    },
+    "rules_s": 1.406
+   },
+   {
+    "hops": 16,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 1,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 4,
+     "overflow-candidate": 10,
+     "unbounded-allocation": 2
+    },
+    "rules_s": 1.337
+   },
+   {
+    "hops": 24,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 1,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 4,
+     "overflow-candidate": 14,
+     "unbounded-allocation": 2
+    },
+    "rules_s": 1.731
+   },
+   {
+    "hops": 32,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 1,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 4,
+     "overflow-candidate": 14,
+     "unbounded-allocation": 2
+    },
+    "rules_s": 3.534
+   }
+  ],
+  "baseline": {
+   "export_s": 0.469,
+   "build_s": 0.047,
+   "call_nodes": 1237,
+   "call_edges": 2377,
+   "flow_nodes": 16345,
+   "flow_edges": 19756,
+   "reach_networkx_s": 0.0007,
+   "reach_cypher_s": 0.1051,
+   "reach_equal": true,
+   "reach_networkx": 817,
+   "reach_cypher": 817,
+   "flow_starts": 2356,
+   "flow_networkx_s": 0.005,
+   "flow_cypher_s": 0.416,
+   "flow_equal": true,
+   "flow_reached": 15964
+  }
+ },
+ {
+  "id": "RUSTSEC-2024-0357",
+  "lines": 30996,
+  "entry": [
+   {
+    "depth": 1,
+    "reachable": 1469,
+    "reach_s": 0.038,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 155,
+     "unsafe-reachable-from-entry": 1054
+    },
+    "rules_s": 0.429
+   },
+   {
+    "depth": 2,
+    "reachable": 1476,
+    "reach_s": 0.038,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.199
+   },
+   {
+    "depth": 3,
+    "reachable": 1477,
+    "reach_s": 0.05,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.211
+   },
+   {
+    "depth": 4,
+    "reachable": 1477,
+    "reach_s": 0.044,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.255
+   },
+   {
+    "depth": 6,
+    "reachable": 1477,
+    "reach_s": 0.104,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.232
+   },
+   {
+    "depth": 8,
+    "reachable": 1477,
+    "reach_s": 0.058,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.255
+   },
+   {
+    "depth": 10,
+    "reachable": 1477,
+    "reach_s": 0.089,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.224
+   },
+   {
+    "depth": 12,
+    "reachable": 1477,
+    "reach_s": 0.054,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.206
+   },
+   {
+    "depth": 16,
+    "reachable": 1477,
+    "reach_s": 0.062,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.24
+   },
+   {
+    "depth": 24,
+    "reachable": 1477,
+    "reach_s": 0.059,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 156,
+     "unsafe-reachable-from-entry": 1059
+    },
+    "rules_s": 0.205
+   }
+  ],
+  "hops": [
+   {
+    "hops": 1,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 2,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 8,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.674
+   },
+   {
+    "hops": 2,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 2,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 15,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.411
+   },
+   {
+    "hops": 4,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 2,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 15,
+     "unbounded-allocation": 7
+    },
+    "rules_s": 0.527
+   },
+   {
+    "hops": 8,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 3,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 16,
+     "unbounded-allocation": 8
+    },
+    "rules_s": 1.026
+   },
+   {
+    "hops": 12,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 4,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 17,
+     "unbounded-allocation": 8
+    },
+    "rules_s": 1.291
+   },
+   {
+    "hops": 16,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 7,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 17,
+     "unbounded-allocation": 9
+    },
+    "rules_s": 1.736
+   },
+   {
+    "hops": 24,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 10,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 17,
+     "unbounded-allocation": 9
+    },
+    "rules_s": 1.765
+   },
+   {
+    "hops": 32,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 3,
+     "unsafe-length-from-input": 10,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 17,
+     "unbounded-allocation": 9
+    },
+    "rules_s": 1.376
+   }
+  ],
+  "baseline": {
+   "export_s": 0.49,
+   "build_s": 0.043,
+   "call_nodes": 1876,
+   "call_edges": 3463,
+   "flow_nodes": 14509,
+   "flow_edges": 18271,
+   "reach_networkx_s": 0.0014,
+   "reach_cypher_s": 0.1031,
+   "reach_equal": true,
+   "reach_networkx": 1477,
+   "reach_cypher": 1477,
+   "flow_starts": 1959,
+   "flow_networkx_s": 0.0049,
+   "flow_cypher_s": 0.3725,
+   "flow_equal": true,
+   "flow_reached": 14361
+  }
+ },
+ {
+  "id": "RUSTSEC-2021-0072",
+  "lines": 60710,
+  "entry": [
+   {
+    "depth": 1,
+    "reachable": 1070,
+    "reach_s": 0.027,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 63,
+     "unsafe-reachable-from-entry": 104
+    },
+    "rules_s": 0.269
+   },
+   {
+    "depth": 2,
+    "reachable": 1105,
+    "reach_s": 0.041,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 68,
+     "unsafe-reachable-from-entry": 115
+    },
+    "rules_s": 0.048
+   },
+   {
+    "depth": 3,
+    "reachable": 1116,
+    "reach_s": 0.027,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 118
+    },
+    "rules_s": 0.047
+   },
+   {
+    "depth": 4,
+    "reachable": 1121,
+    "reach_s": 0.028,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 121
+    },
+    "rules_s": 0.046
+   },
+   {
+    "depth": 6,
+    "reachable": 1121,
+    "reach_s": 0.029,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 121
+    },
+    "rules_s": 0.045
+   },
+   {
+    "depth": 8,
+    "reachable": 1121,
+    "reach_s": 0.029,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 121
+    },
+    "rules_s": 0.047
+   },
+   {
+    "depth": 10,
+    "reachable": 1121,
+    "reach_s": 0.073,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 121
+    },
+    "rules_s": 0.056
+   },
+   {
+    "depth": 12,
+    "reachable": 1121,
+    "reach_s": 0.03,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 121
+    },
+    "rules_s": 0.046
+   },
+   {
+    "depth": 16,
+    "reachable": 1121,
+    "reach_s": 0.028,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 121
+    },
+    "rules_s": 0.048
+   },
+   {
+    "depth": 24,
+    "reachable": 1121,
+    "reach_s": 0.03,
+    "findings": {
+     "vulnerable-api-reachable": 0,
+     "panic-reachable-from-entry": 69,
+     "unsafe-reachable-from-entry": 121
+    },
+    "rules_s": 0.045
+   }
+  ],
+  "hops": [
+   {
+    "hops": 1,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.312
+   },
+   {
+    "hops": 2,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.044
+   },
+   {
+    "hops": 4,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.031
+   },
+   {
+    "hops": 8,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.031
+   },
+   {
+    "hops": 12,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.03
+   },
+   {
+    "hops": 16,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.036
+   },
+   {
+    "hops": 24,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.046
+   },
+   {
+    "hops": 32,
+    "findings": {
+     "command-injection": 0,
+     "sql-injection": 0,
+     "path-traversal": 0,
+     "ssrf": 0,
+     "unsafe-length-from-input": 0,
+     "open-redirect": 0,
+     "header-injection": 0,
+     "overflow-candidate": 0,
+     "unbounded-allocation": 0
+    },
+    "rules_s": 0.054
+   }
+  ],
+  "baseline": {
+   "export_s": 0.162,
+   "build_s": 0.002,
+   "call_nodes": 2093,
+   "call_edges": 1999,
+   "flow_nodes": 0,
+   "flow_edges": 0,
+   "reach_networkx_s": 0.0008,
+   "reach_cypher_s": 0.0542,
+   "reach_equal": true,
+   "reach_networkx": 1121,
+   "reach_cypher": 1121,
+   "flow_starts": 0,
+   "flow_networkx_s": 0.0002,
+   "flow_cypher_s": 0.0004,
+   "flow_equal": true,
+   "flow_reached": 0
+  }
+ }
+]

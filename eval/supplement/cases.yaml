@@ -1,0 +1,1753 @@
+# U supplement cases: ground truth and expected rules (docs/build-plan.md sections 7.3 and 7.8).
+# The second unsafe-code set: RustSec advisories marked `informational = "unsound"` and the
+# Rudra-PoC bugs with a RustSec id, each with a fix link in the advisory; eval/supplement/README.md
+# gives the selection rule. Scored with the RustXec protocol, reported separately from RustXec.
+#
+# FREEZE RULE. `expected_rules` was decided per case from the advisory text, the fix diff and the
+# vulnerable source alone, with the rubric of eval/rustxec/README.md ("How expected_rules was
+# decided"), before the run step was executed on any of these snapshots, and is frozen at the date
+# and rule catalogue version in `frozen`. No analyzer, rule or finding was consulted. Detection,
+# fix-awareness and triage rank are reported over the cases with a non-empty `expected_rules`;
+# coverage over all cases of this set; both always together. After freezing, a change to
+# `expected_rules`, `ground_truth` or `excluded` is never a silent edit: it is appended to
+# `amendments` below as
+#   - {id: RUSTSEC-..., date: YYYY-MM-DD, field: expected_rules, old: [...], new: [...], reason: "..."}
+# and the case keeps its original `frozen` stamp.
+#
+# Fields: id; class (U for every case of this set); source_set (unsound | rudra | both: which
+# candidate list the case came from); rudra_class (Rudra cases only: send-sync-variance,
+# panic-safety, unsafe-dataflow or other, from the Rudra-PoC metadata; several joined by "+");
+# shared_fix_with (other cases of this set whose first fix link is the same pull request or
+# commit); repo; vuln_rev (fix commit's first parent); fixed_rev; member (directory of the
+# package's Cargo.toml, "" = repository root); ground_truth (entries with `function` are qualified
+# names of our parser with their file and line span in the vulnerable snapshot; entries without
+# are file-level; `outside_member: true` marks a file that is not under `member`); granularity
+# (function | file); source (diff | manual); excluded (reason, or null); expected_rules with
+# expected_reason; frozen; review (only on the hand-reviewed sample; the reviews so far are machine
+# reviews pending human confirmation and are labelled as such).
+# File paths are relative to the repository root. Written by eval/rustxec/localize.py, which adds
+# missing cases and never rewrites an existing entry without --overwrite-auto.
+
+amendments: []
+cases:
+
+  - id: RUSTSEC-2026-0408
+    class: U
+    source_set: unsound
+    repo: https://github.com/JP-Ellis/rust-skiplist
+    vuln_rev: "ff373bf4ef8ba0670687fa713c66621c475cc41d"
+    fixed_rev: "a4d4b159b569779dd4f6a80e4feb591ddfd50555"
+    member: ""
+    ground_truth:
+      - {file: "src/node.rs", function: "crate.node.Node.set_head_next", lines: [588, 595]}
+      - {file: "src/ordered_skip_list/structural.rs", function: "crate.ordered_skip_list.structural.OrderedSkipList.append", lines: [116, 250]}
+      - {file: "src/ordered_skip_list/structural.rs", function: "crate.ordered_skip_list.structural.OrderedSkipList.split_off", lines: [286, 368]}
+      - {file: "src/ordered_skip_list/structural.rs", function: "crate.ordered_skip_list.structural.OrderedSkipList.split_off_index", lines: [411, 531]}
+      - {file: "src/skip_list/structural.rs", function: "crate.skip_list.structural.SkipList.split_off", lines: [213, 328]}
+      - {file: "src/skip_list/structural.rs", function: "crate.skip_list.structural.SkipList.append", lines: [377, 462]}
+      - {file: "src/skip_map/structural.rs", function: "crate.skip_map.structural.SkipMap.append", lines: [118, 263]}
+      - {file: "src/skip_map/structural.rs", function: "crate.skip_map.structural.SkipMap.split_off", lines: [298, 378]}
+      - {file: "src/skip_map/iter.rs", function: "crate.skip_map.iter.SkipMap.upper_bound_ptr", lines: [103, 137]}
+      - {file: "src/skip_list/iter.rs", function: "crate.skip_list.iter.IterMut.<DoubleEndedIterator>.next_back", lines: [643, 661]}
+      - {file: "src/skip_map/iter.rs", function: "crate.skip_map.iter.IterMut.<DoubleEndedIterator>.next_back", lines: [868, 886]}
+      - {file: "src/ordered_skip_list/cursor.rs", function: "crate.ordered_skip_list.cursor.OrderedSkipList.lower_bound_mut", lines: [1025, 1059]}
+      - {file: "src/ordered_skip_list/cursor.rs", function: "crate.ordered_skip_list.cursor.OrderedSkipList.upper_bound_mut", lines: [1085, 1122]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "aliasing violations (Stacked/Tree Borrows): back pointers derived from a reborrow or shared reference (`NonNull::from(&mut *self)` in Node::set_head_next, `NonNull::from(current)` in SkipMap::upper_bound_ptr, `p.as_ref()` read in IterMut::next_back, `ptr::from_mut(self)` taken before the search in lower/upper_bound_mut) are later written through; no rule covers aliasing, and the accesses are raw-pointer derefs / as_mut(), which U3 does not list"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: PR #407 is 19 commits mixing two independent fixes; the advisory covers only the five aliasing commits (bcf1ee3 set_head_next provenance + call sites, 9aa1c12 join refactor, b9f170f cursor list pointer, 080ec5b range_mut back pointer, ed9f816 next_back), whose functions map one-to-one onto the advisory's four paths and its affected.functions. The comparator-contract commits (c20133e, 75163c7, 832ba4a, 72106fb: total_order_violation, OrdMutVisitor/OrdIndexMutVisitor, take_first/take_fast, remove_impl(_q), OccupiedEntry.*) fix a different defect (inconsistent comparators) not mentioned in this advisory and are dropped. Node.join is dropped (same pattern but only called from tests, refactor commit), DropChain.drop is dropped (call-site adaptation on a panic-unwind path the advisory does not name). Result: 13 functions in 7 files.. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0406
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "6a1065b9ae9920e5d4fbf42f7815ba9c87f43565"
+    fixed_rev: "e224018a2389915d68ed17f30109bebad36e9734"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.init", lines: [478, 485]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.init_src_size", lines: [493, 508]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.init_using_dict", lines: [516, 533]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.init_using_cdict", lines: [551, 563]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.load_dictionary", lines: [574, 583]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.ref_cdict", lines: [588, 596]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.disable_dictionary", lines: [601, 610]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.ref_prefix", lines: [617, 629]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.reset", lines: [748, 757]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.set_parameter", lines: [762, 891]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "use-after-free inside the C library: load_dictionary/ref_cdict/ref_prefix/disable_dictionary/init*/reset/set_parameter(NbWorkers) free the dictionary or resize the job table through ZSTD_* FFI calls while zstdmt workers of an unfinished frame still use them (missing state guard); FFI calls are not a U3 operation and no listed op is involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: compress2/compress_stream/compress_stream2/flush_stream/end_stream only gain frame-tracking bookkeeping (track_frame), try_create and guard_own_tables are adaptations to the new Workers field, and the file-level range is the new Workers struct, the CCtx field change and the un-cfg'd STAGE_WRONG_ERROR; the vulnerable functions are the dictionary/parameter-changing CCtx methods the advisory names (load_dictionary, ref_cdict, ref_prefix, disable_dictionary, init and the init_* variants, reset, set_parameter); also auto-excluded as a large refactor and narrowed accordingly", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0405
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "a9626069d6f2e90b782b8f627f57a361cfe8ef85"
+    fixed_rev: "20d397c0d68d8b4300c5493875ebfa10e355fcdd"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.InBuffer.wrap", lines: [2265, 2274]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "the unchecked public InBuffer.pos goes through InBuffer::wrap into the FFI call ZSTD_seekable_compressStream in SeekableCStream::compress_stream, and the over-read happens inside the C library; FFI calls are not a U3 operation and no listed op is involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0404
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "53a8a290d8cfb52ff5b29fb6e04a40b5a174cc65"
+    fixed_rev: "cee6529b553ec600a8e152aaca15a91598820ecf"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.DCtx.try_create", lines: [1054, 1068]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.DCtx.set_parameter", lines: [1296, 1330]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.DCtx.try_clone", lines: [1443, 1457]}
+      - {file: "zstd-safe/src/lib.rs", lines: [1038, 1038]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "double free because DCtx::try_clone duplicates a context that owns a dictionary through the FFI call ZSTD_copyDCtx (a C-side memcpy); FFI calls are not a U3 operation and no listed op is involved (near miss: ZSTD_copyDCtx is not ptr::copy)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0402
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "cee6529b553ec600a8e152aaca15a91598820ecf"
+    fixed_rev: "682b8b2967cf4aba5cfe2d940d1e381a3e23211a"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.try_create", lines: [324, 338]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.set_parameter", lines: [720, 845]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.try_clone", lines: [878, 899]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.compress_block", lines: [924, 941]}
+      - {file: "zstd-safe/src/lib.rs", lines: [308, 308]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "heap overflow happens inside the C library (ZSTD_copyCCtx in CCtx::try_clone, ZSTD_compressBlock in compress_block) on a context whose tables were sized for other parameters (missing state guard); FFI calls are not a U3 operation and no listed op is involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0401
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2026-0393"
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "08ab8ee907a8c1dd040943e2feb4c25d3d1ff4f5"
+    fixed_rev: "781ea454191dbf178d09c1daf6fc896d15fbaa2f"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.train_from_buffer", lines: [2682, 2700]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "the length check in train_from_buffer uses `samples_sizes.iter().sum()`, which wraps, and the over-read happens inside ZDICT_trainFromBuffer (FFI); Iterator::sum is a method, not a P3 `+` operator (near miss), the check is assert_eq! (not P1), and FFI calls are not U3"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: src/dict.rs from_continuous is the zstd crate's own copy of the check, fixed for RUSTSEC-2026-0393 (same commit) and outside the zstd-safe member; the vulnerable function of this advisory is train_from_buffer", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0400
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "682b8b2967cf4aba5cfe2d940d1e381a3e23211a"
+    fixed_rev: "d34502a0ed07f80ab2aa4c65059578e0466f2467"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.compress", lines: [363, 383]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.compress2", lines: [386, 404]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.compress_using_dict", lines: [407, 430]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.compress_using_cdict", lines: [433, 453]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.DCtx.decompress", lines: [1147, 1164]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.DCtx.decompress_using_dict", lines: [1174, 1194]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.DCtx.decompress_using_ddict", lines: [1201, 1220]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "stream-state lifecycle bug: the one-shot CCtx/DCtx methods do not reset the session after the FFI call, so a later streaming call uses a dictionary/buffer borrowed for the one-shot call; FFI calls are not a U3 operation (near miss: WriteBuf::write_from/filled_until, the crate's own set_len helper, is correct here and not the mechanism)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0399
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "d34502a0ed07f80ab2aa4c65059578e0466f2467"
+    fixed_rev: "e00e7928e3e98953fc43418af6d73f6aae2378fb"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.init_using_cdict", lines: [539, 551]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.DCtx.init_using_ddict", lines: [1284, 1295]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "lifetime bug: init_using_cdict / init_using_ddict take `&CDict<'b>` / `&DDict<'b>` without tying the reference to 'a, so the dictionary can be dropped while the context points at it; no rule covers lifetimes, and the unsafe block only makes an FFI call (not U3)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0397
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "adbe03afa2328363270444b039a08f0cded00d22"
+    fixed_rev: "5827de2459b8ac430e87e860f00c7f3c13023833"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.Cursor.<WriteBuf>.as_slice", lines: [1930, 1932]}
+      - {file: "zstd-safe/src/lib.rs", function: "crate.OutBuffer.around_pos", lines: [2138, 2144]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing validation in OutBuffer::around_pos, which accepts a pos past the Vec's initialized length; the exposure happens later when OutBufferWrapper::drop -> OutBuffer::set_pos -> <Vec<u8> as WriteBuf>::filled_until calls Vec::set_len, which around_pos does not call (U3 near miss, not at the blamed location; cf. RUSTSEC-2021-0070/2023-0030)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0396
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "80506be743fae2ed0c2fe8b21c374c6a2eab0be7"
+    fixed_rev: "a9626069d6f2e90b782b8f627f57a361cfe8ef85"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/seekable.rs", function: "crate.seekable.Seekable.decompress", lines: [327, 352]}
+      - {file: "zstd-safe/src/seekable.rs", function: "crate.seekable.Seekable.decompress_frame", lines: [387, 402]}
+      - {file: "zstd-safe/src/seekable.rs", function: "crate.seekable.Seekable.frame_decompressed_size", lines: [470, 479]}
+      - {file: "zstd-safe/src/seekable.rs", function: "crate.seekable.Seekable.offset_to_frame_index", lines: [482, 486]}
+      - {file: "zstd-safe/src/seekable.rs", function: "crate.seekable.SeekTable.frame_decompressed_size", lines: [772, 782]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing initialisation-state and frame-index checks before FFI calls (ZSTD_seekable_decompress, ZSTD_seekable_getFrameDecompressedSize, ...); the NULL/out-of-bounds seek-table read happens inside the C library, and FFI calls are not a U3 operation (near miss: the Box::from_raw in init_advanced is a correct error-path cleanup, not the mechanism)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: Seekable::try_create, init_buff and init_advanced only initialise, record or clear the new Poison state field (bookkeeping, as Deserializer::new initialising the new depth field in RustXec) and the file-level line 265 is the struct definition; the vulnerable functions are the five that call the C library without checking, which the advisory also names", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0395
+    class: U
+    source_set: unsound
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "781ea454191dbf178d09c1daf6fc896d15fbaa2f"
+    fixed_rev: "53a8a290d8cfb52ff5b29fb6e04a40b5a174cc65"
+    member: "zstd-safe"
+    ground_truth:
+      - {file: "zstd-safe/src/lib.rs", function: "crate.CCtx.set_parameter", lines: [705, 825]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "API-contract bug: set_parameter lets safe code enable ZSTD_c_stableInBuffer, so the C library keeps reading a borrowed InBuffer after the call (use-after-free inside libzstd); no listed U3 operation, only FFI calls (not listed)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0393
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2026-0401"
+    repo: https://github.com/gyscos/zstd-rs
+    vuln_rev: "08ab8ee907a8c1dd040943e2feb4c25d3d1ff4f5"
+    fixed_rev: "781ea454191dbf178d09c1daf6fc896d15fbaa2f"
+    member: ""
+    ground_truth:
+      - {file: "src/dict.rs", function: "crate.dict.from_continuous", lines: [182, 201]}
+      - {file: "zstd-safe/src/lib.rs", function: "zstd_safe.train_from_buffer", lines: [2682, 2700]}
+    granularity: function
+    source: diff
+    excluded: "vulnerable code absent: the advisory covers zstd < 0.4.10, whose from_continuous called ZDICT_trainFromBuffer itself; the fix link is the 2026 zstd-safe fix shared with RUSTSEC-2026-0401, and the vulnerable snapshot is zstd 0.14.2, whose from_continuous goes through zstd_safe::train_from_buffer (RUSTSEC-2026-0401's case)"
+    expected_rules: []
+    expected_reason: "not decided, case excluded: the code the advisory describes is not in the vulnerable snapshot (see excluded)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "wrong: the advisory's vulnerable code (zstd < 0.4.10 calling ZDICT_trainFromBuffer directly) is not in the snapshot (zstd 0.14.2); the from_continuous hunk only hardens a check that zstd-safe repeats, and train_from_buffer is RUSTSEC-2026-0401's function. Excluded. Not part of the sample; reviewed because it shares its fix with RUSTSEC-2026-0401", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0386
+    class: U
+    source_set: unsound
+    repo: https://github.com/tokio-rs/tokio
+    vuln_rev: "8be327721e17e2c26ce712d1196aaf4a38932a65"
+    fixed_rev: "2598543b8a68ecf687be896406f5fb506923de96"
+    member: "tokio"
+    ground_truth:
+      - {file: "tokio/src/io/async_fd.rs", function: "crate.io.async_fd.AsyncFd.new", lines: [226, 231]}
+      - {file: "tokio/src/io/async_fd.rs", function: "crate.io.async_fd.AsyncFd.with_interest", lines: [243, 248]}
+      - {file: "tokio/src/io/async_fd.rs", function: "crate.io.async_fd.AsyncFd.new_with_handle_and_interest", lines: [251, 257]}
+      - {file: "tokio/src/io/async_fd.rs", function: "crate.io.async_fd.AsyncFd.try_new", lines: [277, 282]}
+      - {file: "tokio/src/io/async_fd.rs", function: "crate.io.async_fd.AsyncFd.try_with_interest", lines: [297, 302]}
+      - {file: "tokio/src/io/async_fd.rs", function: "crate.io.async_fd.AsyncFd.try_new_with_handle_and_interest", lines: [305, 319]}
+      - {file: "tokio/src/io/async_fd.rs", function: "crate.io.async_fd.Error.<From>.from", lines: [1436, 1438]}
+      - {file: "tokio/src/io/async_fd.rs", lines: [224, 1435]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "I/O-safety API design flaw: safe constructors AsyncFd::new/with_interest/try_new/try_with_interest accept any AsRawFd without an ownership guarantee (fix makes them unsafe); missing `unsafe` on a public fn has no rule (near miss: BorrowedFd::borrow_raw in AsFd::as_fd is unsafe but not a U3-listed op), and the use-after-free happens in the I/O driver"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0332
+    class: U
+    source_set: unsound
+    repo: https://github.com/HEnquist/wasapi-rs
+    vuln_rev: "63ad5a26c3f6bda360816e4b25a613fb94ca3f72"
+    fixed_rev: "ccb3f447082c047040ba20afd645d6cc7c0ca991"
+    member: ""
+    ground_truth:
+      - {file: "src/waveformat.rs", function: "crate.waveformat.WaveFormat.parse", lines: [123, 137]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`std::ptr::read(std::ptr::from_ref(waveformatex).cast::<WAVEFORMATEXTENSIBLE>())` inside the unsafe block of the safe pub fn WaveFormat::parse reads 40 bytes through an 18-byte &WAVEFORMATEX: the listed ptr::read is the out-of-bounds read (the .cast() is not a U3 op)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the PR is a release merge (0.25.0) that also changes AudioClient.is_supported_exclusive_with_quirks and WaveFormat.to_waveformatex for the unrelated 24-bit WAVEFORMATEX ambiguity; the vulnerable function is WaveFormat.parse only (matches the advisory's affected function)", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0308
+    class: U
+    source_set: unsound
+    repo: https://github.com/salsa-rs/salsa
+    vuln_rev: "8033b9c1e2a7600c27b6b5cb9cde6b5344952c4d"
+    fixed_rev: "c10e4ade12f6196bbda2a3bc76191eb4e176f25a"
+    member: ""
+    ground_truth:
+      - {file: "src/interned.rs", function: "crate.interned.IngredientImpl.data", lines: [941, 969]}
+      - {file: "src/interned.rs", function: "crate.interned.Value.<Slot>.memos", lines: [1271, 1279]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing release-mode validation (no rule): IngredientImpl::data checks the interned slot's revision only with debug_assert! and <Value as Slot>::memos not at all before handing out references into reusable storage; near miss: data calls from_internal_data, whose mem::transmute only restores the lifetime of valid data and is not the faulty operation; fields and memos are reached through UnsafeCell::get raw derefs, which U3 does not list"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the advisory names the two unchecked accesses (reading an interned value's fields; using it as input to reach a tracked function's cached result) and says the fix asserts validation before both: IngredientImpl::data (debug_assert! -> assert_validated) and <Value as Slot>::memos (new assert_validated). The other 27 functions are the conversion of slot metadata to atomics, unsafe-marking of collect_minimum_serialized_edges across ingredients, persistence paths switched to new unchecked accessors, and a hardened assert in find_reusable_slot. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0306
+    class: U
+    source_set: unsound
+    repo: https://github.com/nervosnetwork/faster-hex
+    vuln_rev: "8504afdff1319d44dd645f162cd14aa9f8dec1c1"
+    fixed_rev: "c817979830ea5be2eafe0b0c99cb83b017ae2b8f"
+    member: ""
+    ground_truth:
+      - {file: "src/decode.rs", function: "crate.decode.hex_decode_avx2", lines: [335, 372]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "the out-of-bounds read is the AVX2 intrinsic `_mm256_loadu_si256(src[32..].as_ptr() as *const _)` in hex_decode_avx2, reached when the loop checks only dst.len(); SIMD loads through raw pointers are not a U3-listed operation and `src[32..]` has a literal bound (P2 near miss)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: with the fix link chosen by hand (pull request #74, the 0.10.1 backport the advisory names; overrides.toml), hex_encode_custom (a separate change to the encoder's returned string) and the error.rs line are not this advisory; the vulnerable function is hex_decode_avx2. Not part of the sample; reviewed because it was auto-excluded as a large refactor, which showed that the first link's parent was already fixed", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0294
+    class: U
+    source_set: unsound
+    repo: https://github.com/eclipse-iceoryx/iceoryx2
+    vuln_rev: "1f3e0c4cf4332a086f66be6bad6051ef46dc245d"
+    fixed_rev: "ec530caeda296e6456051ddef9c7b91a4205fa90"
+    member: "iceoryx2-bb/container"
+    ground_truth:
+      - {file: "iceoryx2-bb/container/src/string/mod.rs", function: "crate.string.String.as_mut_bytes", lines: [122, 126]}
+      - {file: "iceoryx2-bb/container/src/string/polymorphic_string.rs", function: "crate.string.polymorphic_string.PolymorphicString.<DerefMut>.deref_mut", lines: [151, 153]}
+      - {file: "iceoryx2-bb/container/src/string/relocatable_string.rs", function: "crate.string.relocatable_string.RelocatableString.<DerefMut>.deref_mut", lines: [158, 160]}
+      - {file: "iceoryx2-bb/container/src/string/static_string.rs", function: "crate.string.static_string.StaticString.<DerefMut>.deref_mut", lines: [157, 159]}
+      - {file: "iceoryx2-bb/container/src/string/mod.rs", lines: [102, 102]}
+      - {file: "iceoryx2-bb/container/src/string/polymorphic_string.rs", lines: [148, 154]}
+      - {file: "iceoryx2-bb/container/src/string/relocatable_string.rs", lines: [157, 161]}
+      - {file: "iceoryx2-bb/container/src/string/static_string.rs", lines: [156, 160]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "API-design unsoundness: safe String::as_mut_bytes / DerefMut::deref_mut expose &mut [u8], so safe code can write invalid UTF-8 that as_str turns into &str via str::from_utf8_unchecked (not U3-listed); near miss: slice::from_raw_parts_mut in as_mut_bytes is listed but its pointer and length are valid, it is not the faulty operation (as in RUSTSEC-2023-0074)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0267
+    class: U
+    source_set: unsound
+    repo: https://github.com/LukasKalbertodt/stable-vec
+    vuln_rev: "b08b18b130eb725691c92089855cce913ed27128"
+    fixed_rev: "1254177247f3b28cde928ded57005d21fd9ca7c0"
+    member: ""
+    ground_truth:
+      - {file: "src/core/bitvec.rs", function: "crate.core.bitvec.BitVecCore.<Core>.clear", lines: [294, 308]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "panic-safety double drop through ptr::drop_in_place (not U3-listed) in BitVecCore::clear before the occupancy bits and len are reset; near miss: the get_unchecked_mut called there is the crate's own Core trait method (raw pointer add + deref), not slice::get_unchecked_mut, and its index is in bounds"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0253
+    class: U
+    source_set: unsound
+    repo: https://github.com/jeromefroe/lru-rs
+    vuln_rev: "c6620d1165dd7181a359c00a0cc55af9ec413dfd"
+    fixed_rev: "f9a7f00fcf2d33e00adb03758cb350aaaa52cddb"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.LruCache.pop", lines: [1278, 1299]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "in LruCache::pop, `*Box::from_raw(old_node.as_ptr())` frees the node while it is still linked in the LRU list, before ptr::drop_in_place runs the key's possibly panicking Drop and before detach; the listed op creates the dangling state before user code runs (as ptr::read does in RUSTSEC-2021-0011)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0221
+    class: U
+    source_set: unsound
+    repo: https://github.com/smol-rs/event-listener
+    vuln_rev: "92fc46b608edd1903717094c58470e9be890bd18"
+    fixed_rev: "214becd7376ed94f3d95a2320a91be77637bd197"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", lines: [1499, 1500]}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: [unsafe-send-sync-impl]
+    expected_reason: "unbounded `unsafe impl<T> Send/Sync for StackSlot<'_, T>` is exactly the bug (fix adds `T: Send` to both impls)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0198
+    class: U
+    source_set: unsound
+    repo: https://github.com/hashintel/hash
+    vuln_rev: "73c646e16082217588512cb0397f779bb64be7d6"
+    fixed_rev: "7ce07e4b039d95de253b799b4d5f0a9f3a0ea4a1"
+    member: "libs/error-stack"
+    ground_truth:
+      - {file: "libs/error-stack/src/iter.rs", function: "crate.iter.next", lines: [34, 49]}
+      - {file: "libs/error-stack/src/iter.rs", function: "crate.iter.FramesMut.new", lines: [123, 127]}
+      - {file: "libs/error-stack/src/iter.rs", function: "crate.iter.FramesMut.<Iterator>.next", lines: [133, 149]}
+      - {file: "libs/error-stack/src/report.rs", function: "crate.report.Report.frames_mut", lines: [596, 598]}
+      - {file: "libs/error-stack/src/report.rs", function: "crate.report.Report.downcast_mut", lines: [670, 672]}
+      - {file: "libs/error-stack/src/iter.rs", lines: [117, 152]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "aliased &mut (aliasing/lifetime bug): FramesMut::next turns each frame into a raw pointer and yields `&mut *frame` while pushing its sources' iter_mut, so a frame and its sources can be borrowed mutably at once; raw pointer deref is not U3-listed (near miss) and no unsafe impl Send/Sync is involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0191
+    class: U
+    source_set: unsound
+    repo: https://github.com/anza-xyz/sbpf
+    vuln_rev: "e09d6ddce7cc008e63d01bd95e34e5f1bc77c032"
+    fixed_rev: "27a8346974b8aeb1c2e8314a5fa196c5eb8d964c"
+    member: ""
+    ground_truth:
+      - {file: "src/vm.rs", function: "crate.vm.EbpfVm.invoke_function", lines: [442, 456]}
+      - {file: "src/jit.rs", function: "crate.jit.JitProgram.invoke", lines: [116, 174]}
+      - {file: "src/program.rs", function: "crate.program.BuiltinFunctionDefinition.vm", lines: [356, 383]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "out-of-allocation pointer arithmetic via `addr_of_mut!(*self).cast::<u64>().offset(get_runtime_environment_key() as isize)` in EbpfVm::invoke_function (also in JitProgram::invoke, and the inverse offset in BuiltinFunctionDefinition::vm); ptr.offset and casts are not U3-listed, and the offset argument is a cast, not arithmetic (P3 near miss; the only arithmetic is a unary negation in vm())"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: JitCompiler.slot_in_vm and get_runtime_environment_key only adapt the key encoding (the key is no longer scaled by 8 or shifted), and the file-level entries are the BuiltinFunction type alias and the removed key constants; the vulnerable functions are EbpfVm.invoke_function plus the same pointer offset in JitProgram.invoke and the reverse offset in BuiltinFunctionDefinition.vm", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0186
+    class: U
+    source_set: unsound
+    repo: https://github.com/RazrFalcon/memmap2-rs
+    vuln_rev: "e741b00b8960a4e8a2b7cd659645cf4abb146086"
+    fixed_rev: "de560435330d29019ad39c473aaaed35011b73d5"
+    member: ""
+    ground_truth:
+      - {file: "src/unix.rs", function: "crate.unix.MmapInner.flush", lines: [357, 368]}
+      - {file: "src/unix.rs", function: "crate.unix.MmapInner.flush_async", lines: [370, 381]}
+      - {file: "src/unix.rs", function: "crate.unix.MmapInner.advise", lines: [424, 448]}
+      - {file: "src/windows.rs", function: "crate.windows.MmapInner.flush_async", lines: [413, 423]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing range validation of offset/len before self.ptr.offset(offset) / self.ptr.add(offset) in MmapInner::advise, flush, flush_async (unix) and flush_async (windows); pointer offset/add are in neither U3's nor T5's list (as RUSTSEC-2025-0018). Near miss for P3: the `offset as isize - alignment as isize` adjustment is computed outside the unsafe block and nothing wraps for the out-of-range inputs, the parameter itself is out of range"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the kept diff is PR #170, which also carries an unsafe_op_in_unsafe_fn refactor (SAFETY comments and unsafe blocks in every function, mmap/mprotect/remap/Drop rewrites); the advisory names commit cee7cf0 and the advisory_db names the pub *_range wrappers in lib.rs, which only forward to MmapInner. The functions that hold the unchecked ptr.offset/add and receive the new bounds check are the four MmapInner methods below; the lib.rs wrappers only gained unsafe blocks (call-site fallout of MmapInner::advise becoming unsafe fn). Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0184
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-lang/git2-rs
+    vuln_rev: "f63d8f54e56f5d6bb5382de9fbd169d38fc44504"
+    fixed_rev: "19948b7ba104b2e7b5199f62e0e10247e577cea1"
+    member: ""
+    ground_truth:
+      - {file: "src/blame.rs", function: "crate.blame.BlameHunk.final_signature", lines: [112, 114]}
+      - {file: "src/blame.rs", function: "crate.blame.BlameHunk.final_committer", lines: [119, 121]}
+      - {file: "src/blame.rs", function: "crate.blame.BlameHunk.orig_signature", lines: [142, 144]}
+      - {file: "src/blame.rs", function: "crate.blame.BlameHunk.orig_committer", lines: [149, 151]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing null check: BlameHunk::final_signature/final_committer/orig_signature/orig_committer wrap a possibly-null git_signature pointer via the crate's own signature::from_raw_const, and the null is dereferenced later by raw-pointer deref in Signature accessors; neither is a U3-listed operation"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0183
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-lang/git2-rs
+    vuln_rev: "8cce71d72c7a0064189930ee7894a64f579b8f64"
+    fixed_rev: "0d1fde9993a8a544b8ac66414576d032dacd32e3"
+    member: ""
+    ground_truth:
+      - {file: "src/remote.rs", function: "crate.remote.Remote.list", lines: [378, 393]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "slice::from_raw_parts(base as *const _, size as usize) inside the unsafe block of Remote::list receives a null base when the remote advertises no refs, which is exactly the operation the advisory blames (as in RUSTSEC-2024-0357)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0172
+    class: U
+    source_set: unsound
+    repo: https://github.com/diesel-rs/diesel
+    vuln_rev: "dddc8fa60efb5bb0e86df3f1b9e7728ea8fde4a9"
+    fixed_rev: "1bc2ea46d9840e8d9af844239d3c84f37fe7d84b"
+    member: "diesel"
+    ground_truth:
+      - {file: "diesel/src/sqlite/connection/mod.rs", function: "crate.sqlite.connection.SqliteConnection.deserialize_readonly_database_from_buffer", lines: [664, 666]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "lifetime bug: a borrowed &[u8] is handed to libsqlite3 (sqlite3_deserialize, an FFI call in RawConnection::deserialize) that keeps using it after the borrow ends; missing lifetime ownership has no rule and FFI calls are not a U3 operation"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: establish_inner only initialises the new serialized_data field (incidental); the vulnerable function is deserialize_readonly_database_from_buffer (the advisory's `deserialize_readonly_database` does not exist under that name, so advisory_db maps nothing)", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0143
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2026-0142"
+    repo: https://github.com/skilvingr/rust-oneringbuf
+    vuln_rev: "3965e49ef82ef43907f58c6c0e8f35a196c25e33"
+    fixed_rev: "5b630b644afd9c97b793024f1d77b7134fd74c69"
+    member: ""
+    ground_truth:
+      - {file: "src/ring_buffer/storage_components/alloc/vmem/mod.rs", function: "crate.ring_buffer.storage_components.alloc.vmem.VmemStorage.new", lines: [39, 46]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "borderline: `ptr::copy_nonoverlapping(value.as_ptr(), r, value.len())` in vmem_helper::new, the direct callee of VmemStorage::new, bit-copies the owned UnsafeSyncCell<T> values into the mmap region while the source Box is then dropped normally (ownership duplication, double drop, as in RUSTSEC-2021-0018); borderline because the listed op is in the callee and the fix stops the source drop instead of touching the copy"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0142
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2026-0143"
+    repo: https://github.com/skilvingr/rust-oneringbuf
+    vuln_rev: "3965e49ef82ef43907f58c6c0e8f35a196c25e33"
+    fixed_rev: "5b630b644afd9c97b793024f1d77b7134fd74c69"
+    member: ""
+    ground_truth:
+      - {file: "src/ring_buffer/storage_components/alloc/vmem/mod.rs", function: "crate.ring_buffer.storage_components.alloc.vmem.VmemStorage.new", lines: [39, 46]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "borderline: same snapshot, fix and mechanism as RUSTSEC-2026-0143 (mutringbuf is oneringbuf's archived predecessor): ptr::copy_nonoverlapping in the direct callee vmem_helper::new duplicates the owned elements while the source Box is still dropped; borderline because the op is in the callee and the fix stops the source drop instead"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0135
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2026-0111 RUSTSEC-2026-0134"
+    repo: https://github.com/diesel-rs/diesel
+    vuln_rev: "df1f3ee56d8c8ae17dfab081de36a17668bfb31c"
+    fixed_rev: "bb17563ca7dd92ceed92d508e3384972b38490c1"
+    member: "diesel"
+    ground_truth:
+      - {file: "diesel/src/query_builder/insert_statement/insert_with_default_for_sqlite.rs", function: "crate.query_builder.insert_statement.insert_with_default_for_sqlite.DebugQuery.<DebugQueryHelper>.fmt_debug~2", lines: [80, 95]}
+      - {file: "diesel/src/query_builder/insert_statement/insert_with_default_for_sqlite.rs", function: "crate.query_builder.insert_statement.insert_with_default_for_sqlite.DebugQuery.<DebugQueryHelper>.fmt_display~2", lines: [97, 112]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "type confusion through a raw-pointer cast and deref (`&*(self as *const DebugQuery<..BatchInsert..> as *const DebugQuery<..SqliteBatchInsertWrapper..>)`) between repr(Rust) types; despite the advisory's wording this is not mem::transmute, and casts are not a U3 operation"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: PR #5042 fixes three advisories (0111 SQLite UTF-8, 0134 MySQL padding, 0135) plus pg changes across 20 files; the advisory (debug_query of SQLite batch inserts, unsound cast) identifies exactly the two DebugQueryHelper methods that hold the cast. The debug_query.rs and insert_statement/mod.rs changes (fmt_query, DebugBinds, walk_ast_intern) are supporting refactors so the fixed code can cast only the records field; the file-level span [68, 78] is the impl header. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0134
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2026-0111 RUSTSEC-2026-0135"
+    repo: https://github.com/diesel-rs/diesel
+    vuln_rev: "df1f3ee56d8c8ae17dfab081de36a17668bfb31c"
+    fixed_rev: "bb17563ca7dd92ceed92d508e3384972b38490c1"
+    member: "diesel"
+    ground_truth:
+      - {file: "diesel/src/mysql/types/date_and_time/mod.rs", lines: [118, 124]}
+    granularity: file
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`slice::from_raw_parts(self as *const MysqlTime as *const u8, mem::size_of::<MysqlTime>())` inside unsafe in the macro-generated ToSql::to_sql for MysqlTime exposes the struct's padding bytes, exactly the operation the advisory blames"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the shared PR #5042 ('Fix several UB instances') touches 49 functions in 20 files (SQLite UTF-8 = RUSTSEC-2026-0111, debug_query transmute = RUSTSEC-2026-0135, PG result handling, MySQL BindData clone/truncation, FromSqlRef plumbing); for this advisory only the to_sql body inside the mysql_time_impls! macro is vulnerable. MysqlTime.new only became `const fn` (signature-only) and is dropped; also auto-excluded as a large refactor and narrowed accordingly", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0122
+    class: U
+    source_set: unsound
+    repo: https://github.com/rkyv/rkyv
+    vuln_rev: "7f93b3328ca3b9038f062afd925c6a4aa1e070b1"
+    fixed_rev: "5828cf5c27b664eb4432c4a93d4769e12e5e42fb"
+    member: "rkyv"
+    ground_truth:
+      - {file: "rkyv/src/util/inline_vec.rs", function: "crate.util.inline_vec.InlineVec.clear", lines: [43, 50]}
+      - {file: "rkyv/src/util/ser_vec.rs", function: "crate.util.ser_vec.SerVec.clear", lines: [73, 80]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "panic-safety double drop through drop_in_place (`as_mut_ptr().drop_in_place()` / `ptr::drop_in_place`, not U3-listed) in InlineVec::clear and SerVec::clear, with len reset only after the loop; no listed op involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0111
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2026-0134 RUSTSEC-2026-0135"
+    repo: https://github.com/diesel-rs/diesel
+    vuln_rev: "df1f3ee56d8c8ae17dfab081de36a17668bfb31c"
+    fixed_rev: "bb17563ca7dd92ceed92d508e3384972b38490c1"
+    member: "diesel"
+    ground_truth:
+      - {file: "diesel/src/sqlite/connection/sqlite_value.rs", function: "crate.sqlite.connection.sqlite_value.SqliteValue.parse_string", lines: [94, 108]}
+      - {file: "diesel/src/type_impls/primitives.rs", function: "crate.type_impls.primitives.String.<FromSql>.from_sql", lines: [136, 141]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "str::from_utf8_unchecked on the bytes of sqlite3_value_text in SqliteValue::parse_string (behind read_text and FromSql<Text,Sqlite> for String); str::from_utf8_unchecked is not U3-listed (only String::from_utf8_unchecked is), and the slice::from_raw_parts in the same block has a valid pointer and length, so it is not the mechanism"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: PR #5042 bundles three advisories (MySQL padding bytes = RUSTSEC-2026-0134, debug_query transmute = RUSTSEC-2026-0135) plus unrelated SQLite/PG cleanups (function registration, aggregate rows, read_blob call order, copy/result handling). This advisory names SqliteValue::read_str (read_text in this version, a one-line wrapper of parse_string) and FromSql<Text,Sqlite>::from_sql. The fix replaces from_utf8_unchecked in parse_string with a checked/lossy conversion and routes String's FromSql through the checked as_utf8_str. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0097
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-random/rand
+    vuln_rev: "98d06386dc4e1d1c89a91f4e483d571921c29ecf"
+    fixed_rev: "27ff4cb7ced3122a1f677fc248c1a07e59ddc8cd"
+    member: ""
+    ground_truth:
+      - {file: "src/rngs/thread.rs", function: "crate.rngs.thread.ReseedingCore.try_to_reseed", lines: [68, 74]}
+      - {file: "src/lib.rs", lines: [74, 75]}
+      - {file: "src/log_macros.rs", lines: [1, 41]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "aliased &mut (Stacked Borrows) from `&mut *self.rng.get()` in ThreadRng's TryRng methods when a custom logger re-enters rand::rng() during reseeding; raw deref of UnsafeCell::get is not U3-listed and no other rule covers re-entrancy aliasing"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0012
+    class: U
+    source_set: unsound
+    repo: https://github.com/RustCrypto/sponges
+    vuln_rev: "239ff349af233819ecb1319e35f6fbc6b128da37"
+    fixed_rev: "7ac1920198ebb7d0192e6d2c3581e15b38a6e0e5"
+    member: "keccak"
+    ground_truth:
+      - {file: "keccak/src/armv8.rs", function: "crate.armv8.p1600_armv8_sha3_asm", lines: [7, 134]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "misspecified asm! operands (`in` instead of `inout` for registers the assembly mutates) in p1600_armv8_sha3_asm; inline assembly has no rule and no listed op is involved (the `RC[24-round_count..]` slice is not the mechanism)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct", date: 2026-11-25}
+
+  - id: RUSTSEC-2026-0008
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-lang/git2-rs
+    vuln_rev: "03ec58122907ba45fc9f9ba7721a7e62be1f719e"
+    fixed_rev: "9e160f15bd056f82143109bb330573381e5de719"
+    member: ""
+    ground_truth:
+      - {file: "src/buf.rs", function: "crate.buf.Buf.<Deref>.deref", lines: [46, 48]}
+      - {file: "src/buf.rs", function: "crate.buf.Buf.<DerefMut>.deref_mut", lines: [52, 54]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "slice::from_raw_parts / slice::from_raw_parts_mut on a null raw.ptr in Buf's Deref::deref / DerefMut::deref_mut (a Buf fresh from new()/default()) is exactly the operation the advisory blames"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2026-0002
+    class: U
+    source_set: unsound
+    repo: https://github.com/jeromefroe/lru-rs
+    vuln_rev: "c1f843ded02d718138483df6ed8da4961accc201"
+    fixed_rev: "62be24c96137fcf5c6323607ff15ed878b157ee2"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.IterMut.<Iterator>.next", lines: [1731, 1743]}
+      - {file: "src/lib.rs", function: "crate.IterMut.<DoubleEndedIterator>.next_back", lines: [1755, 1767]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "Stacked Borrows aliasing: IterMut::next/next_back create a temporary &mut K through a raw-pointer deref of MaybeUninit::as_mut_ptr, invalidating the HashMap's shared pointer; raw pointer deref is not a U3-listed operation (near miss: MaybeUninit::as_mut_ptr, not assume_init)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2025-0170
+    class: U
+    source_set: unsound
+    repo: https://github.com/cppcoffee/hugepage-rs
+    vuln_rev: "403f5ded4c9eb3fe1edd3817a971d82f56ada0ae"
+    fixed_rev: "2b30bdf227f39b1c9ed7af16ea0cc3957f88da18"
+    member: ""
+    ground_truth:
+      - {file: "src/allocator.rs", function: "crate.allocator.parse_hugepage_size", lines: [37, 55]}
+      - {file: "src/allocator.rs", function: "crate.allocator.HugePageAllocator.<GlobalAlloc>.alloc", lines: [65, 81]}
+      - {file: "src/allocator.rs", function: "crate.allocator.HugePageAllocator.<GlobalAlloc>.dealloc", lines: [83, 85]}
+      - {file: "src/boxed.rs", function: "crate.boxed.Box.new", lines: [15, 22]}
+      - {file: "src/boxed.rs", function: "crate.boxed.Box.from_raw", lines: [24, 28]}
+      - {file: "src/boxed.rs", function: "crate.boxed.Box.<Drop>.drop", lines: [32, 36]}
+      - {file: "src/lib.rs", function: "crate.dealloc", lines: [68, 70]}
+      - {file: "src/allocator.rs", lines: [26, 34]}
+      - {file: "src/lib.rs", lines: [1, 21]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing `unsafe` on the public fn dealloc, which forwards an arbitrary raw pointer and Layout to HugePageAllocator's GlobalAlloc::dealloc (libc::munmap FFI); no U3-listed op is involved (FFI calls are not listed)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2025-0169
+    class: U
+    source_set: unsound
+    repo: https://github.com/nomalab/stainless-ffmpeg
+    vuln_rev: "3af823bbd133860c91feaada0dfa95e7b098a2a4"
+    fixed_rev: "a01b539f4ec328df858d016e3372cede61ee2b14"
+    member: ""
+    ground_truth:
+      - {file: "src/format_context.rs", function: "crate.format_context.FormatContext.get_stream", lines: [127, 129]}
+      - {file: "src/format_context.rs", function: "crate.format_context.FormatContext.get_stream_type", lines: [184, 186]}
+      - {file: "src/format_context.rs", function: "crate.format_context.FormatContext.get_stream_type_name", lines: [188, 190]}
+      - {file: "src/format_context.rs", function: "crate.format_context.FormatContext.get_codec_id", lines: [192, 194]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "safe pub accessors use the caller's stream_index in `*(*self.format_context).streams.offset(stream_index)`, a raw pointer offset and deref, which U3 does not list (near miss); the fix only marks the functions unsafe (missing `unsafe` on a pub fn whose body uses raw pointer derefs only), and with no arithmetic there is no P3"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the four FormatContext accessors are the vulnerable functions; the DecoderFormat.new, DeepProbe.setup, DeepProbe.get_results, Probe.process and detect_sine entries only wrap their call sites in unsafe blocks (call-site fallout, plus rustfmt reflow)", date: 2026-11-25}
+
+  - id: RUSTSEC-2025-0166
+    class: U
+    source_set: unsound
+    repo: https://github.com/Alexhuszagh/rust-stackvector
+    vuln_rev: "2f445b494dbc53ce6502503c001dbce653effa5c"
+    fixed_rev: "f67b4b98e2aa286f05367d7d7849fc0f0de817d6"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.SetLenOnDrop.increment_len", lines: [270, 272]}
+      - {file: "src/lib.rs", lines: [326, 326]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "borderline: type-definition bug, StackVec::length is a pub field so safe code can break the length invariant (fix makes it private); the out-of-bounds ptr::read/ptr::copy (and `self.length - index` feeding ptr::copy) in pop/remove are where the corrupted length is consumed, correct under the invariant and untouched by the fix (as RUSTSEC-2021-0070, accesses happen in other functions); truncate uses ptr::drop_in_place, not listed"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2025-0165
+    class: U
+    source_set: unsound
+    repo: https://github.com/iShape-Rust/iTree
+    vuln_rev: "ef1e592da5d9671f2db68419d35bae89391661ce"
+    fixed_rev: "a948b891cf159233bfed5b16bf185268fd9e1985"
+    member: ""
+    ground_truth:
+      - {file: "src/tree.rs", function: "crate.tree.Tree.node", lines: [63, 67]}
+      - {file: "src/tree.rs", function: "crate.tree.Tree.mut_node", lines: [70, 74]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op, unsafe-length-from-input]
+    expected_reason: "`self.store.buffer.get_unchecked(index as usize)` / `get_unchecked_mut(index as usize)` inside unsafe in the safe pub fns Tree::node / Tree::mut_node, with `index` taken unchecked from the caller (U3, and T5 for the get_unchecked index), as in RUSTSEC-2025-0005"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: The advisory names exactly Tree::node and Tree::mut_node and describes the get_unchecked call; the rest of the diff is the crate restructure (key/ module, array.rs/store.rs rewrite) that hides the accessors, not code containing the bug.. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2025-0164
+    class: U
+    source_set: unsound
+    repo: https://github.com/iShape-Rust/iTriangle
+    vuln_rev: "7ed9cd725e51566a15a91860f70084b331a89180"
+    fixed_rev: "13e0e9f4d5333e3a815191e5f6f402641997f91b"
+    member: "iTriangle"
+    ground_truth:
+      - {file: "iTriangle/src/delaunay/triangle.rs", function: "crate.delaunay.triangle.DTriangle.neighbor_by_order", lines: [11, 15]}
+      - {file: "iTriangle/src/delaunay/triangle.rs", function: "crate.delaunay.triangle.DTriangle.vertex_by_order", lines: [17, 21]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op, unsafe-length-from-input]
+    expected_reason: "`*self.neighbors.get_unchecked(order)` / `*self.vertices.get_unchecked(order)` inside unsafe in the safe pub DTriangle::neighbor_by_order / vertex_by_order, with the index taken unchecked from the pub parameter `order` (U3, T5 index of get_unchecked)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the 0.29 rewrite deletes the old delaunay module and restructures the crate (122 functions), but the advisory names exactly the two accessors and the diff shows both bodies (get_unchecked(order)) in the deleted triangle.rs. The other deleted triangle.rs functions (va..nc, new, abc, neighbor, opposite, update_opposite, default) are not vulnerable; update_opposite's get_unchecked_mut index comes from opposite(), which is bounded to 0..=2. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2025-0162
+    class: U
+    source_set: unsound
+    repo: https://github.com/ArrowMaxGithub/vku
+    vuln_rev: "72ad576be9081b36497af73a7c3903f74852399e"
+    fixed_rev: "ce02c19ec35e5ee84c00ec5005be9d6d44599b5f"
+    member: ""
+    ground_truth:
+      - {file: "src/vma_buffer.rs", function: "crate.vma_buffer.VMABuffer.set_data", lines: [177, 188]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op, unsafe-length-from-input]
+    expected_reason: "borderline: `ptr.copy_from_nonoverlapping(data.as_ptr(), data.len())` (method spelling of ptr::copy_nonoverlapping) inside unsafe in the safe pub fn VMABuffer::set_data is the out-of-bounds write (U3), with the count data.len() and the destination offset taken unchecked from the caller (T5); ptr.add(offset) itself is not listed"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct: set_data is the only function changed in src/vma_buffer.rs and the one the advisory names; src/error.rs only gained a new error variant (not in the ground truth)", date: 2026-11-25}
+
+  - id: RUSTSEC-2025-0106
+    class: U
+    source_set: unsound
+    repo: https://github.com/orxfun/orx-pinned-vec
+    vuln_rev: "3f2cfa74e686b65faaceef2f359c247bd23856d7"
+    fixed_rev: "4a4007a1aaff25cd417853c76163883a7110e276"
+    member: ""
+    ground_truth:
+      - {file: "src/utils/slice.rs", function: "crate.utils.slice.index_of_ptr", lines: [32, 48]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [overflow-candidate]
+    expected_reason: "`ptr.add(slice.len() - 1)` inside the unsafe block of the safe pub fn index_of_ptr: the `-` underflows for an empty slice and feeds a pointer op (P3's second clause, as in RUSTSEC-2022-0068); ptr.add itself is not U3-listed (near miss)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2025-0105
+    class: U
+    source_set: unsound
+    repo: https://github.com/ain1084/direct_ring_buffer
+    vuln_rev: "09022f60ac0970c999bd89d8ec4e697f978f8794"
+    fixed_rev: "5be183fdcd470f84344f6d1b0db2827859554a32"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.DirectRingBuffer.available_write", lines: [347, 349]}
+      - {file: "src/lib.rs", function: "crate.DirectRingBuffer.elements", lines: [354, 356]}
+      - {file: "src/lib.rs", function: "crate.DirectRingBuffer.read_element", lines: [369, 378]}
+      - {file: "src/lib.rs", function: "crate.DirectRingBuffer.write_element", lines: [381, 390]}
+      - {file: "src/lib.rs", function: "crate.DirectRingBuffer.process_slices", lines: [393, 424]}
+      - {file: "src/lib.rs", function: "crate.create_ring_buffer", lines: [455, 471]}
+      - {file: "src/lib.rs", lines: [334, 454]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "Vec::with_capacity(size) followed by `vec.set_len(size)` inside unsafe in the safe pub fn create_ring_buffer exposes uninitialised T as a Box<[T]> (Rudra UninitExposure pattern); Vec::set_len is the listed op and the mechanism"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2025-0051
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-x-bindings/rust-xcb
+    vuln_rev: "521241dba9ccd6911e4c9c1b96df2ecb77a835ca"
+    fixed_rev: "da830976870c1174e3b33eb0643177be3991c002"
+    member: ""
+    ground_truth:
+      - {file: "src/base.rs", function: "crate.base.Connection.connect_to_fd", lines: [829, 831]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "I/O-safety API design flaw: safe constructors take an arbitrary RawFd that the Connection later closes (fix adds OwnedFd variants and deprecates these); the fd is handed to the FFI call xcb_connect_to_fd, which is not a U3 operation, and missing ownership has no rule"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2025-0033
+    class: U
+    source_set: unsound
+    repo: https://github.com/pombredanne/scanner-rs
+    vuln_rev: "2893e45f8d60692a11e8584ba01eb38fe7798fea"
+    fixed_rev: "20e260a42a8279aac5bccdcaa56daefc20d852d3"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.Match.ptr", lines: [412, 414]}
+      - {file: "src/lib.rs", function: "crate.Match.get", lines: [417, 419]}
+      - {file: "src/lib.rs", lines: [402, 406]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "out-of-bounds pointer via `self.haystack.as_ptr().offset(self.at as isize)` / `.offset(self.store[idx] as isize)` in safe pub fns Match::ptr / Match::get with values from public fields; ptr.offset is not U3-listed and there is no arithmetic operator (only an `as` cast), so P3 does not apply; `self.store[idx]` is a bounds-checked array index, not the mechanism"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct: Match.ptr and Match.get are the advisory's functions; the file-level entry 402-406 is the struct's pub fields made pub(crate), which is part of the fix (safe code could set `at`/`store` to arbitrary offsets)", date: 2026-11-25}
+
+  - id: RUSTSEC-2025-0032
+    class: U
+    source_set: unsound
+    repo: https://gitlab.redox-os.org/redox-os/uefi
+    vuln_rev: "8115456dad76c104848b01acaf3427d9a8a77798"
+    fixed_rev: "b711d47e815665b0ec8949e39292ad8e3fdd0756"
+    member: "crates/uefi_std"
+    ground_truth:
+      - {file: "crates/uefi_std/src/ffi.rs", function: "crate.ffi.nstr", lines: [15, 30]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing `unsafe` on the public fn nstr, whose body reads through a caller-supplied raw pointer with `*wstring.offset(i)` until a 0; raw pointer deref/offset and char::from_u32_unchecked are not U3-listed (near miss), and the `i += 1` counter is outside the unsafe block and not input-derived"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2025-0023
+    class: U
+    source_set: unsound
+    repo: https://github.com/tokio-rs/tokio
+    vuln_rev: "9681ce2b95ae7271c041f69b9fc48912259a7ea8"
+    fixed_rev: "aa303bc2051f7c21b48bb7bfcafe8fd4f39afd21"
+    member: "tokio"
+    ground_truth:
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Sender.new_with_receiver_count", lines: [500, 533]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Sender.send", lines: [586, 622]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Sender.len", lines: [689, 706]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Sender.is_empty", lines: [736, 741]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Receiver.recv_ref", lines: [1053, 1161]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Recv.new", lines: [1367, 1377]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Recv.project", lines: [1381, 1389]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.Recv.<Drop>.drop", lines: [1415, 1449]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.RecvGuard.clone_value", lines: [1485, 1490]}
+      - {file: "tokio/src/sync/broadcast.rs", function: "crate.sync.broadcast.RecvGuard.<Drop>.drop", lines: [1494, 1500]}
+      - {file: "tokio/src/sync/broadcast.rs", lines: [306, 473]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [unsafe-send-sync-impl]
+    expected_reason: "`unsafe impl<T: Send> Send/Sync for Sender<T>` and `for Receiver<T>` (and Recv) in sync/broadcast.rs require only T: Send although receivers clone the slot value concurrently under RwLock read guards (RecvGuard::clone_value), which needs T: Sync; the fix removes these impls (and switches the slots to Mutex)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2024-0435
+    class: U
+    source_set: unsound
+    repo: https://github.com/FyroxEngine/Fyrox
+    vuln_rev: "31344ef0420a5bc1c31b04e4989f45e1fc061c09"
+    fixed_rev: "474e3b01a884366cdb7d704f7456ef692e992232"
+    member: "fyrox-core"
+    ground_truth:
+      - {file: "fyrox-core/src/lib.rs", function: "crate.transmute_vec_as_bytes", lines: [324, 333]}
+      - {file: "fyrox-impl/src/scene/mesh/surface.rs", function: "crate.scene.mesh.surface.BlendShapesContainer.from_lists", lines: [99, 199], outside_member: true}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "insufficient trait bound (`T: Copy` instead of `T: Pod`) lets padded types be reinterpreted as bytes through Vec::from_raw_parts, which U3 does not list (near miss); type-bound bug, no rule"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2024-0431
+    class: U
+    source_set: unsound
+    repo: https://github.com/betrusted-io/xous-core
+    vuln_rev: "1ebee74bb1c7b6f0ae4bf0121f73fc2ba02a3b61"
+    fixed_rev: "3e051fa39e456e3981996e5cbe88f51b8bd68d76"
+    member: "xous-rs"
+    ground_truth:
+      - {file: "xous-rs/src/definitions.rs", function: "crate.definitions.MemoryRange.as_slice", lines: [318, 328]}
+      - {file: "xous-rs/src/definitions.rs", function: "crate.definitions.MemoryRange.as_slice_mut", lines: [335, 345]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "core::slice::from_raw_parts / from_raw_parts_mut inside unsafe in the safe generic MemoryRange::as_slice / as_slice_mut reinterpret raw memory as &[T] / &mut [T] for any T (invalid values, misalignment); the advisory blames exactly these from_raw_parts calls"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: 87 functions, almost all call-site fallout that wraps calls to as_slice/as_slice_mut in `unsafe { }` (services, apps and kernel, outside the member) plus the move of MemoryRange into definitions/memoryrange.rs; the vulnerable functions are MemoryRange::as_slice and MemoryRange::as_slice_mut; also auto-excluded as a large refactor and narrowed accordingly", date: 2026-11-25}
+
+  - id: RUSTSEC-2024-0429
+    class: U
+    source_set: unsound
+    repo: https://github.com/gtk-rs/gtk-rs-core
+    vuln_rev: "e24f5fcf05b4d78afca97a2b325f3e70cf7cac72"
+    fixed_rev: "05dff0ee696f9bcd8617cd48c4b812d046d440cb"
+    member: "glib"
+    ground_truth:
+      - {file: "glib/src/variant_iter.rs", function: "crate.variant_iter.VariantStrIter.impl_get", lines: [118, 132]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "`&p` (an immutable reference to a null `*mut c_char`) is passed as the out-argument of the variadic FFI call g_variant_get_child, so the write is ignored, and CStr::from_ptr(p) then reads NULL; this is a mutability/aliasing bug, CStr::from_ptr and FFI calls are not U3-listed (near miss), and the `to_str().unwrap()` is not the mechanism"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2024-0428
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-vmm/kvm
+    vuln_rev: "4508a0fe2532e4dc8bcaba7b5825b981c9701467"
+    fixed_rev: "ade910b953771f59c1c7d0622087ac44b49bf13c"
+    member: "kvm-ioctls"
+    ground_truth:
+      - {file: "kvm-ioctls/src/ioctls/vm.rs", function: "crate.ioctls.vm.VmFd.create_device", lines: [1301, 1311]}
+      - {file: "kvm-ioctls/src/ioctls/vm.rs", lines: [27, 27]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "aliasing/mutability bug: a &mut kvm_create_device is passed as an immutable pointer (ioctl_with_ref) to a mutating ioctl, so rustc elides the re-read of device.fd; the ioctl is an FFI call, not a U3 operation (near miss: File::from_raw_fd on the stale fd)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2024-0424
+    class: U
+    source_set: unsound
+    repo: https://github.com/AFLplusplus/LibAFL
+    vuln_rev: "761a77fce079a36346bcfd7e43de742a72317629"
+    fixed_rev: "f70a16a09a8096d3c50159dd8a912a75c2af157c"
+    member: "libafl"
+    ground_truth:
+      - {file: "libafl/src/observers/map.rs", function: "crate.observers.map.hash_slice", lines: [72, 80]}
+      - {file: "libafl/src/observers/map.rs", function: "crate.observers.map.HitcountsMapObserver.<Observer>.post_exec", lines: [1230, 1254]}
+      - {file: "libafl/src/observers/map.rs", function: "crate.observers.map.MultiMapObserver.<MapObserver>.hash", lines: [1774, 1785]}
+      - {file: "libafl_bolts/src/staterestore.rs", function: "crate.staterestore.StateRestorer.content_mut", lines: [215, 221], outside_member: true}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "slice::from_raw_parts_mut(map.as_mut_ptr() as *mut u16, cnt) inside unsafe in HitcountsMapObserver::post_exec gets a pointer that may be misaligned for u16; the advisory blames this from_raw_parts_mut call (like the null-pointer from_raw_parts of RUSTSEC-2024-0357)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2024-0408
+    class: U
+    source_set: unsound
+    repo: https://github.com/tikv/pprof-rs
+    vuln_rev: "4939f73f0cc2e8d92e3c2c50c9d02d6d4c205a86"
+    fixed_rev: "b1d02fda496d836d755b7d9fb85831aca5c64be2"
+    member: ""
+    ground_truth:
+      - {file: "src/addr_validate.rs", function: "crate.addr_validate.validate", lines: [71, 101]}
+      - {file: "src/collector.rs", function: "crate.collector.TempFdArrayIterator.<Iterator>.next", lines: [218, 233]}
+      - {file: "src/collector.rs", function: "crate.collector.TempFdArray.try_iter", lines: [194, 206]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "std::slice::from_raw_parts inside unsafe is the operation the advisory blames: in TempFdArrayIterator::next on `file_vec.as_ptr() as *const T` from a Vec<u8> (misaligned for T), and in pprof::validate on an arbitrary, possibly null addr"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "wrong: missing crate.collector.TempFdArrayIterator.<Iterator>.next (src/collector.rs, vuln lines 218-233), which holds the misaligned slice::from_raw_parts; the fix leaves it unchanged (it aligns the buffer in try_iter instead) and it is in neither list. TempFdArray.new and flush_buffer only add the flush_n counter (incidental), and the file-level line 211 is the file_vec field type change; corrected by hand: TempFdArrayIterator::next (src/collector.rs 218-233, name and span from the parser) added, the incidental entries dropped", date: 2026-11-25}
+
+  - id: RUSTSEC-2024-0017
+    class: U
+    source_set: unsound
+    repo: https://github.com/Metaswitch/cassandra-rs
+    vuln_rev: "9698afb9131cab8be1ef0550ca380008962d308c"
+    fixed_rev: "ae054dc8044eac9c2c7ae2b1ab154b53ca7f8df7"
+    member: ""
+    ground_truth:
+      - {file: "src/cassandra/data_type.rs", function: "crate.cassandra.data_type.ConstDataType.<Protected>.build", lines: [65, 70]}
+      - {file: "src/cassandra/data_type.rs", function: "crate.cassandra.data_type.DataType.sub_data_type_by_name", lines: [236, 250]}
+      - {file: "src/cassandra/data_type.rs", function: "crate.cassandra.data_type.DataType.sub_type_name", lines: [255, 269]}
+      - {file: "src/cassandra/field.rs", function: "crate.cassandra.field.Field.get_value", lines: [122, 124]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.AggregateIterator.<Iterator>.next", lines: [49, 59]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.UserTypeIterator.<Iterator>.next", lines: [78, 85]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.UserTypeIterator.get_field_name", lines: [89, 102]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.UserTypeIterator.get_field_value", lines: [103, 105]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.FunctionIterator.<Iterator>.next", lines: [118, 125]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.TableIterator.<Iterator>.next", lines: [138, 145]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.KeyspaceIterator.<Iterator>.next", lines: [158, 165]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.ColumnIterator.<Iterator>.next", lines: [178, 185]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.FieldIterator.<Iterator>.next", lines: [198, 217]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.UserTypeIterator.<Protected>.build", lines: [242, 247]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.AggregateIterator.<Protected>.build", lines: [257, 262]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.FunctionIterator.<Protected>.build", lines: [272, 277]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.KeyspaceIterator.<Protected>.build", lines: [287, 292]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.FieldIterator.<Protected>.build", lines: [301, 306]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.ColumnIterator.<Protected>.build", lines: [316, 321]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.TableIterator.<Protected>.build", lines: [331, 336]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.MapIterator.<Protected>.build", lines: [346, 351]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.SetIterator.<Protected>.build", lines: [361, 366]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.SetIterator.<Iterator>.next", lines: [395, 402]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.SetIterator.get_value", lines: [406, 408]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.MapIterator.get_key", lines: [420, 422]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.MapIterator.get_value", lines: [423, 425]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.MapIterator.get_pair", lines: [428, 430]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.TupleIterator.<Drop>.drop", lines: [442, 444]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.TupleIterator.<Iterator>.next", lines: [449, 456]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.TupleIterator.get_value", lines: [460, 462]}
+      - {file: "src/cassandra/iterator.rs", function: "crate.cassandra.iterator.MapIterator.<Iterator>.next", lines: [473, 480]}
+      - {file: "src/cassandra/result.rs", function: "crate.cassandra.result.CassResult.<Debug>.fmt", lines: [62, 68]}
+      - {file: "src/cassandra/result.rs", function: "crate.cassandra.result.CassResult.<Display>.fmt", lines: [72, 78]}
+      - {file: "src/cassandra/result.rs", function: "crate.cassandra.result.ResultIterator.<Iterator>.next", lines: [191, 198]}
+      - {file: "src/cassandra/result.rs", function: "crate.cassandra.result.ResultIterator.get_row", lines: [207, 209]}
+      - {file: "src/cassandra/result.rs", function: "crate.cassandra.result.CassResult.<IntoIterator>.into_iter", lines: [216, 218]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<Debug>.fmt", lines: [52, 57]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<Display>.fmt", lines: [61, 66]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<AsRustType>.get~11", lines: [230, 233]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<AsRustType>.get_by_name~11", lines: [235, 241]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<AsRustType>.get~12", lines: [245, 248]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<AsRustType>.get_by_name~12", lines: [250, 256]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<AsRustType>.get~13", lines: [260, 263]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<AsRustType>.get_by_name~13", lines: [265, 271]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.get_column", lines: [336, 345]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.get_column_by_name", lines: [348, 362]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.RowIterator.<Iterator>.next", lines: [382, 389]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.RowIterator.<Iterator>.next~2", lines: [395, 402]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.RowIterator.<Display>.fmt", lines: [406, 411]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<IntoIterator>.into_iter", lines: [420, 422]}
+      - {file: "src/cassandra/row.rs", function: "crate.cassandra.row.Row.<IntoIterator>.into_iter~2", lines: [428, 430]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.<Protected>.build", lines: [35, 40]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.fields_iter", lines: [45, 47]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.argument_type", lines: [75, 78]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.return_type", lines: [81, 83]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.state_type", lines: [86, 88]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.state_func", lines: [91, 93]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.final_func", lines: [96, 98]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.init_cond", lines: [101, 103]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", function: "crate.cassandra.schema.aggregate_meta.AggregateMeta.field_by_name", lines: [107, 117]}
+      - {file: "src/cassandra/schema/column_meta.rs", function: "crate.cassandra.schema.column_meta.ColumnMeta.<Protected>.build", lines: [30, 35]}
+      - {file: "src/cassandra/schema/column_meta.rs", function: "crate.cassandra.schema.column_meta.ColumnMeta.field_iter", lines: [40, 42]}
+      - {file: "src/cassandra/schema/column_meta.rs", function: "crate.cassandra.schema.column_meta.ColumnMeta.data_type", lines: [61, 63]}
+      - {file: "src/cassandra/schema/column_meta.rs", function: "crate.cassandra.schema.column_meta.ColumnMeta.field_by_name", lines: [67, 77]}
+      - {file: "src/cassandra/schema/function_meta.rs", function: "crate.cassandra.schema.function_meta.FunctionMeta.<Protected>.build", lines: [36, 41]}
+      - {file: "src/cassandra/schema/function_meta.rs", function: "crate.cassandra.schema.function_meta.FunctionMeta.fields_iter", lines: [46, 48]}
+      - {file: "src/cassandra/schema/function_meta.rs", function: "crate.cassandra.schema.function_meta.FunctionMeta.argument", lines: [111, 119]}
+      - {file: "src/cassandra/schema/function_meta.rs", function: "crate.cassandra.schema.function_meta.FunctionMeta.argument_type_by_name", lines: [122, 132]}
+      - {file: "src/cassandra/schema/function_meta.rs", function: "crate.cassandra.schema.function_meta.FunctionMeta.return_type", lines: [135, 137]}
+      - {file: "src/cassandra/schema/function_meta.rs", function: "crate.cassandra.schema.function_meta.FunctionMeta.field_by_name", lines: [141, 151]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.<Protected>.build", lines: [42, 47]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.aggregrates_iter", lines: [55, 57]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.fields_iter", lines: [60, 62]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.table_by_name", lines: [65, 75]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.user_type_by_name", lines: [78, 88]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.get_function_by_name", lines: [91, 109]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.aggregate_by_name", lines: [112, 130]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.table_iter", lines: [133, 135]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.function_iter", lines: [138, 140]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.user_type_iter", lines: [143, 145]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", function: "crate.cassandra.schema.keyspace_meta.KeyspaceMeta.field_by_name", lines: [159, 169]}
+      - {file: "src/cassandra/schema/schema_meta.rs", function: "crate.cassandra.schema.schema_meta.SchemaMeta.keyspace_iter", lines: [59, 61]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.<Protected>.build", lines: [36, 41]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.field_iter", lines: [46, 48]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.columns_iter", lines: [51, 53]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.column_by_name", lines: [56, 64]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.column", lines: [84, 87]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.partition_key", lines: [95, 104]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.cluster_key", lines: [112, 121]}
+      - {file: "src/cassandra/schema/table_meta.rs", function: "crate.cassandra.schema.table_meta.TableMeta.field_by_name", lines: [125, 135]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.Value.<Protected>.build", lines: [162, 167]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.write_set", lines: [171, 186]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.write_map", lines: [189, 204]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.Value.get_bytes", lines: [316, 324]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.Value.data_type", lines: [332, 334]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.Value.get_set", lines: [362, 377]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.Value.get_map", lines: [380, 395]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.Value.get_user_type", lines: [398, 413]}
+      - {file: "src/cassandra/value.rs", function: "crate.cassandra.value.Value.get_str", lines: [416, 427]}
+      - {file: "src/cassandra/cluster.rs", lines: [88, 88]}
+      - {file: "src/cassandra/data_type.rs", lines: [36, 80]}
+      - {file: "src/cassandra/field.rs", lines: [91, 110]}
+      - {file: "src/cassandra/iterator.rs", lines: [35, 472]}
+      - {file: "src/cassandra/result.rs", lines: [177, 219]}
+      - {file: "src/cassandra/row.rs", lines: [31, 431]}
+      - {file: "src/cassandra/schema/aggregate_meta.rs", lines: [26, 43]}
+      - {file: "src/cassandra/schema/column_meta.rs", lines: [15, 38]}
+      - {file: "src/cassandra/schema/function_meta.rs", lines: [27, 44]}
+      - {file: "src/cassandra/schema/keyspace_meta.rs", lines: [33, 53]}
+      - {file: "src/cassandra/schema/table_meta.rs", lines: [27, 44]}
+      - {file: "src/cassandra/value.rs", lines: [149, 314]}
+      - {file: "src/lib.rs", lines: [5, 5]}
+    granularity: function
+    source: diff
+    excluded: "large refactor: the fix touches 99 functions in 22 Rust files (554 changed lines) after filtering; threshold is more than 15 functions or more than 8 files"
+    expected_rules: []
+    expected_reason: "not decided, case excluded: large refactor; for the record, lifetime bug: iterator items (Row, Value, metas) are not tied to the borrow of the iterator, so an item can be used after next() overwrites the C iterator's current slot; missing lifetime bounds have no rule (near miss: the FFI getters such as cass_iterator_get_row are not U3 operations, and the unsafe impl Send on the iterators is not the bug)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the fix (commit 299e6ac) converts every iterator to a LendingIterator and threads lifetimes through all value, row and schema-meta types (99 functions, 22 files); the defect lives in type signatures across the whole API, the commit message names ResultIterator first but says all iterators and values were changed, and which items actually dangle depends on the C driver's ownership rules for each getter, so no small subset can be named with confidence; no narrowing is defensible with confidence, so the automatic large-refactor exclusion stands. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2024-0007
+    class: U
+    source_set: unsound
+    repo: https://github.com/longbridgeapp/rust-i18n
+    vuln_rev: "37aa93a07c0da2ce8286e337fd137874bdec2e29"
+    fixed_rev: "22e0609591a2c08930f52a0e6bc860f02a0e88c0"
+    member: "crates/support"
+    ground_truth:
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.new", lines: [10, 13]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.as_str", lines: [16, 22]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.clone_string", lines: [25, 32]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.replace", lines: [35, 42]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.<Drop>.drop", lines: [46, 52]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.<AsRef>.as_ref", lines: [56, 58]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.<From>.from", lines: [65, 67]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.Arc.<From>.from", lines: [71, 73]}
+      - {file: "crates/support/src/atomic_str.rs", function: "crate.atomic_str.AtomicStr.<Display>.fmt", lines: [77, 79]}
+      - {file: "src/lib.rs", function: "crate.locale", lines: [19, 21], outside_member: true}
+      - {file: "crates/support/src/atomic_str.rs", lines: [6, 76]}
+      - {file: "src/lib.rs", lines: [113, 113], outside_member: true}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "use-after-free race: AtomicStr::as_str returns `&*arced_ptr` (raw pointer deref) without taking an Arc reference while replace() swaps in a new pointer and drops the old Arc (Arc::from_raw); neither raw deref nor Arc::from_raw is U3-listed, and there is no unsafe impl Send/Sync involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2024-0002
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-vmm/vmm-sys-util
+    vuln_rev: "0bafbc13ec8f6483c5a10352ebdd6fa706edcc58"
+    fixed_rev: "30172fca2a8e0a38667d934ee56682247e13f167"
+    member: ""
+    ground_truth:
+      - {file: "src/fam.rs", function: "crate.fam.FamStruct.set_len", lines: [138, 138]}
+      - {file: "src/fam.rs", function: "crate.fam.FamStructWrapper.new", lines: [209, 226]}
+      - {file: "src/fam.rs", function: "crate.fam.FamStructWrapper.as_mut_fam_struct", lines: [280, 282]}
+      - {file: "src/fam.rs", function: "crate.fam.FamStructWrapper.set_len", lines: [363, 406]}
+      - {file: "src/fam.rs", function: "crate.fam.FamStructWrapper.<Deserialize>.deserialize.FamStructWrapperVisitor.<Visitor>.visit_seq", lines: [537, 554]}
+      - {file: "src/fam.rs", lines: [573, 573]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing consistency check between the deserialized header length and the entry count in the FamStructWrapper Deserialize visitor (visit_seq), plus a safe public path to set_len/as_mut_fam_struct; the out-of-bounds access happens later in the FamStruct as_slice accessors, so no listed op is at the blamed location (as in RUSTSEC-2023-0030); the mem::zeroed calls in new/set_len and the crate's own FamStruct::set_len are near misses"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2024-0001
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-lang/ferris-says
+    vuln_rev: "0e1ecba516012cc167e920f1aba206b64ef1cb02"
+    fixed_rev: "bb661f29e0d88968c495a4ea4dc63ff0e2c2c11a"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.say", lines: [86, 146]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "str::from_utf8_unchecked on caller-supplied bytes in say; str::from_utf8_unchecked is not a U3-listed operation (only String::from_utf8_unchecked is), so near miss"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct", date: 2026-11-25}
+
+  - id: RUSTSEC-2023-0078
+    class: U
+    source_set: unsound
+    repo: https://github.com/tokio-rs/tracing
+    vuln_rev: "3a80127aad7e2285e782897a28210169aa2a6a20"
+    fixed_rev: "82a22ee4cc4aeca2c3c1537e4115521c4a7c3c31"
+    member: "tracing"
+    ground_truth:
+      - {file: "tracing/src/instrument.rs", function: "crate.instrument.Instrumented.into_inner", lines: [394, 407]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`span.read()` / `inner.read()` (raw-pointer read, counted as ptr::read) inside unsafe in Instrumented::into_inner read through pointers into `self` after `mem::forget(self)` moved it, i.e. the listed op is the stack use-after-free"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2023-0058
+    class: U
+    source_set: unsound
+    repo: https://github.com/dtolnay/inventory
+    vuln_rev: "95501ae7198dee5d847aa43549b03b24ee4e5ef3"
+    fixed_rev: "762b5ce107a9f0d80121e614cad2d33c89c88584"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", lines: [152, 152]}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing `Sync` supertrait bound on the trait Collect (trait-bound soundness bug); no `unsafe impl Send/Sync` item is involved, so U4 does not apply (near miss), and no listed op"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2023-0057
+    class: U
+    source_set: unsound
+    repo: https://github.com/dtolnay/inventory
+    vuln_rev: "762b5ce107a9f0d80121e614cad2d33c89c88584"
+    fixed_rev: "b499293ff75e4f65e8cdcb50280a9247d8df814a"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.Collect.registry", lines: [154, 154]}
+      - {file: "src/lib.rs", function: "crate.submit", lines: [159, 163]}
+      - {file: "src/lib.rs", function: "crate.Registry.submit", lines: [173, 188]}
+      - {file: "src/lib.rs", function: "crate.into_iter", lines: [237, 243]}
+      - {file: "src/lib.rs", function: "crate.Iter.<Iterator>.next", lines: [270, 275]}
+      - {file: "src/lib.rs", lines: [129, 397]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "life-before-main design flaw: the submit! macro runs the caller's expression in a #[ctor] function before the std runtime is initialised; no rule covers it and no listed op is the mechanism (Box::leak/raw-pointer list linking in Registry::submit is correct)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2023-0056
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-vmm/vm-memory
+    vuln_rev: "06ebc2a36e1df29923887cb32a829ad6ea243634"
+    fixed_rev: "aff1dd4a5259f7deba56692840f7a2d9ca34c9c8"
+    member: ""
+    ground_truth:
+      - {file: "src/volatile_memory.rs", function: "crate.volatile_memory.VolatileMemory.get_ref", lines: [120, 131]}
+      - {file: "src/volatile_memory.rs", function: "crate.volatile_memory.VolatileMemory.get_array_ref", lines: [135, 159]}
+      - {file: "src/volatile_memory.rs", function: "crate.volatile_memory.VolatileMemory.aligned_as_ref", lines: [171, 175]}
+      - {file: "src/volatile_memory.rs", function: "crate.volatile_memory.VolatileMemory.aligned_as_mut", lines: [190, 195]}
+      - {file: "src/volatile_memory.rs", function: "crate.volatile_memory.VolatileMemory.get_atomic_ref", lines: [205, 212]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "missing length check on the VolatileSlice returned by the user-implementable get_slice; the accesses are raw-pointer casts/derefs (`&*(slice.addr as *const T)`) and the crate's own VolatileRef/VolatileArrayRef::with_bitmap constructors, none of which U3 lists (near miss)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct: the five changed default methods are exactly the advisory's affected functions", date: 2026-11-25}
+
+  - id: RUSTSEC-2023-0048
+    class: U
+    source_set: unsound
+    repo: https://github.com/artichoke/intaglio
+    vuln_rev: "6b7568c4d88d1a41783b3573cac2655574063c36"
+    fixed_rev: "e2820d278a0a583a74c8fd5d662ab0a0b1892af7"
+    member: ""
+    ground_truth:
+      - {file: "src/bytes.rs", function: "crate.bytes.SymbolTable.intern", lines: [687, 717]}
+      - {file: "src/cstr.rs", function: "crate.cstr.SymbolTable.intern", lines: [710, 740]}
+      - {file: "src/internal.rs", function: "crate.internal.Interned.as_slice", lines: [62, 64]}
+      - {file: "src/internal.rs", function: "crate.internal.Slice.<From>.from~2", lines: [145, 147]}
+      - {file: "src/internal.rs", function: "crate.internal.Slice.<From>.from~4", lines: [163, 165]}
+      - {file: "src/internal.rs", function: "crate.internal.Slice.<From>.from~6", lines: [182, 184]}
+      - {file: "src/internal.rs", function: "crate.internal.Slice.<From>.from~8", lines: [201, 203]}
+      - {file: "src/internal.rs", function: "crate.internal.Slice.<From>.from~10", lines: [220, 222]}
+      - {file: "src/internal.rs", function: "crate.internal.Slice.as_slice", lines: [242, 247]}
+      - {file: "src/internal.rs", function: "crate.internal.Slice.as_static_slice", lines: [257, 279]}
+      - {file: "src/osstr.rs", function: "crate.osstr.SymbolTable.intern", lines: [710, 740]}
+      - {file: "src/path.rs", function: "crate.path.SymbolTable.intern", lines: [710, 740]}
+      - {file: "src/str.rs", function: "crate.str.SymbolTable.intern", lines: [627, 657]}
+      - {file: "src/internal.rs", lines: [130, 130]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "Stacked Borrows violation (aliasing): intern derives a &'static from the Box held in Interned (Slice::as_static_slice, raw-pointer deref) and then moves the Interned into self.vec, which retags the Box and invalidates the reference; raw pointer deref is not U3-listed and no listed op is involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2023-0033
+    class: U
+    source_set: unsound
+    repo: https://github.com/near/borsh-rs
+    vuln_rev: "79097e3c71ae469a101b4828457792bcf8be7f5f"
+    fixed_rev: "ae9b8dd23c669d59fb34a37067e14a1b5024281c"
+    member: "borsh"
+    ground_truth:
+      - {file: "borsh/src/de/mod.rs", function: "crate.de.Vec.<BorshDeserialize>.deserialize_reader", lines: [379, 403]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [unsafe-length-from-input]
+    expected_reason: "borderline: `Vec::from_raw_parts(p, len, len)` inside unsafe in Vec<T>::deserialize_reader for zero-sized T, with len read from the input (u32::deserialize_reader), turns one deserialized non-Copy ZST into len owned values; Vec::from_raw_parts is a T5 sink in sinks.yaml (args 1, 2) but not a U3 operation; borderline because build-plan T5 names only `from_raw_parts`"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2022-0070
+    class: U
+    source_set: unsound
+    repo: https://github.com/rust-bitcoin/rust-secp256k1
+    vuln_rev: "ca2dd9371e43fd63429668ec750993f61c45396a"
+    fixed_rev: "29c13638dc679db708fa466376650cb0bf758eff"
+    member: ""
+    ground_truth:
+      - {file: "src/context.rs", lines: [310, 310]}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "incorrect trait/lifetime bound on preallocated_gen_new (`C: Context + 'buf` instead of a PreallocatedContext<'buf> marker) lets the context outlive the buffer or pick a heap-freeing C; bound bug, no rule; the unsafe code is NonNull::new_unchecked and FFI calls, not U3-listed"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2022-0049
+    class: U
+    source_set: unsound
+    repo: https://github.com/strawlab/iana-time-zone
+    vuln_rev: "7a3b109cde1576d766acbf04019b8a15bb6fa838"
+    fixed_rev: "46ac3438179013e20d6da0706b421eb402cce48e"
+    member: ""
+    ground_truth:
+      - {file: "src/tz_macos.rs", function: "crate.tz_macos.get_timezone_inner", lines: [5, 21]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "use-after-free from releasing the CFTimeZone (CFRelease FFI through Dropping) before copying its name, which is read with CStr::from_ptr; FFI calls and CStr::from_ptr are not U3-listed (near miss)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct: the advisory names the public iana_time_zone::get_timezone; the macOS/iOS implementation get_timezone_inner it dispatches to holds the bug (advisory_db found no file for get_timezone)", date: 2026-11-25}
+
+  - id: RUSTSEC-2022-0041
+    class: U
+    source_set: unsound
+    repo: https://github.com/crossbeam-rs/crossbeam
+    vuln_rev: "be6ff29e1fce196519b65cb0b647f1ad72659498"
+    fixed_rev: "924436cc71b5d7245631a0cf4f02ff536630a1fd"
+    member: "crossbeam-utils"
+    ground_truth:
+      - {file: "crossbeam-utils/src/atomic/atomic_cell.rs"}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "`&*(self.value.get() as *const $atomic)` in the macro-generated AtomicCell fetch_add/fetch_sub/fetch_and/fetch_or/fetch_xor reinterprets a {i,u}64 cell as Atomic{I,U}64, which can need stricter alignment on 32-bit targets; this is type confusion through a cast and raw deref, not a U3-listed op, and no unsafe Send/Sync impl is involved"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2022-0022
+    class: U
+    source_set: unsound
+    repo: https://github.com/hyperium/hyper
+    vuln_rev: "be08648e8298cdb13e9879ee761a73f827268962"
+    fixed_rev: "95a978344c29351e2e381af0a91772093e01e255"
+    member: ""
+    ground_truth:
+      - {file: "src/proto/h1/role.rs", function: "crate.proto.h1.role.Server.<Http1Transaction>.parse", lines: [104, 291]}
+      - {file: "src/proto/h1/role.rs", function: "crate.proto.h1.role.Client.<Http1Transaction>.parse", lines: [864, 1007]}
+      - {file: "src/proto/h1/role.rs", function: "crate.proto.h1.role.record_header_indices", lines: [1288, 1309]}
+      - {file: "src/proto/h1/role.rs", lines: [3, 3]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`mem::uninitialized()` inside unsafe in Server::parse and Client::parse creates arrays of httparse::Header (non-null references) and HeaderIndices, exactly the operation the advisory blames"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2022-0021
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2022-0019 RUSTSEC-2022-0020"
+    repo: https://github.com/crossbeam-rs/crossbeam
+    vuln_rev: "0e91b789483fbfa88207988e600c794f74499d12"
+    fixed_rev: "8903df8970454be368b00b867c668e53773df0eb"
+    member: "crossbeam-queue"
+    ground_truth:
+      - {file: "crossbeam-queue/src/seg_queue.rs", function: "crate.seg_queue.Block.new", lines: [62, 64]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`mem::zeroed()` inside unsafe in seg_queue Block::new creates a zero-filled Block<T> whose slots hold ManuallyDrop<T>, i.e. a zero value of the user type T; mem::zeroed is the listed op the advisory blames"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: this advisory is the crossbeam-queue SegQueue part of the shared PR #458; the only mem::zeroed in crossbeam-queue is seg_queue Block::new. SegQueue push/pop/drop and the Slot field type only adapt to MaybeUninit, the ArrayQueue change concerns slots holding uninitialised T (no mem::zeroed, not this advisory), and the channel/deque/epoch files are outside the member and belong to RUSTSEC-2022-0019/-0020 or to neither. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2022-0020
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2022-0019 RUSTSEC-2022-0021"
+    repo: https://github.com/crossbeam-rs/crossbeam
+    vuln_rev: "0e91b789483fbfa88207988e600c794f74499d12"
+    fixed_rev: "8903df8970454be368b00b867c668e53773df0eb"
+    member: ""
+    ground_truth:
+      - {file: "crossbeam-channel/src/flavors/array.rs", function: "crossbeam_channel.flavors.array.Channel.write", lines: [227, 242]}
+      - {file: "crossbeam-channel/src/flavors/array.rs", function: "crossbeam_channel.flavors.array.Channel.read", lines: [317, 332]}
+      - {file: "crossbeam-channel/src/flavors/array.rs", function: "crossbeam_channel.flavors.array.Channel.<Drop>.drop", lines: [531, 553]}
+      - {file: "crossbeam-channel/src/flavors/list.rs", function: "crossbeam_channel.flavors.list.Block.new", lines: [74, 76]}
+      - {file: "crossbeam-channel/src/flavors/list.rs", function: "crossbeam_channel.flavors.list.Channel.write", lines: [273, 289]}
+      - {file: "crossbeam-channel/src/flavors/list.rs", function: "crossbeam_channel.flavors.list.Channel.read", lines: [377, 400]}
+      - {file: "crossbeam-channel/src/flavors/list.rs", function: "crossbeam_channel.flavors.list.Channel.<Drop>.drop", lines: [558, 591]}
+      - {file: "crossbeam-deque/src/lib.rs", function: "crossbeam_deque.Inner.<Drop>.drop", lines: [210, 228]}
+      - {file: "crossbeam-deque/src/lib.rs", function: "crossbeam_deque.Block.new", lines: [1172, 1174]}
+      - {file: "crossbeam-deque/src/lib.rs", function: "crossbeam_deque.Injector.push", lines: [1286, 1344]}
+      - {file: "crossbeam-deque/src/lib.rs", function: "crossbeam_deque.Injector.steal", lines: [1361, 1438]}
+      - {file: "crossbeam-deque/src/lib.rs", function: "crossbeam_deque.Injector.steal_batch", lines: [1461, 1600]}
+      - {file: "crossbeam-deque/src/lib.rs", function: "crossbeam_deque.Injector.steal_batch_and_pop", lines: [1622, 1767]}
+      - {file: "crossbeam-deque/src/lib.rs", function: "crossbeam_deque.Injector.<Drop>.drop", lines: [1790, 1821]}
+      - {file: "crossbeam-epoch/src/deferred.rs", function: "crossbeam_epoch.deferred.Deferred.new", lines: [33, 75]}
+      - {file: "crossbeam-epoch/src/sync/queue.rs", function: "crossbeam_epoch.sync.queue.Queue.new", lines: [47, 66]}
+      - {file: "crossbeam-epoch/src/sync/queue.rs", function: "crossbeam_epoch.sync.queue.Queue.push", lines: [94, 110]}
+      - {file: "crossbeam-epoch/src/sync/queue.rs", function: "crossbeam_epoch.sync.queue.Queue.pop_internal", lines: [114, 135]}
+      - {file: "crossbeam-epoch/src/sync/queue.rs", function: "crossbeam_epoch.sync.queue.Queue.pop_if_internal", lines: [140, 165]}
+      - {file: "crossbeam-queue/src/array_queue.rs", function: "crossbeam_queue.array_queue.ArrayQueue.push", lines: [155, 218]}
+      - {file: "crossbeam-queue/src/array_queue.rs", function: "crossbeam_queue.array_queue.ArrayQueue.pop", lines: [235, 296]}
+      - {file: "crossbeam-queue/src/array_queue.rs", function: "crossbeam_queue.array_queue.ArrayQueue.<Drop>.drop", lines: [404, 426]}
+      - {file: "crossbeam-queue/src/seg_queue.rs", function: "crossbeam_queue.seg_queue.Block.new", lines: [62, 64]}
+      - {file: "crossbeam-queue/src/seg_queue.rs", function: "crossbeam_queue.seg_queue.SegQueue.push", lines: [181, 259]}
+      - {file: "crossbeam-queue/src/seg_queue.rs", function: "crossbeam_queue.seg_queue.SegQueue.pop", lines: [276, 362]}
+      - {file: "crossbeam-queue/src/seg_queue.rs", function: "crossbeam_queue.seg_queue.SegQueue.<Drop>.drop", lines: [437, 470]}
+      - {file: "crossbeam-channel/src/flavors/array.rs", lines: [36, 36]}
+      - {file: "crossbeam-channel/src/flavors/list.rs", lines: [45, 45]}
+      - {file: "crossbeam-deque/src/lib.rs", lines: [1143, 1143]}
+      - {file: "crossbeam-epoch/src/sync/queue.rs", lines: [28, 36]}
+      - {file: "crossbeam-queue/src/array_queue.rs", lines: [32, 32]}
+      - {file: "crossbeam-queue/src/seg_queue.rs", lines: [33, 33]}
+    granularity: function
+    source: diff
+    excluded: "vulnerable code absent from the member: the advisory covers the umbrella crate crossbeam < 0.7.0; the snapshot's crossbeam is 0.7.3 and only re-exports the sub-crates, and the one SegQueue mem::zeroed the fix touches is crossbeam-queue's Block::new, which is RUSTSEC-2022-0021's case on the same snapshots"
+    expected_rules: []
+    expected_reason: "not decided, case excluded: the umbrella crate's vulnerable SegQueue is not in the snapshot; the same code is RUSTSEC-2022-0021 (mem::zeroed in crossbeam-queue Block::new, dangerous-unsafe-op)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "wrong: for this advisory (SegQueue) only crossbeam-queue/src/seg_queue.rs Block.new (mem::zeroed) is vulnerable; the crossbeam-channel entries belong to RUSTSEC-2022-0019, the deque/epoch entries are the same cleanup in other crates, and SegQueue push/pop/drop and the Slot field lines are ManuallyDrop->MaybeUninit adaptations; moreover the umbrella crate in the snapshot (0.7.3) is outside the advisory's affected range (< 0.7.0) and the only remaining entry would duplicate RUSTSEC-2022-0021, so the case is excluded instead of narrowed; it was also auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2022-0019
+    class: U
+    source_set: unsound
+    shared_fix_with: "RUSTSEC-2022-0020 RUSTSEC-2022-0021"
+    repo: https://github.com/crossbeam-rs/crossbeam
+    vuln_rev: "0e91b789483fbfa88207988e600c794f74499d12"
+    fixed_rev: "8903df8970454be368b00b867c668e53773df0eb"
+    member: "crossbeam-channel"
+    ground_truth:
+      - {file: "crossbeam-channel/src/flavors/list.rs", function: "crate.flavors.list.Block.new", lines: [74, 76]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`unsafe { mem::zeroed() }` in list::Block::new creates a zeroed Block<T> holding slots of user type T (invalid for reference types), exactly the operation the advisory blames"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: PR #458 fixes three advisories in four crates (0019 crossbeam-channel, 0020/0021 SegQueue) plus deque/epoch hardening; within the crossbeam-channel member the only mem::zeroed is in list.rs Block::new (grep of the vulnerable snapshot). The array.rs changes (Slot msg wrapped in MaybeUninit, read/write/drop adapted) and the list.rs read/write/drop changes are adaptations to the new MaybeUninit slot type, and the file-level entries are the Slot field types; all entries outside the member belong to the sibling advisories or to unrelated hardening. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2021-0154
+    class: U
+    source_set: unsound
+    repo: https://github.com/cberner/fuser
+    vuln_rev: "76bbed014b13a8d4d7563cdb169ebf6048c17969"
+    fixed_rev: "47113e10ea4ab4be5b562cdc0d8cc8d41ce50311"
+    member: ""
+    ground_truth:
+      - {file: "src/mnt/fuse3.rs", function: "crate.mnt.fuse3.Mount.new", lines: [32, 57]}
+      - {file: "src/mnt/fuse3_sys.rs", function: "crate.mnt.fuse3_sys.fuse_session_new", lines: [15, 20]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "null pointer passed as the ops list to the FFI call fuse_session_new, so the uninitialised read happens inside libfuse; FFI calls are not a U3 operation (as in RUSTSEC-2023-0024)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2021-0145
+    class: U
+    source_set: unsound
+    repo: https://github.com/softprops/atty
+    vuln_rev: "7b5df17888997d57c2c1c8f91da1db5691f49953"
+    fixed_rev: "b6322e5f1a953eea752db1c6646280730fc3e6ab"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.is~3", lines: [66, 94]}
+      - {file: "src/lib.rs", function: "crate.msys_tty_on", lines: [118, 154]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: []
+    expected_reason: "borderline: the blamed operation is the raw deref of a cast pointer `&*(name_info_bytes.as_ptr() as *const FILE_NAME_INFO)` in msys_tty_on (possibly unaligned Vec<u8> storage), which U3 does not list; the following slice::from_raw_parts(name_info.FileName.as_ptr(), ..) inherits the same alignment assumption but is not what the advisory blames"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2021-0088
+    class: U
+    source_set: both
+    rudra_class: unsafe-dataflow
+    repo: https://github.com/jblondin/csv-sniffer
+    vuln_rev: "d964e42e207975fcb42777297c988c2cf2a014a7"
+    fixed_rev: "c7710414aa256c7cd33fb4530656f5ab38e306f7"
+    member: ""
+    ground_truth:
+      - {file: "src/snip.rs", function: "crate.snip.preamble_skipcount", lines: [7, 40]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "UninitExposure: Vec::with_capacity(cap) then `unsafe { buffer.set_len(cap) }` in preamble_skipcount, and the uninitialised buffer is passed to the caller's Read::read; Vec::set_len is the listed op and the mechanism (cap is the constant 1<<12, so no T5)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: the PR is mostly clippy cleanups (Chain Default derive and viterbi loop, is_empty, field-init shorthand, removed Error::description, cause signature, take_sample inlined, get_sample_size, infer_quotes_delim, quote_count, infer_types/infer_record_types) and the chain.rs file-level span is the derive change; the only vulnerable function is preamble_skipcount, which the advisory names", date: 2026-11-25}
+
+  - id: RUSTSEC-2021-0086
+    class: U
+    source_set: both
+    rudra_class: unsafe-dataflow
+    repo: https://github.com/sunrise-choir/flumedb-rs
+    vuln_rev: "65084ddde9a0bf407de314183c74b75d45da98e3"
+    fixed_rev: "14b7440271c9d2316fab52c745e21087559364f6"
+    member: ""
+    ground_truth:
+      - {file: "src/go_offset_log.rs", function: "crate.go_offset_log.read_entry", lines: [212, 263]}
+      - {file: "src/offset_log.rs", function: "crate.offset_log.read_entry", lines: [330, 358]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`Vec::with_capacity(n)` + `unsafe { buf.set_len(n) }` in read_entry (both go_offset_log and offset_log) and then the user-supplied read_at closure gets the uninitialised buffer: the listed Vec::set_len is the uninitialised-memory exposure (Rudra UninitExposure)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2021-0005
+    class: U
+    source_set: rudra
+    rudra_class: panic-safety
+    repo: https://github.com/rustgd/glsl-layout
+    vuln_rev: "119f5ec524dca42403db2aa07569baa349793e9b"
+    fixed_rev: "4298b9de04c7b721d242f2169dbb6f155788c859"
+    member: ""
+    ground_truth:
+      - {file: "src/array.rs", lines: [177, 196]}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`read(&mut values[i])` (ptr::read) inside unsafe in map_array duplicates each element before the user closure f runs, and `values` is forgotten only after the loop, so a panic in f drops the read elements twice (ptr::read duplication as in RUSTSEC-2021-0030/-0010)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2020-0161
+    class: U
+    source_set: unsound
+    repo: https://gitlab.com/KonradBorowski/array-macro
+    vuln_rev: "eb1d8121dd2083898798937c84a16f9125b81baf"
+    fixed_rev: "01940637dd8f3bfeeee3faf9639fa9ae52f19f4d"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", lines: [82, 94]}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "borderline: in the array! macro body, `ptr::write(vec.start().add(i), callback(i))` (and the final arr.assume_init()) inside unsafe write through / assume a pointer obtained via auto-ref method calls (arr.as_mut_ptr(), vec.start()) that a user trait can hijack (e.g. to return null); the listed op is the corrupting step on the changed line, the cause is method resolution"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2020-0134
+    class: U
+    source_set: rudra
+    rudra_class: send-sync-variance
+    repo: https://github.com/hyyking/rustracts
+    vuln_rev: "c15541d7968aea40d06dadd5e2c5cb57b4d6d341"
+    fixed_rev: "5e43ee86e6a67153ff65da2051f6eb0a77f2c6b8"
+    member: "parc"
+    ground_truth:
+      - {file: "parc/src/lib.rs", lines: [383, 383]}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: [unsafe-send-sync-impl]
+    expected_reason: "unbounded `unsafe impl<T> Send for LockWeak<T>` is exactly the bug (the fix adds `T: Sync`)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct: the single file-level entry (line 383) is the unsafe impl Send item the fix changes", date: 2026-11-25}
+
+  - id: RUSTSEC-2020-0127
+    class: U
+    source_set: rudra
+    rudra_class: send-sync-variance
+    repo: https://github.com/purpleposeidon/v9
+    vuln_rev: "1a734ef2c30c1b539c4f13974346595ea65cfc7a"
+    fixed_rev: "18847c50e5d36561cc91c996c3539ddb1eacf6c7"
+    member: ""
+    ground_truth:
+      - {file: "src/util.rs", function: "crate.util.SyncRef.new", lines: [10, 14]}
+      - {file: "src/util.rs", function: "crate.util.SyncRef.get_mut", lines: [15, 17]}
+      - {file: "src/util.rs", function: "crate.util.SyncRef.as_cell", lines: [18, 20]}
+      - {file: "src/util.rs", function: "crate.util.SyncRef.as_cell_unsafe", lines: [21, 23]}
+      - {file: "src/id.rs", lines: [14, 14]}
+      - {file: "src/util.rs", lines: [9, 27]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [unsafe-send-sync-impl]
+    expected_reason: "unbounded `unsafe impl<T> Sync for SyncRef<T>` lets the derived Clone/Debug touch a !Sync T from several threads; the fix restricts the Send/Sync impls to SyncRef<RunList<T>>"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2020-0070
+    class: U
+    source_set: both
+    rudra_class: send-sync-variance
+    repo: https://github.com/Amanieu/parking_lot
+    vuln_rev: "c8dfa97578ffb10ca541ff5d15f63276cef6fbe4"
+    fixed_rev: "7de94f95f519d8281cb48457964065b463d26736"
+    member: "lock_api"
+    ground_truth:
+      - {file: "lock_api/src/mutex.rs", lines: [604, 604]}
+      - {file: "lock_api/src/rwlock.rs", lines: [878, 1655]}
+    granularity: file
+    source: diff
+    excluded: null
+    expected_rules: [unsafe-send-sync-impl]
+    expected_reason: "the `unsafe impl Send` for MappedMutexGuard / MappedRwLockReadGuard / MappedRwLockWriteGuard lacked the T: Send / T: Sync bounds, and `unsafe impl Sync` for RwLockReadGuard / RwLockWriteGuard was unsound; the fix adds the bounds and removes the Sync impls"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+
+  - id: RUSTSEC-2020-0046
+    class: U
+    source_set: unsound
+    repo: https://github.com/actix/actix-net
+    vuln_rev: "334c98575a787fa7e57de47e313095590185911e"
+    fixed_rev: "a67e38b4a07c92a3c81fa833f9eb1e91e74e39b7"
+    member: "actix-service"
+    ground_truth:
+      - {file: "actix-service/src/cell.rs", function: "crate.cell.Cell.get_ref", lines: [30, 32]}
+      - {file: "actix-service/src/cell.rs", function: "crate.cell.Cell.get_mut", lines: [34, 36]}
+      - {file: "actix-service/src/cell.rs", function: "crate.cell.Cell.get_mut_unsafe", lines: [39, 41]}
+    granularity: function
+    source: manual
+    excluded: null
+    expected_rules: []
+    expected_reason: "aliased &mut from the bespoke Cell: `&mut *self.inner.as_ref().get()` (raw deref of UnsafeCell::get) on a shared Rc<UnsafeCell<T>> in Cell::get_mut / get_mut_unsafe; raw pointer deref is not U3-listed and no unsafe impl Send/Sync is involved (as in RUSTSEC-2021-0114)"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "noisy: The advisory blames the bespoke Cell implementation, which lives entirely in cell.rs; the changes in and_then.rs, and_then_apply_fn.rs, apply_cfg.rs and then.rs are mechanical replacements of Cell with Rc<RefCell<_>> (call-site fallout). Kept the three functions that create references from UnsafeCell::get without tracking borrows.. Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}
+
+  - id: RUSTSEC-2020-0026
+    class: U
+    source_set: unsound
+    repo: https://github.com/contain-rs/linked-hash-map
+    vuln_rev: "4485163fe6aa2567d77fa7ff1d372512ca02245e"
+    fixed_rev: "4f681be6f3b1b2c7d67647ce3abbe48470e20855"
+    member: ""
+    ground_truth:
+      - {file: "src/lib.rs", function: "crate.LinkedHashMap.<IntoIterator>.into_iter~3", lines: [1125, 1147]}
+    granularity: function
+    source: diff
+    excluded: null
+    expected_rules: [dangerous-unsafe-op]
+    expected_reason: "`self.map = unsafe { mem::uninitialized() }` in the consuming LinkedHashMap::into_iter creates an uninitialised HashMap (containing NonNull pointers); mem::uninitialized is the listed op the advisory blames"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct", date: 2026-11-25}
+
+  - id: RUSTSEC-2019-0038
+    class: U
+    source_set: unsound
+    repo: https://github.com/jnqnfe/pulse-binding-rust
+    vuln_rev: "c1e20e87c6a6f975b48b959cfafec24fd2eae14f"
+    fixed_rev: "7fd282aef7787577c385aed88cb25d004b85f494"
+    member: "pulse-binding"
+    ground_truth:
+      - {file: "pulse-binding/src/context/ext_device_manager.rs", function: "crate.context.ext_device_manager.read_list_cb_proxy", lines: [307, 320]}
+      - {file: "pulse-binding/src/context/ext_device_restore.rs", function: "crate.context.ext_device_restore.ext_subscribe_cb_proxy", lines: [207, 213]}
+      - {file: "pulse-binding/src/context/ext_device_restore.rs", function: "crate.context.ext_device_restore.read_list_cb_proxy", lines: [217, 230]}
+      - {file: "pulse-binding/src/context/ext_stream_restore.rs", function: "crate.context.ext_stream_restore.read_list_cb_proxy", lines: [213, 226]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_sink_info_list_cb_proxy", lines: [651, 664]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_source_info_list_cb_proxy", lines: [1035, 1048]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_server_info_cb_proxy", lines: [1135, 1145]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.mod_info_list_cb_proxy", lines: [1261, 1274]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.context_index_cb_proxy", lines: [1278, 1283]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_client_info_list_cb_proxy", lines: [1379, 1392]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_card_info_list_cb_proxy", lines: [1689, 1702]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_sink_input_info_list_cb_proxy", lines: [1918, 1931]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_source_output_info_list_cb_proxy", lines: [2147, 2160]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_stat_info_cb_proxy", lines: [2183, 2189]}
+      - {file: "pulse-binding/src/context/introspect.rs", function: "crate.context.introspect.get_sample_info_list_cb_proxy", lines: [2300, 2313]}
+      - {file: "pulse-binding/src/context/mod.rs", function: "crate.context.success_cb_proxy", lines: [600, 607]}
+      - {file: "pulse-binding/src/context/mod.rs", function: "crate.context.notify_cb_proxy_single", lines: [611, 617]}
+      - {file: "pulse-binding/src/context/mod.rs", function: "crate.context.notify_cb_proxy_multi", lines: [622, 626]}
+      - {file: "pulse-binding/src/context/mod.rs", function: "crate.context.event_cb_proxy", lines: [631, 644]}
+      - {file: "pulse-binding/src/context/mod.rs", function: "crate.context.ext_test_cb_proxy", lines: [648, 653]}
+      - {file: "pulse-binding/src/context/mod.rs", function: "crate.context.ext_subscribe_cb_proxy", lines: [658, 662]}
+      - {file: "pulse-binding/src/context/scache.rs", function: "crate.context.scache.play_sample_success_cb_proxy", lines: [187, 194]}
+      - {file: "pulse-binding/src/context/subscribe.rs", function: "crate.context.subscribe.cb_proxy", lines: [212, 218]}
+      - {file: "pulse-binding/src/mainloop/api.rs", function: "crate.mainloop.api.once_cb_proxy", lines: [379, 384]}
+      - {file: "pulse-binding/src/mainloop/events/deferred.rs", function: "crate.mainloop.events.deferred.event_cb_proxy", lines: [104, 109]}
+      - {file: "pulse-binding/src/mainloop/events/io.rs", function: "crate.mainloop.events.io.event_cb_proxy", lines: [114, 121]}
+      - {file: "pulse-binding/src/mainloop/events/timer.rs", function: "crate.mainloop.events.timer.event_cb_proxy", lines: [128, 135]}
+      - {file: "pulse-binding/src/mainloop/signal.rs", function: "crate.mainloop.signal.signal_cb_proxy", lines: [88, 94]}
+      - {file: "pulse-binding/src/operation.rs", function: "crate.operation.notify_cb_proxy", lines: [116, 120]}
+      - {file: "pulse-binding/src/stream.rs", function: "crate.stream.success_cb_proxy", lines: [1664, 1670]}
+      - {file: "pulse-binding/src/stream.rs", function: "crate.stream.request_cb_proxy", lines: [1675, 1679]}
+      - {file: "pulse-binding/src/stream.rs", function: "crate.stream.notify_cb_proxy", lines: [1684, 1688]}
+      - {file: "pulse-binding/src/stream.rs", function: "crate.stream.event_cb_proxy", lines: [1693, 1706]}
+    granularity: function
+    source: diff
+    excluded: "large refactor: the fix touches 33 functions in 14 Rust files (180 changed lines) after filtering; threshold is more than 15 functions or more than 8 files"
+    expected_rules: []
+    expected_reason: "not decided, case excluded: large refactor; for the record, panics from user callbacks unwind across 33 extern \"C\" callback proxies that lack catch_unwind, which no rule covers"
+    frozen: {date: 2026-11-25, catalogue: "0.3.0"}
+    review: {by: "claude (machine review, pending human confirmation)", verdict: "correct but diffuse: all 33 changed functions are extern \"C\" callback proxies that lacked catch_unwind, so no subset can be singled out and the automatic large-refactor exclusion stands (as flatbuffers in RustXec). Not part of the sample; reviewed because it was auto-excluded as a large refactor", date: 2026-11-25}

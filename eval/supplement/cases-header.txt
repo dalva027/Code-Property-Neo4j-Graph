@@ -1,0 +1,29 @@
+# U supplement cases: ground truth and expected rules (docs/build-plan.md sections 7.3 and 7.8).
+# The second unsafe-code set: RustSec advisories marked `informational = "unsound"` and the
+# Rudra-PoC bugs with a RustSec id, each with a fix link in the advisory; eval/supplement/README.md
+# gives the selection rule. Scored with the RustXec protocol, reported separately from RustXec.
+#
+# FREEZE RULE. `expected_rules` was decided per case from the advisory text, the fix diff and the
+# vulnerable source alone, with the rubric of eval/rustxec/README.md ("How expected_rules was
+# decided"), before the run step was executed on any of these snapshots, and is frozen at the date
+# and rule catalogue version in `frozen`. No analyzer, rule or finding was consulted. Detection,
+# fix-awareness and triage rank are reported over the cases with a non-empty `expected_rules`;
+# coverage over all cases of this set; both always together. After freezing, a change to
+# `expected_rules`, `ground_truth` or `excluded` is never a silent edit: it is appended to
+# `amendments` below as
+#   - {id: RUSTSEC-..., date: YYYY-MM-DD, field: expected_rules, old: [...], new: [...], reason: "..."}
+# and the case keeps its original `frozen` stamp.
+#
+# Fields: id; class (U for every case of this set); source_set (unsound | rudra | both: which
+# candidate list the case came from); rudra_class (Rudra cases only: send-sync-variance,
+# panic-safety, unsafe-dataflow or other, from the Rudra-PoC metadata; several joined by "+");
+# shared_fix_with (other cases of this set whose first fix link is the same pull request or
+# commit); repo; vuln_rev (fix commit's first parent); fixed_rev; member (directory of the
+# package's Cargo.toml, "" = repository root); ground_truth (entries with `function` are qualified
+# names of our parser with their file and line span in the vulnerable snapshot; entries without
+# are file-level; `outside_member: true` marks a file that is not under `member`); granularity
+# (function | file); source (diff | manual); excluded (reason, or null); expected_rules with
+# expected_reason; frozen; review (only on the hand-reviewed sample; the reviews so far are machine
+# reviews pending human confirmation and are labelled as such).
+# File paths are relative to the repository root. Written by eval/rustxec/localize.py, which adds
+# missing cases and never rewrites an existing entry without --overwrite-auto.

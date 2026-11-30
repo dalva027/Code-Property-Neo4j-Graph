@@ -1,0 +1,134 @@
+"""The class T supplement (docs/build-plan.md, Phase 5, RQ1): RustXec has few injection cases, so the
+taint rules are also measured on open-source web services, with every taint finding labelled by
+reading its evidence path in the source.
+
+    git clone --depth 1 <repo> eval/corpus/tservices/<name>      # and check out the pinned commit below
+    cd backend && CODEGRAPH_EXTRACTOR=... ADVISORY_DB_PATH=$PWD/.advisory-db ADVISORY_DB_OFFLINE=true \\
+        .venv/bin/python ../eval/tservices.py scan     # writes eval/tservices/findings.json
+    backend/.venv/bin/python eval/tservices.py report  # eval/results/tservices.md from eval/tservices/labels.yaml
+
+`scan` keeps, for every finding of a taint rule (T1-T7, P3 and P4 on numbers from input), its message,
+location, confidence and the evidence path with each step's location and description, which is what
+a labeller reads. `labels.yaml` holds one entry per finding fingerprint: `label` (tp, fp or unsure),
+a one-line `reason`, and `by` (who labelled it). The report gives precision per rule and per
+confidence over the labelled findings. Nothing is built or run; the services are only parsed.
+"""
+import argparse
+import asyncio
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+CORPUS = ROOT / "eval" / "corpus" / "tservices"
+HERE = ROOT / "eval" / "tservices"
+OUT = ROOT / "eval" / "results" / "tservices.md"
+SERVICES = {
+    "miniserve": ("https://github.com/svenstaro/miniserve", "68b6f063cd633578e6be329757f27432f53b0de3",
+                  "actix-web file server: paths from requests, uploads, archives"),
+    "rustypaste": ("https://github.com/orhun/rustypaste", "507fcbd417770e935fb8d13fbf1b4855b6c16fc2",
+                   "actix-web paste and file server: uploads, file names, fetching remote URLs"),
+    "realworld-axum-sqlx": ("https://github.com/launchbadge/realworld-axum-sqlx",
+                            "f1b25654773228297e35c292f357d33b7121a101",
+                            "axum + sqlx implementation of the RealWorld API: SQL from request data"),
+}
+TAINT_RULES = {"command-injection", "sql-injection", "path-traversal", "ssrf", "unsafe-length-from-input",
+               "open-redirect", "header-injection", "overflow-candidate", "unbounded-allocation"}
+
+
+async def scan() -> None:
+    sys.path.insert(0, str(ROOT / "backend"))
+    from app.db import neo4j
+    from app.graph.repository import GraphRepository
+    from app.services.analysis import analyze_project
+    from app.services.evidence import load_evidence
+    from app.services.ingest import build_and_store
+
+    await neo4j.connect()
+    await neo4j.apply_schema()
+    repo = GraphRepository()
+    out = {}
+    try:
+        for name, (url, commit, what) in SERVICES.items():
+            root = (CORPUS / name).resolve()
+            project = await repo.create_project(f"tservice:{name}", root.as_posix())
+            try:
+                await build_and_store(project, repo)
+                await repo.mark_scan_finished(project.id)
+                report = await analyze_project(project.id, repo)
+                mode = "extractor" if not any("code facts skipped" in w for w in
+                                              (await repo.get_project(project.id)).warnings or []) else "tree-sitter"
+                rows = []
+                for f in await repo.list_findings(project.id):
+                    if f.rule not in TAINT_RULES:
+                        continue
+                    ev = await load_evidence(repo, project.id, f)
+                    from app.services.evidence import describe
+                    steps = [f"{s.node.file}:{s.node.line_start} {describe(s.node, s.owner)}" for s in ev.steps]
+                    fp = f"{f.rule}|{f.file}|{f.line}|{steps[0] if steps else ''}"
+                    rows.append({"fingerprint": fp, "rule": f.rule, "severity": f.severity.value,
+                                 "confidence": f.confidence.value, "file": f.file, "line": f.line,
+                                 "message": f.message, "path": steps})
+                out[name] = {"repo": url, "commit": commit, "what": what, "mode": mode,
+                             "findings_total": report.total, "taint": rows}
+                print(f"{name}: {mode}, {report.total} findings, {len(rows)} taint findings", flush=True)
+            finally:
+                await repo.delete_project(project.id)
+    finally:
+        await neo4j.close()
+    HERE.mkdir(parents=True, exist_ok=True)
+    (HERE / "findings.json").write_text(json.dumps(out, indent=1))
+
+
+def report() -> None:
+    data = json.loads((HERE / "findings.json").read_text())
+    labels = {e["fingerprint"]: e for e in (yaml.safe_load((HERE / "labels.yaml").read_text()) or {}).get("labels", [])}
+    lines = ["# T supplement: taint findings on open-source web services, labelled\n",
+             ("Generated by `eval/tservices.py report`. Every finding of a taint rule was read along its evidence "
+             "path and labelled `tp` (input an attacker controls reaches the sink without a check that makes it "
+             "safe), `fp`, or `unsure`. Labels and reasons are in `eval/tservices/labels.yaml`.\n"),
+             "| Service | Commit | Mode | Lines | Taint findings | Labelled | TP | FP | Unsure |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    per_rule = defaultdict(lambda: [0, 0, 0])
+    per_conf = defaultdict(lambda: [0, 0, 0])
+    who = set()
+    for name, svc in data.items():
+        counts = [0, 0, 0]
+        for f in svc["taint"]:
+            lab = labels.get(f["fingerprint"])
+            if not lab:
+                continue
+            who.add(lab.get("by", "?"))
+            i = {"tp": 0, "fp": 1}.get(lab["label"], 2)
+            counts[i] += 1
+            per_rule[f["rule"]][i] += 1
+            per_conf[f["confidence"]][i] += 1
+        loc = sum(1 for p in (CORPUS / name).rglob("*.rs") if "target" not in p.parts
+                  for line in p.read_text(errors="replace").splitlines() if line.strip())
+        lines.append(f"| {name} | `{svc['commit'][:10]}` | {svc['mode']} | {loc:,} | {len(svc['taint'])} | "
+                     f"{sum(counts)} | {counts[0]} | {counts[1]} | {counts[2]} |")
+    for title, table in (("rule", per_rule), ("confidence", per_conf)):
+        lines += [f"\nPer {title}:\n", f"| {title.title()} | TP | FP | Unsure | Precision (TP / (TP + FP)) |",
+                  "|---|---|---|---|---|"]
+        for key, (tp, fp, un) in sorted(table.items()):
+            lines.append(f"| {key} | {tp} | {fp} | {un} | {tp / (tp + fp):.2f} |" if tp + fp else
+                         f"| {key} | {tp} | {fp} | {un} | - |")
+    lines.append(f"\nLabelled by: {', '.join(sorted(who)) or 'nobody yet'}.\n")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("step", choices=["scan", "report"])
+    args = ap.parse_args()
+    asyncio.run(scan()) if args.step == "scan" else report()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

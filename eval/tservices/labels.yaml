@@ -1,0 +1,203 @@
+# Labels for the taint findings of eval/tservices/findings.json (eval/tservices.py report).
+# label: tp | fp | unsure; reason: why, from reading the evidence path and the source at the pinned commit.
+labels:
+- fingerprint: path-traversal|build.rs|17|build.rs:8 call to std::env::var in build.main
+  service: miniserve
+  rule: path-traversal
+  at: build.rs:17
+  label: fp
+  reason: 'build script: CARGO_MANIFEST_DIR-style variables set by cargo at build time, not attacker input'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|build.rs|26|build.rs:8 call to std::env::var in build.main
+  service: miniserve
+  rule: path-traversal
+  at: build.rs:26
+  label: fp
+  reason: 'build script: paths from cargo''s build-time environment, not attacker input'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|build.rs|27|build.rs:9 call to std::env::var in build.main
+  service: miniserve
+  rule: path-traversal
+  at: build.rs:27
+  label: fp
+  reason: 'build script: OUT_DIR set by cargo, not attacker input'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/file_op.rs|392|src/file_op.rs:512 call to actix_web::HttpRequest::headers in crate.file_op.upload_file
+  service: miniserve
+  rule: path-traversal
+  at: src/file_op.rs:392
+  label: tp
+  reason: the multipart `mkdir` field is pushed onto the upload directory with PathBuf::push; an absolute value
+    replaces the base, and neither the `..` check nor sanitize_path (whose result is only used as a yes/no check
+    and drops root components) rejects it, so create_dir_all can run outside the served root when mkdir is enabled.
+    Found by reading, not confirmed by running; worth verifying and, if real, reporting privately to the maintainers
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: overflow-candidate|src/file_op.rs|208|src/file_op.rs:512 call to actix_web::HttpRequest::headers
+    in crate.file_op.upload_file
+  service: miniserve
+  rule: overflow-candidate
+  at: src/file_op.rs:208
+  label: fp
+  reason: u64 running total of uploaded bytes (`written_len += bytes.len() as u64`); cannot overflow in practice
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: overflow-candidate|src/renderer.rs|341|src/renderer.rs:331 parameter `abs_path` of crate.renderer.wget_footer
+  service: miniserve
+  rule: overflow-candidate
+  at: src/renderer.rs:341
+  label: fp
+  reason: the URI is built from the request path, which always starts with '/', so `count() - 1` cannot underflow
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/config.rs|181|src/config.rs:180 call to std::env::var in crate.config.Config.get_tokens
+  service: rustypaste
+  rule: path-traversal
+  at: src/config.rs:181
+  label: fp
+  reason: the variable is set by whoever runs the server (operator configuration), not by a client; using the file
+    it names is the purpose
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/config.rs|205|src/config.rs:204 call to std::env::var in crate.config.Config.get_tokens
+  service: rustypaste
+  rule: path-traversal
+  at: src/config.rs:205
+  label: fp
+  reason: the variable is set by whoever runs the server (operator configuration), not by a client; using the file
+    it names is the purpose
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/main.rs|73|src/main.rs:49 call to std::env::var in crate.main.setup
+  service: rustypaste
+  rule: path-traversal
+  at: src/main.rs:73
+  label: fp
+  reason: the variable is set by whoever runs the server (operator configuration), not by a client; using the file
+    it names is the purpose
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/main.rs|80|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/main.rs:80
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/main.rs|234|src/main.rs:49 call to std::env::var in crate.main.setup
+  service: rustypaste
+  rule: path-traversal
+  at: src/main.rs:234
+  label: fp
+  reason: the variable is set by whoever runs the server (operator configuration), not by a client; using the file
+    it names is the purpose
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/paste.rs|270|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/paste.rs:270
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/paste.rs|393|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/paste.rs:393
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/server.rs|202|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/server.rs:202
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/server.rs|214|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/server.rs:214
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/server.rs|218|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/server.rs:218
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/server.rs|220|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/server.rs:220
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/server.rs|308|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/server.rs:308
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/server.rs|531|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/server.rs:531
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/util.rs|224|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: path-traversal
+  at: src/util.rs:224
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/file.rs|32|src/file.rs:25 parameter `directory` of crate.file.Directory.<TryFrom>.try_from
+  service: rustypaste
+  rule: path-traversal
+  at: src/file.rs:32
+  label: fp
+  reason: library-mode source (public parameter); the directory comes from the server configuration
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: path-traversal|src/main.rs|149|src/util.rs:148 parameter `base_path` of crate.util.get_orphaned_password_files
+  service: rustypaste
+  rule: path-traversal
+  at: src/main.rs:149
+  label: fp
+  reason: library-mode source (public parameter); the base path is the configured upload directory and the files
+    are found by listing it
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: overflow-candidate|src/util.rs|228|src/server.rs:280 parameter `file` of crate.server.delete
+  service: rustypaste
+  rule: overflow-candidate
+  at: src/util.rs:228
+  label: fp
+  reason: 'context-insensitive flow: the tainted request parameter only reaches the error message of util::safe_path_join,
+    which rejects any path outside the base; the return-value summary of safe_path_join then carries the taint to
+    every other caller, whose arguments come from the configuration; the arithmetic is a u64 sum of file sizes'
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)
+- fingerprint: overflow-candidate|src/paste.rs|184|src/config.rs:92 parameter `file_name` of crate.config.SpaceHandlingConfig.process_filename
+  service: rustypaste
+  rule: overflow-candidate
+  at: src/paste.rs:184
+  label: fp
+  reason: the extension is a suffix after a '.', so `len - ext.len() - 1` cannot underflow (get_extension_from_filename
+    returns None without a dot)
+  by: claude (machine label from the evidence path and the source, 2026-11-25; pending human confirmation)

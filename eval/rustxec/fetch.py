@@ -26,6 +26,9 @@ The script is resumable: a case whose record is `ok` and whose worktrees are at 
 revisions is skipped. A failure is recorded with its reason and the run goes on.
 
     backend/.venv/bin/python eval/rustxec/fetch.py [--resolve-only] [--force] [case id ...]
+
+Another index in the same format (eval/supplement/unsound.csv) runs with --metadata, --corpus and
+--overrides, which adds MANUAL and MEMBER_OVERRIDE entries from a TOML file.
 """
 import argparse
 import csv
@@ -149,9 +152,10 @@ def classify(link: str) -> tuple[str, dict[str, str]]:
         ("github-commit", r"^https://github\.com/(?P<owner>[^/]+)/(?P<repo>[^/]+)/commit/(?P<sha>[0-9a-f]{7,40})"),
         ("github-pr", r"^https://github\.com/(?P<owner>[^/]+)/(?P<repo>[^/]+)/pull/(?P<number>\d+)"),
         ("github-other", r"^https://github\.com/(?P<owner>[^/]+)/(?P<repo>[^/]+)/"),
-        ("gitlab-commit", r"^https://gitlab\.com/(?P<path>.+?)/-/commit/(?P<sha>[0-9a-f]{7,40})"),
-        ("gitlab-mr", r"^https://gitlab\.com/(?P<path>.+?)/-/merge_requests/(?P<number>\d+)"),
-        ("gitlab-other", r"^https://gitlab\.com/(?P<path>.+?)/-/"),
+        # gitlab.com, or a self-hosted GitLab on a gitlab.* host (gitlab.redox-os.org)
+        ("gitlab-commit", r"^https://(?P<host>gitlab\.[^/]+)/(?P<path>.+?)/-/commit/(?P<sha>[0-9a-f]{7,40})"),
+        ("gitlab-mr", r"^https://(?P<host>gitlab\.[^/]+)/(?P<path>.+?)/-/merge_requests/(?P<number>\d+)"),
+        ("gitlab-other", r"^https://(?P<host>gitlab\.[^/]+)/(?P<path>.+?)/-/"),
     ]
     for kind, pattern in patterns:
         m = re.match(pattern, link)
@@ -196,16 +200,16 @@ def resolve(case_id: str, link: str, api: ApiCache) -> dict:
         else:
             raise Failure(f"pull request #{p['number']} is unmerged and has no head commit")
     elif kind == "gitlab-commit":
-        out["repo"] = f"https://gitlab.com/{p['path']}"
+        out["repo"] = f"https://{p['host']}/{p['path']}"
         sha = p["sha"]
         if not FULL_SHA.match(sha):
             project = urllib.parse.quote(p["path"], safe="")
-            sha = api.get(f"https://gitlab.com/api/v4/projects/{project}/repository/commits/{sha}")["id"]
+            sha = api.get(f"https://{p['host']}/api/v4/projects/{project}/repository/commits/{sha}")["id"]
         out.update(fixed_rev=sha, resolved_by="commit URL")
     elif kind == "gitlab-mr":
-        out["repo"] = f"https://gitlab.com/{p['path']}"
+        out["repo"] = f"https://{p['host']}/{p['path']}"
         project = urllib.parse.quote(p["path"], safe="")
-        body = api.get(f"https://gitlab.com/api/v4/projects/{project}/merge_requests/{p['number']}")
+        body = api.get(f"https://{p['host']}/api/v4/projects/{project}/merge_requests/{p['number']}")
         refs = body.get("diff_refs") or {}
         out["mr"] = {"number": int(p["number"]), "state": body.get("state"),
                      "merge_commit_sha": body.get("merge_commit_sha"), "squash_commit_sha": body.get("squash_commit_sha"),
@@ -368,7 +372,16 @@ def main() -> int:
     ap.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     ap.add_argument("--resolve-only", action="store_true", help="resolve links, do not fetch")
     ap.add_argument("--force", action="store_true", help="redo cases that are already ok")
+    ap.add_argument("--overrides", type=Path,
+                    help="TOML file with further [manual.<id>] {link, why} and [member_override.<id>] {member, why} "
+                         "entries, for another index (the built-in ones above are RustXec's)")
     args = ap.parse_args()
+    # git runs inside <case>/repo.git, so a relative --corpus would put the worktrees in there
+    args.metadata, args.corpus = args.metadata.resolve(), args.corpus.resolve()
+    if args.overrides:
+        extra = tomllib.loads(args.overrides.read_text())
+        MANUAL.update(extra.get("manual") or {})
+        MEMBER_OVERRIDE.update(extra.get("member_override") or {})
 
     args.corpus.mkdir(parents=True, exist_ok=True)
     api = ApiCache(args.corpus / "api-cache.json")

@@ -374,6 +374,24 @@ python -m app.evaluate --project <id> --expected <file> --analyze --json
 `--path` scans a folder under `REPOS_ROOT` into a temporary project and deletes it afterwards. The
 exit status is 0 when every rule in scope matches exactly.
 
+### Evaluation results
+
+[`docs/evaluation.md`](docs/evaluation.md) reports the phase 5 evaluation, written from the tables
+the scripts in `eval/` produce (`eval/README.md` says how to reproduce them from pinned inputs). In
+short:
+- **RustXec:** on the 40 of 102 cases where a rule applies by the frozen rubric, codegraph puts a
+  finding of the expected rule on the vulnerable function in 29 (72 %), 20 of 27 without the
+  anchor cases. clippy matches 10 of the 40, and Semgrep's Rust rules none.
+- **U supplement:** on the `unsound` advisories and Rudra's bugs it matches 24 of 30.
+- **D benchmark:** it marks every calling and every non-calling downstream crate correctly
+  (12 of 12 each) while equalling cargo-audit's advisories.
+- **Weak points:**
+  - most unsafe findings persist after the fix;
+  - the taint rules are imprecise on real web services (1 true finding of 24);
+  - the reachability filter cuts little on libraries.
+- **Scale:** graph work costs about 0.6 s per kLOC, and a 110 kLOC crate takes about 2 minutes end
+  to end.
+
 ## Extending
 
 **Add a rule.** Subclass `Analyzer` in `backend/app/analyzers/`, decorate with `@register`,
@@ -500,9 +518,14 @@ into the project's own crate.
 
 ## Roadmap
 
-The five vulnerability classes (unsafe code, panics, taint-based injection, vulnerable
-dependencies, crypto and secrets), the rust-analyzer extractor and the visualization of evidence
-paths, dependencies and source (phase 4) are in place. Next is the evaluation on the RustXec
-benchmark against cargo-audit, clippy, Semgrep and CodeQL (phase 5), which reads codegraph's
-results from the SARIF export. The phased plan, schema v2
-and evaluation design are in [`docs/build-plan.md`](docs/build-plan.md).
+All five phases of [`docs/build-plan.md`](docs/build-plan.md) are done: five vulnerability classes
+(unsafe code, panics, taint-based injection, vulnerable dependencies, crypto and secrets), the
+rust-analyzer extractor, the visualization of evidence paths, dependencies and source, and the
+evaluation. The evaluation names the next steps (`docs/evaluation.md`, §10):
+- call-site-sensitive return values and path-containment sanitizers for the taint rules;
+- operator-controlled sources (environment, configuration, `build.rs`) kept apart from attacker
+  input;
+- a taint bound of 24 hops instead of 16;
+- U4 aware of `Send`/`Sync` bounds, so that it follows fixes;
+- scans of a whole workspace rather than one member;
+- a user study of the UI with developers.

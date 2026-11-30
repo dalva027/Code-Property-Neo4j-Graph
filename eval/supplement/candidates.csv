@@ -1,0 +1,327 @@
+id,package,from,decision,step,fix_links,rudra_bugs
+RUSTSEC-2026-0411,dahl-salso,unsound,dropped,issue-only,,
+RUSTSEC-2026-0408,skiplist,unsound,selected,selected,https://github.com/JP-Ellis/rust-skiplist/pull/407,
+RUSTSEC-2026-0406,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/e224018a2389915d68ed17f30109bebad36e9734 https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0405,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/20d397c0d68d8b4300c5493875ebfa10e355fcdd https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0404,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/cee6529b553ec600a8e152aaca15a91598820ecf https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0402,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/682b8b2967cf4aba5cfe2d940d1e381a3e23211a https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0401,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/781ea454191dbf178d09c1daf6fc896d15fbaa2f https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0400,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/d34502a0ed07f80ab2aa4c65059578e0466f2467 https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0399,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/e00e7928e3e98953fc43418af6d73f6aae2378fb https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0397,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/5827de2459b8ac430e87e860f00c7f3c13023833 https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0396,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/a9626069d6f2e90b782b8f627f57a361cfe8ef85 https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0395,zstd-safe,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/53a8a290d8cfb52ff5b29fb6e04a40b5a174cc65 https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0393,zstd,unsound,selected,selected,https://github.com/gyscos/zstd-rs/commit/781ea454191dbf178d09c1daf6fc896d15fbaa2f https://github.com/gyscos/zstd-rs/pull/384,
+RUSTSEC-2026-0386,tokio,unsound,selected,selected,https://github.com/tokio-rs/tokio/pull/8587,
+RUSTSEC-2026-0332,wasapi,unsound,selected,selected,https://github.com/HEnquist/wasapi-rs/pull/64,
+RUSTSEC-2026-0309,bun_collections,unsound,dropped,issue-only,,
+RUSTSEC-2026-0308,salsa,unsound,selected,selected,https://github.com/salsa-rs/salsa/pull/1329,
+RUSTSEC-2026-0306,faster-hex,unsound,selected,selected,https://github.com/nervosnetwork/faster-hex/pull/72 https://github.com/nervosnetwork/faster-hex/pull/74,
+RUSTSEC-2026-0302,stack-graphs,unsound,dropped,issue-only,,
+RUSTSEC-2026-0294,iceoryx2-bb-container,unsound,selected,selected,https://github.com/eclipse-iceoryx/iceoryx2/pull/1956,
+RUSTSEC-2026-0284,lockfree,unsound,dropped,issue-only,,
+RUSTSEC-2026-0272,stack_dst,unsound,dropped,issue-only,,
+RUSTSEC-2026-0267,stable-vec,unsound,selected,selected,https://github.com/LukasKalbertodt/stable-vec/pull/51,
+RUSTSEC-2026-0256,circular-buffer,unsound,dropped,other-forge-only,,
+RUSTSEC-2026-0255,sized-chunks,unsound,dropped,no-forge-link,,
+RUSTSEC-2026-0254,sp-sized-chunks,unsound,dropped,no-forge-link,,
+RUSTSEC-2026-0253,lru,unsound,selected,selected,https://github.com/jeromefroe/lru-rs/pull/238,
+RUSTSEC-2026-0252,orx-split-vec,unsound,dropped,issue-only,,
+RUSTSEC-2026-0244,gettext-rs,unsound,dropped,issue-only,,
+RUSTSEC-2026-0221,event-listener,unsound,selected,selected,https://github.com/smol-rs/event-listener/pull/163,
+RUSTSEC-2026-0218,enum-map,unsound,dropped,issue-only,,
+RUSTSEC-2026-0205,scc,unsound,dropped,no-forge-link,,
+RUSTSEC-2026-0202,cxx,unsound,dropped,issue-only,,
+RUSTSEC-2026-0198,error-stack,unsound,selected,selected,https://github.com/hashintel/hash/pull/8946,
+RUSTSEC-2026-0197,cgmath,unsound,dropped,issue-only,,
+RUSTSEC-2026-0191,solana_rbpf,unsound,selected,selected,https://github.com/anza-xyz/sbpf/pull/151,
+RUSTSEC-2026-0190,anyhow,unsound,dropped,issue-only,,
+RUSTSEC-2026-0186,memmap2,unsound,selected,selected,https://github.com/RazrFalcon/memmap2-rs/pull/170,
+RUSTSEC-2026-0184,git2,unsound,selected,selected,https://github.com/rust-lang/git2-rs/pull/1254,
+RUSTSEC-2026-0183,git2,unsound,selected,selected,https://github.com/rust-lang/git2-rs/pull/1250,
+RUSTSEC-2026-0172,diesel,unsound,selected,selected,https://github.com/diesel-rs/diesel/commit/1bc2ea46d9840e8d9af844239d3c84f37fe7d84b,
+RUSTSEC-2026-0157,metacall,unsound,dropped,issue-only,,
+RUSTSEC-2026-0143,oneringbuf,unsound,selected,selected,https://github.com/skilvingr/rust-oneringbuf/pull/3,
+RUSTSEC-2026-0142,mutringbuf,unsound,selected,selected,https://github.com/skilvingr/rust-oneringbuf/pull/3,
+RUSTSEC-2026-0139,metacall,unsound,dropped,issue-only,,
+RUSTSEC-2026-0138,diesel-async,unsound,dropped,other-forge-only,,
+RUSTSEC-2026-0135,diesel,unsound,selected,selected,https://github.com/diesel-rs/diesel/pull/5042,
+RUSTSEC-2026-0134,diesel,unsound,selected,selected,https://github.com/diesel-rs/diesel/pull/5042,
+RUSTSEC-2026-0133,auto_vec,unsound,dropped,issue-only,,
+RUSTSEC-2026-0132,ssdeep,unsound,dropped,withdrawn,,
+RUSTSEC-2026-0131,bitchomp,unsound,dropped,issue-only,,
+RUSTSEC-2026-0130,caja,unsound,dropped,issue-only,,
+RUSTSEC-2026-0129,dahl-salso,unsound,dropped,issue-only,,
+RUSTSEC-2026-0128,emap,unsound,dropped,issue-only,,
+RUSTSEC-2026-0127,accessor,unsound,dropped,issue-only,,
+RUSTSEC-2026-0123,rustdx,unsound,dropped,issue-only,,
+RUSTSEC-2026-0122,rkyv,unsound,selected,selected,https://github.com/rkyv/rkyv/commit/5828cf5c27b664eb4432c4a93d4769e12e5e42fb,
+RUSTSEC-2026-0117,imageproc,unsound,dropped,no-forge-link,,
+RUSTSEC-2026-0116,imageproc,unsound,dropped,no-forge-link,,
+RUSTSEC-2026-0115,imageproc,unsound,dropped,no-forge-link,,
+RUSTSEC-2026-0111,diesel,unsound,selected,selected,https://github.com/diesel-rs/diesel/pull/5042,
+RUSTSEC-2026-0097,rand,unsound,selected,selected,https://github.com/rust-random/rand/pull/1763,
+RUSTSEC-2026-0080,scaly,unsound,dropped,issue-only,,
+RUSTSEC-2026-0079,dyn-future,unsound,dropped,issue-only,,
+RUSTSEC-2026-0029,hivex,unsound,dropped,no-forge-link,,
+RUSTSEC-2026-0012,keccak,unsound,selected,selected,https://github.com/RustCrypto/sponges/pull/101,
+RUSTSEC-2026-0008,git2,unsound,selected,selected,https://github.com/rust-lang/git2-rs/pull/1213,
+RUSTSEC-2026-0005,oneshot,unsound,dropped,issue-only,,
+RUSTSEC-2026-0002,lru,unsound,selected,selected,https://github.com/jeromefroe/lru-rs/pull/224,
+RUSTSEC-2025-0171,mod3d-base,unsound,dropped,other-forge-only,,
+RUSTSEC-2025-0170,hugepage-rs,unsound,selected,selected,https://github.com/cppcoffee/hugepage-rs/pull/6 https://github.com/cppcoffee/hugepage-rs/commit/2b30bdf227f39b1c9ed7af16ea0cc3957f88da18,
+RUSTSEC-2025-0169,stainless_ffmpeg,unsound,selected,selected,https://github.com/nomalab/stainless-ffmpeg/pull/64 https://github.com/nomalab/stainless-ffmpeg/commit/a649e8cb4e7c9859279d1dc85051df5e7a4932f7,
+RUSTSEC-2025-0167,bitmaps,unsound,dropped,issue-only,,
+RUSTSEC-2025-0166,stackvector,unsound,selected,selected,https://github.com/Alexhuszagh/rust-stackvector/pull/6 https://github.com/Alexhuszagh/rust-stackvector/commit/02b947afdeeb1be95ec0888354aa76afdd9d0357,
+RUSTSEC-2025-0165,i_tree,unsound,selected,selected,https://github.com/iShape-Rust/iTree/commit/a948b891cf159233bfed5b16bf185268fd9e1985,
+RUSTSEC-2025-0164,i_triangle,unsound,selected,selected,https://github.com/iShape-Rust/iTriangle/commit/13e0e9f4d5333e3a815191e5f6f402641997f91b,
+RUSTSEC-2025-0162,vku,unsound,selected,selected,https://github.com/ArrowMaxGithub/vku/commit/ce02c19ec35e5ee84c00ec5005be9d6d44599b5f,
+RUSTSEC-2025-0153,hexchat,unsound,dropped,issue-only,,
+RUSTSEC-2025-0131,rtvm-interpreter,unsound,dropped,no-forge-link,,
+RUSTSEC-2025-0113,shaman,unsound,dropped,no-forge-link,,
+RUSTSEC-2025-0109,binary_vec_io,unsound,dropped,advisory-db-only,,
+RUSTSEC-2025-0108,ncurses,unsound,dropped,advisory-db-only,,
+RUSTSEC-2025-0107,borrowck_sacrifices,unsound,dropped,issue-only,,
+RUSTSEC-2025-0106,orx-pinned-vec,unsound,selected,selected,https://github.com/orxfun/orx-pinned-vec/pull/53,
+RUSTSEC-2025-0105,direct_ring_buffer,unsound,selected,selected,https://github.com/ain1084/direct_ring_buffer/pull/2,
+RUSTSEC-2025-0072,wrflib,unsound,dropped,other-forge-only,,
+RUSTSEC-2025-0068,serde_yml,unsound,dropped,issue-only,,
+RUSTSEC-2025-0067,libyml,unsound,dropped,issue-only,,
+RUSTSEC-2025-0064,wren_rust,unsound,dropped,no-forge-link,,
+RUSTSEC-2025-0051,xcb,unsound,selected,selected,https://github.com/rust-x-bindings/rust-xcb/pull/283,
+RUSTSEC-2025-0045,static_cell,unsound,dropped,issue-only,,
+RUSTSEC-2025-0042,static-alloc,unsound,dropped,issue-only,,
+RUSTSEC-2025-0039,anon-vec,unsound,dropped,other-forge-only,,
+RUSTSEC-2025-0035,macroquad,unsound,dropped,issue-only,,
+RUSTSEC-2025-0034,fast_id_map,unsound,dropped,other-forge-only,,
+RUSTSEC-2025-0033,scanner,unsound,selected,selected,https://github.com/pombredanne/scanner-rs/pull/1,
+RUSTSEC-2025-0032,redox_uefi_std,unsound,selected,selected,https://gitlab.redox-os.org/redox-os/uefi/-/commit/b711d47e815665b0ec8949e39292ad8e3fdd0756,
+RUSTSEC-2025-0030,totally-safe-transmute,unsound,dropped,other-forge-only,,
+RUSTSEC-2025-0029,totally-safe,unsound,dropped,other-forge-only,,
+RUSTSEC-2025-0028,cve-rs,unsound,dropped,other-forge-only,,
+RUSTSEC-2025-0027,mp3-metadata,unsound,dropped,issue-only,,
+RUSTSEC-2025-0023,tokio,unsound,selected,selected,https://github.com/tokio-rs/tokio/pull/7232,
+RUSTSEC-2025-0019,array-init-cursor,unsound,dropped,issue-only,,
+RUSTSEC-2024-0448,rutie,unsound,dropped,issue-only,,
+RUSTSEC-2024-0443,webp,unsound,dropped,issue-only,,
+RUSTSEC-2024-0442,wasmtime-jit-debug,unsound,dropped,issue-only,,
+RUSTSEC-2024-0435,fyrox-core,unsound,selected,selected,https://github.com/FyroxEngine/Fyrox/pull/662,
+RUSTSEC-2024-0431,xous,unsound,selected,selected,https://github.com/betrusted-io/xous-core/pull/411,
+RUSTSEC-2024-0429,glib,unsound,selected,selected,https://github.com/gtk-rs/gtk-rs-core/pull/1343,
+RUSTSEC-2024-0428,kvm-ioctls,unsound,selected,selected,https://github.com/rust-vmm/kvm/pull/298,
+RUSTSEC-2024-0426,spl-token-swap,unsound,dropped,issue-only,,
+RUSTSEC-2024-0424,libafl,unsound,selected,selected,https://github.com/AFLplusplus/LibAFL/pull/1530,
+RUSTSEC-2024-0408,pprof,unsound,selected,selected,https://github.com/tikv/pprof-rs/pull/255,
+RUSTSEC-2024-0407,linkme,unsound,dropped,issue-only,,
+RUSTSEC-2024-0404,anstream,unsound,dropped,issue-only,,
+RUSTSEC-2024-0379,fast-float,unsound,dropped,issue-only,,
+RUSTSEC-2024-0360,xmp_toolkit,unsound,dropped,issue-only,,
+RUSTSEC-2024-0359,gix-attributes,unsound,dropped,issue-only,,
+RUSTSEC-2024-0017,cassandra-cpp,unsound,selected,selected,https://github.com/Metaswitch/cassandra-rs/commit/ae054dc8044eac9c2c7ae2b1ab154b53ca7f8df7,
+RUSTSEC-2024-0007,rust-i18n-support,unsound,selected,selected,https://github.com/longbridgeapp/rust-i18n/pull/72,
+RUSTSEC-2024-0005,threadalone,unsound,dropped,issue-only,,
+RUSTSEC-2024-0002,vmm-sys-util,unsound,selected,selected,https://github.com/rust-vmm/vmm-sys-util/commit/30172fca2a8e0a38667d934ee56682247e13f167,
+RUSTSEC-2024-0001,ferris-says,unsound,selected,selected,https://github.com/rust-lang/ferris-says/pull/21,
+RUSTSEC-2023-0126,im,unsound,dropped,issue-only,,
+RUSTSEC-2023-0087,simd-json-derive,unsound,dropped,issue-only,,
+RUSTSEC-2023-0086,lexical-core,unsound,dropped,issue-only,,
+RUSTSEC-2023-0078,tracing,unsound,selected,selected,https://github.com/tokio-rs/tracing/pull/2765,
+RUSTSEC-2023-0075,unsafe-libyaml,unsound,dropped,issue-only,,
+RUSTSEC-2023-0072,openssl,unsound,dropped,issue-only,,
+RUSTSEC-2023-0059,users,unsound,dropped,issue-only,,
+RUSTSEC-2023-0058,inventory,unsound,selected,selected,https://github.com/dtolnay/inventory/pull/42,
+RUSTSEC-2023-0057,inventory,unsound,selected,selected,https://github.com/dtolnay/inventory/pull/43,
+RUSTSEC-2023-0056,vm-memory,unsound,selected,selected,https://github.com/rust-vmm/vm-memory/commit/aff1dd4a5259f7deba56692840f7a2d9ca34c9c8,
+RUSTSEC-2023-0055,lexical,unsound,dropped,issue-only,,
+RUSTSEC-2023-0048,intaglio,unsound,selected,selected,https://github.com/artichoke/intaglio/pull/236,
+RUSTSEC-2023-0047,lmdb-rs,unsound,dropped,issue-only,,
+RUSTSEC-2023-0046,cyfs-base,unsound,dropped,issue-only,,
+RUSTSEC-2023-0045,memoffset,unsound,dropped,issue-only,,
+RUSTSEC-2023-0042,ouroboros,unsound,dropped,issue-only,,
+RUSTSEC-2023-0035,enumflags2,unsound,dropped,other-forge-only,,
+RUSTSEC-2023-0033,borsh,unsound,selected,selected,https://github.com/near/borsh-rs/pull/136,
+RUSTSEC-2023-0032,ntru,unsound,dropped,issue-only,,
+RUSTSEC-2023-0031,spin,unsound,dropped,issue-only,,
+RUSTSEC-2023-0020,const-cstr,unsound,dropped,other-forge-only,,
+RUSTSEC-2023-0017,maligned,unsound,dropped,issue-only,,
+RUSTSEC-2023-0016,partial_sort,unsound,dropped,issue-only,,
+RUSTSEC-2023-0015,ascii,unsound,dropped,issue-only,,
+RUSTSEC-2023-0014,cortex-m-rt,unsound,dropped,other-forge-only,,
+RUSTSEC-2023-0005,tokio,unsound,dropped,issue-only,,
+RUSTSEC-2022-0094,mimalloc,unsound,dropped,issue-only,,
+RUSTSEC-2022-0092,rmp-serde,unsound,dropped,issue-only,,
+RUSTSEC-2022-0078,bumpalo,unsound,dropped,other-forge-only,,
+RUSTSEC-2022-0074,prettytable-rs,unsound,dropped,issue-only,,
+RUSTSEC-2022-0070,secp256k1,unsound,selected,selected,https://github.com/rust-bitcoin/rust-secp256k1/pull/548,
+RUSTSEC-2022-0067,lzf,unsound,dropped,issue-only,,
+RUSTSEC-2022-0052,os_socketaddr,unsound,dropped,issue-only,,
+RUSTSEC-2022-0049,iana-time-zone,unsound,selected,selected,https://github.com/strawlab/iana-time-zone/pull/54 https://github.com/strawlab/iana-time-zone/pull/50,
+RUSTSEC-2022-0041,crossbeam-utils,unsound,selected,selected,https://github.com/crossbeam-rs/crossbeam/pull/781,
+RUSTSEC-2022-0034,pkcs11,unsound,dropped,issue-only,,
+RUSTSEC-2022-0022,hyper,unsound,selected,selected,https://github.com/hyperium/hyper/pull/2545,
+RUSTSEC-2022-0021,crossbeam-queue,unsound,selected,selected,https://github.com/crossbeam-rs/crossbeam/pull/458,
+RUSTSEC-2022-0020,crossbeam,unsound,selected,selected,https://github.com/crossbeam-rs/crossbeam/pull/458,
+RUSTSEC-2022-0019,crossbeam-channel,unsound,selected,selected,https://github.com/crossbeam-rs/crossbeam/pull/458,
+RUSTSEC-2022-0017,array-macro,unsound,dropped,issue-only,,
+RUSTSEC-2022-0010,enum-map,unsound,dropped,other-forge-only,,
+RUSTSEC-2022-0008,windows,unsound,dropped,issue-only,,
+RUSTSEC-2022-0007,qcell,unsound,dropped,issue-only,,
+RUSTSEC-2021-0154,fuser,unsound,selected,selected,https://github.com/cberner/fuser/pull/390 https://github.com/libfuse/libfuse/pull/1330,
+RUSTSEC-2021-0152,out-reference,unsound,dropped,issue-only,,
+RUSTSEC-2021-0145,atty,unsound,selected,selected,https://github.com/softprops/atty/pull/51,
+RUSTSEC-2021-0138,mz-avro,unsound,dropped,issue-only,,
+RUSTSEC-2021-0121,crypto2,unsound,dropped,issue-only,,
+RUSTSEC-2021-0120,abomonation,unsound,dropped,issue-only,,
+RUSTSEC-2021-0113,metrics-util,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2021-0112,tectonic_xdv,rudra+unsound,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0095,mopa,unsound,dropped,issue-only,,
+RUSTSEC-2021-0094,rdiff,rudra+unsound,dropped,issue-only,,UD-HO 1
+RUSTSEC-2021-0092,messagepack-rs,rudra,dropped,issue-only,,UD-UE 4
+RUSTSEC-2021-0091,gfx-auxil,rudra+unsound,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0090,ash,rudra+unsound,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0088,csv-sniffer,rudra+unsound,selected,selected,https://github.com/jblondin/csv-sniffer/pull/2,UD-UE 1
+RUSTSEC-2021-0087,columnar,rudra+unsound,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0086,flumedb,rudra+unsound,selected,selected,https://github.com/sunrise-choir/flumedb-rs/pull/12,UD-UE 2
+RUSTSEC-2021-0085,binjs_io,rudra+unsound,dropped,issue-only,,UD-UE 4
+RUSTSEC-2021-0084,bronzedb-protocol,rudra+unsound,dropped,issue-only,,UD-UE 2
+RUSTSEC-2021-0082,vec-const,unsound,dropped,issue-only,,
+RUSTSEC-2021-0053,algorithmica,rudra,dropped,issue-only,,UD-PS 1
+RUSTSEC-2021-0052,id-map,rudra,dropped,issue-only,,UD-PS 3
+RUSTSEC-2021-0051,outer_cgi,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0050,reorder,rudra,dropped,issue-only,,UD-HO 1
+RUSTSEC-2021-0049,through,rudra,dropped,issue-only,,UD-PS 2
+RUSTSEC-2021-0048,stackvector,rudra,dropped,issue-only,,UD-HO 1
+RUSTSEC-2021-0047,slice-deque,rudra,dropped,issue-only,,UD-PS 1
+RUSTSEC-2021-0046,telemetry,rudra,dropped,withdrawn,,UD-PS 1
+RUSTSEC-2021-0045,adtensor,rudra,dropped,issue-only,,UD-PS 2
+RUSTSEC-2021-0044,rocket,rudra+unsound,dropped,issue-only,,UD-PS 1
+RUSTSEC-2021-0043,uu_od,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0042,insert_many,rudra,dropped,issue-only,,UD-PS 2
+RUSTSEC-2021-0040,arenavec,rudra,dropped,issue-only,,UD-PS 3
+RUSTSEC-2021-0039,endian_trait,rudra,dropped,issue-only,,UD-PS 4
+RUSTSEC-2021-0036,internment,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2021-0035,quinn,unsound,dropped,issue-only,,
+RUSTSEC-2021-0034,office,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0033,stack_dst,rudra,dropped,issue-only,,UD-PS 1
+RUSTSEC-2021-0032,byte_struct,rudra,dropped,issue-only,,UD-PS 1
+RUSTSEC-2021-0031,nano_arena,rudra,dropped,issue-only,,UD-HO 2
+RUSTSEC-2021-0030,scratchpad,rudra,dropped,issue-only,,UD-PS 2
+RUSTSEC-2021-0029,truetype,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0028,toodee,rudra,dropped,issue-only,,UD-PS 1 / UD-HO 1
+RUSTSEC-2021-0027,bam,rudra,dropped,issue-only,,UD-UE 1 / M-O 1
+RUSTSEC-2021-0021,nb-connect,unsound,dropped,issue-only,,
+RUSTSEC-2021-0018,qwutils,rudra,dropped,issue-only,,UD-PS 1
+RUSTSEC-2021-0017,postscript,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0016,ms3d,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0015,calamine,rudra,dropped,issue-only,,UD-UE 1 / M-O 1
+RUSTSEC-2021-0014,marc,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0012,cdr,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0011,fil-ocl,rudra,dropped,issue-only,,UD-PS 1 / M-PS 1
+RUSTSEC-2021-0010,containers,rudra,dropped,issue-only,,UD-PS 2
+RUSTSEC-2021-0009,basic_dsp_matrix,rudra,dropped,issue-only,,UD-PS 6
+RUSTSEC-2021-0008,bra,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2021-0007,av-data,rudra,dropped,issue-only,,UD-O 1
+RUSTSEC-2021-0006,cache,unsound,dropped,issue-only,,
+RUSTSEC-2021-0005,glsl-layout,rudra,selected,selected,https://github.com/rustgd/glsl-layout/pull/10,UD-PS 1
+RUSTSEC-2021-0003,smallvec,rudra,dropped,issue-only,,UD-O 1
+RUSTSEC-2020-0169,multi_mut,unsound,dropped,issue-only,,
+RUSTSEC-2020-0165,mozjpeg,unsound,dropped,issue-only,,
+RUSTSEC-2020-0164,cell-project,unsound,dropped,issue-only,,
+RUSTSEC-2020-0161,array-macro,unsound,selected,selected,https://gitlab.com/KonradBorowski/array-macro/-/commit/01940637dd8f3bfeeee3faf9639fa9ae52f19f4d,
+RUSTSEC-2020-0155,acc_reader,rudra+unsound,dropped,issue-only,,UD-UE 2
+RUSTSEC-2020-0154,buffoon,rudra+unsound,dropped,issue-only,,UD-UE 1
+RUSTSEC-2020-0153,bite,rudra+unsound,dropped,issue-only,,UD-UE 1
+RUSTSEC-2020-0152,max7301,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0151,generator,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0150,disrustor,rudra,dropped,issue-only,,SV-SV 2 / M-O 1
+RUSTSEC-2020-0149,appendix,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0148,cgc,rudra,dropped,issue-only,,SV-SV 2 / M-O 2
+RUSTSEC-2020-0145,heapless,unsound,dropped,issue-only,,
+RUSTSEC-2020-0143,multiqueue,rudra,dropped,issue-only,,SV-SV 4
+RUSTSEC-2020-0142,syncpool,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0141,noise_search,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0140,model,rudra+unsound,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0139,dces,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0138,lexer,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0137,lever,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0136,toolshed,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0135,slock,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0134,parc,rudra,selected,selected,https://github.com/hyyking/rustracts/pull/6,SV-SV 1
+RUSTSEC-2020-0133,scottqueue,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0132,array-tools,rudra,dropped,issue-only,,UD-PS 1
+RUSTSEC-2020-0131,rcu_cell,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0130,bunch,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0129,kekbit,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0128,cache,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0127,v9,rudra,selected,selected,https://github.com/purpleposeidon/v9/commit/18847c50e5d36561cc91c996c3539ddb1eacf6c7,SV-SV 1
+RUSTSEC-2020-0126,signal-simple,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0125,convec,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0124,async-coap,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0123,libp2p-deflate,rudra,dropped,issue-only,,UD-UE 1
+RUSTSEC-2020-0122,beef,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0121,abox,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0120,libsbc,rudra+unsound,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0119,ticketed_lock,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0118,tiny_future,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0117,conqueue,rudra,dropped,issue-only,,SV-SV 3
+RUSTSEC-2020-0116,unicycle,rudra,dropped,issue-only,,SV-SV 4
+RUSTSEC-2020-0115,ruspiro-singleton,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0114,va-ts,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0113,atomic-option,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0112,buttplug,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0111,may_queue,rudra,dropped,issue-only,,SV-SV 4
+RUSTSEC-2020-0109,stderr,rudra,dropped,issue-only,,SV-SV 1 / M-O 1
+RUSTSEC-2020-0108,eventio,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0107,hashconsing,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0106,multiqueue2,rudra+unsound,dropped,issue-only,,SV-SV 4
+RUSTSEC-2020-0105,abi_stable,rudra,dropped,issue-only,,UD-PS 2
+RUSTSEC-2020-0104,gfwx,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0103,autorand,rudra,dropped,issue-only,,UD-PS 1
+RUSTSEC-2020-0102,late-static,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0101,conquer-once,rudra,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0099,aovec,rudra,dropped,no-forge-link,,SV-SV 2
+RUSTSEC-2020-0098,rusb,rudra+unsound,dropped,issue-only,,SV-SV 4
+RUSTSEC-2020-0097,xcb,rudra+unsound,dropped,issue-only,,M-O 1
+RUSTSEC-2020-0096,im,rudra+unsound,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0094,reffers,rudra+unsound,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0092,concread,rudra+unsound,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0091,arc-swap,rudra,dropped,issue-only,,M-O 1
+RUSTSEC-2020-0090,thex,rudra,dropped,no-forge-link,,SV-SV 2
+RUSTSEC-2020-0088,magnetic,rudra,dropped,issue-only,,SV-SV 13
+RUSTSEC-2020-0087,try-mutex,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0081,mio,unsound,dropped,issue-only,,
+RUSTSEC-2020-0080,miow,unsound,dropped,issue-only,,
+RUSTSEC-2020-0079,socket2,unsound,dropped,issue-only,,
+RUSTSEC-2020-0078,net2,unsound,dropped,issue-only,,
+RUSTSEC-2020-0073,image,unsound,dropped,issue-only,,
+RUSTSEC-2020-0072,futures-intrusive,rudra+unsound,dropped,issue-only,,SV-SV 1
+RUSTSEC-2020-0070,lock_api,rudra+unsound,selected,selected,https://github.com/Amanieu/parking_lot/pull/262,SV-SV 5
+RUSTSEC-2020-0059,futures-util,rudra,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0050,dync,rudra+unsound,dropped,issue-only,,M-O 1
+RUSTSEC-2020-0047,array-queue,rudra,dropped,issue-only,,M-O 2
+RUSTSEC-2020-0046,actix-service,unsound,selected,selected,https://github.com/actix/actix-net/pull/158,
+RUSTSEC-2020-0045,actix-utils,unsound,dropped,issue-only,,
+RUSTSEC-2020-0044,atom,rudra+unsound,dropped,issue-only,,SV-SV 2
+RUSTSEC-2020-0042,stack,rudra,dropped,issue-only,,M-O 2
+RUSTSEC-2020-0041,sized-chunks,rudra,dropped,issue-only,,M-O 4 / M-PS 2
+RUSTSEC-2020-0040,obstack,rudra+unsound,dropped,issue-only,,M-O 2
+RUSTSEC-2020-0039,simple-slab,rudra,dropped,issue-only,,M-O 2
+RUSTSEC-2020-0038,ordnung,rudra,dropped,issue-only,,M-O 2 / UD-PS 1
+RUSTSEC-2020-0037,crayon,rudra+unsound,dropped,issue-only,,M-HO 1
+RUSTSEC-2020-0035,chunky,rudra+unsound,dropped,issue-only,,M-O 1
+RUSTSEC-2020-0034,arr,rudra,dropped,issue-only,,M-O 3 / SV-SV 2
+RUSTSEC-2020-0033,alg_ds,rudra,dropped,issue-only,,M-O 1 / UD-O 1
+RUSTSEC-2020-0032,alpm-rs,rudra+unsound,dropped,issue-only,,M-O 1
+RUSTSEC-2020-0029,rgb,unsound,dropped,issue-only,,
+RUSTSEC-2020-0028,rocket,rudra+unsound,dropped,issue-only,,M-O 1
+RUSTSEC-2020-0027,traitobject,unsound,dropped,issue-only,,
+RUSTSEC-2020-0026,linked-hash-map,unsound,selected,selected,https://github.com/contain-rs/linked-hash-map/pull/100,
+RUSTSEC-2020-0023,rulinalg,rudra,dropped,issue-only,,M-O 1
+RUSTSEC-2020-0022,ozone,rudra,dropped,no-forge-link,,M-O 1
+RUSTSEC-2019-0038,libpulse-binding,unsound,selected,selected,https://github.com/jnqnfe/pulse-binding-rust/commit/7fd282aef7787577c385aed88cb25d004b85f494,
+RUSTSEC-2019-0036,failure,rudra+unsound,dropped,issue-only,,M-O 1
+RUSTSEC-2019-0035,rand_core,unsound,dropped,other-forge-only,,
+RUSTSEC-2019-0034,http,rudra,dropped,no-forge-link,,M-O 2
+RUSTSEC-2019-0033,http,rudra,dropped,issue-only,,M-O 1
+RUSTSEC-2019-0011,memoffset,unsound,dropped,issue-only,,
+RUSTSEC-2018-0018,smallvec,unsound,dropped,issue-only,,
